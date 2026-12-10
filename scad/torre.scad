@@ -66,15 +66,17 @@ module torre_desmontavel() {
             );
         }
 
-        // 2 Mãos francesas em 20x20 para o degrau do monitor central (Z_rel = 200 mm)
+        // 2 Mãos francesas em 20x20 + 2 pés de apoio para o degrau do monitor central (Z_rel = 200 mm)
         for (sx = [-1, 1]) {
             x_mf = sx * (degrau_larg / 2 - 30);
+            // Pé vertical 20x20 apoiando a travessa traseira no tampo (ancoragem real da mão francesa)
+            caixa(x_mf - tubo_20 / 2, 0, z0, tubo_20, tubo_20, z_trav_inf - z0);
             // Apoio horizontal sob o tampo do degrau
             caixa(x_mf - tubo_20 / 2, col_x, z0 + degrau_z_rel - degrau_esp - tubo_20,
                   tubo_20, degrau_prof - col_x, tubo_20);
-            // Mão francesa inclinada apoiada na vertical traseira / travessa
+            // Mão francesa inclinada apoiada no pé vertical traseiro
             tubo_entre(
-                [x_mf, 10, z_trav_inf - 110],
+                [x_mf, 10, z0 + 35],
                 [x_mf, degrau_prof - 20, z0 + degrau_z_rel - degrau_esp - tubo_20],
                 tubo_20, tubo_20
             );

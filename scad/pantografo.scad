@@ -21,29 +21,29 @@ module pantografo_e_quadro() {
             tubo_entre(p_sup_tras, p_sup_fren, braco_w, braco_h, extra = braco_ponta_extra);
         }
 
-        // 4 Pinos M10 por lado (2 traseiros na torre + 2 frontais no quadro "H")
+        // 4 Pinos M8 classe 8.8 por lado (2 traseiros na torre + 2 frontais no quadro "H")
         color(cor_pino) {
-            // Pinos traseiros (atravessando coluna + arruela + braço)
+            // Pinos traseiros M8x60 (atravessando coluna + arruela + braço com bucha interna)
             cilindro_entre(
                 [mesa_larg / 2 + 8, pino_y, pino_inf_traseiro_z],
                 [braco_x_centro - braco_w / 2 - 8, pino_y, pino_inf_traseiro_z],
-                10
+                8
             );
             cilindro_entre(
                 [mesa_larg / 2 + 8, pino_y, pino_sup_traseiro_z],
                 [braco_x_centro - braco_w / 2 - 8, pino_y, pino_sup_traseiro_z],
-                10
+                8
             );
-            // Pinos frontais (atravessando braço + arruela + montante do quadro "H")
+            // Pinos frontais M8x60 (atravessando braço + arruela + montante do quadro "H")
             cilindro_entre(
                 [braco_x_centro + braco_w / 2 + 8, pino_front_y, pino_inf_front_z],
                 [hx_quadro - quadro_tubo_x - 8, pino_front_y, pino_inf_front_z],
-                10
+                8
             );
             cilindro_entre(
                 [braco_x_centro + braco_w / 2 + 8, pino_front_y, pino_sup_front_z],
                 [hx_quadro - quadro_tubo_x - 8, pino_front_y, pino_sup_front_z],
-                10
+                8
             );
         }
 
@@ -84,17 +84,17 @@ module pantografo_e_quadro() {
                 20, 20
             );
 
-        // Pinos/pivôs de ancoragem do pistão (orelha externa -> pistão e toco superior -> pistão)
+        // Pinos/pivôs M8 de ancoragem do pistão (orelha externa -> pistão e toco superior -> pistão)
         color(cor_pino) {
             cilindro_entre(
                 [mesa_larg / 2, pistao_base_y, z_tampo + pistao_base_z_rel],
                 p_pist_base,
-                10
+                8
             );
             cilindro_entre(
                 [pistao_x_centro - 10, p_pist_topo[1], p_pist_topo[2]],
                 [pistao_x_centro + 6, p_pist_topo[1], p_pist_topo[2]],
-                10
+                8
             );
         }
 
@@ -112,6 +112,14 @@ module pantografo_e_quadro() {
             cilindro_entre(p_pist_base, p_meio, pistao_haste_d);
     }
 
+    // --- BARRA SINCRONIZADORA (20x20 mm, 1064 mm) UNINDO OS 2 BRAÇOS SUPERIORES ---
+    // Impede qualquer torção ou descida torta mesmo puxando com uma mão só
+    y_sync = pino_y + (braco_len / 2) * cos(angulo_braco);
+    z_sync = pino_sup_traseiro_z + (braco_len / 2) * sin(angulo_braco);
+    color(cor_braco)
+        caixa_cx(y_sync - tubo_20 / 2, z_sync - tubo_20 / 2,
+                 2 * (braco_x_centro - braco_w / 2), tubo_20, tubo_20);
+
     // --- QUADRO FRONTAL MÓVEL ("H" RÍGIDO) ---
     y_q0 = pino_front_y - quadro_tubo_y / 2;
 
@@ -124,7 +132,7 @@ module pantografo_e_quadro() {
         }
         // Travessa superior (20x20 mm) unindo os pinos superiores
         caixa_cx(y_q0, pino_sup_front_z - 10, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 20);
-        // Travessa inferior (20x20 mm) para suportes da Soundbar e alça
+        // Travessa inferior (20x20 mm) alinhada à furação dos suportes "L" Samsung da Soundbar
         caixa_cx(y_q0, quadro_base_z, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 20);
     }
 

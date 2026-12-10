@@ -38,8 +38,8 @@ sapata_prof = 400;         // [320:10:450]
 quadro_drop_extra = 10;    // [0:5:60]
 prateleira_pc_interna = true;
 
-// Prolongamento do quadro "H" acompanha automaticamente a Soundbar quando elg_z_offset muda
-quadro_drop = 425 - elg_z_offset + quadro_drop_extra;
+// Prolongamento do quadro "H" alinha a travessa inferior (20x20) à furação dos suportes "L" Samsung (sb_base_z + 15..35 mm)
+quadro_drop = 410 - elg_z_offset - quadro_drop_extra;
 
 // --- Carregamento dos módulos (escopo unificado para Customizer) ---
 include <params.scad>

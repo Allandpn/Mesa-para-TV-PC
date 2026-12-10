@@ -45,7 +45,7 @@ degrau_esp = 15;
 /* [Pantógrafo Duplo Interno] */
 braco_w = 20;              // Metalon 30x20 em pé: 20 mm em X
 braco_h = 30;              // Metalon 30x20 em pé: 30 mm de altura
-braco_ponta_extra = 22;    // Sobra além do centro do pino M10
+braco_ponta_extra = 22;    // Sobra além do centro do pino M8
 folga_arruela = 3;         // Arruela de nylon/tecnil entre chapas/tubos
 
 pino_y = torre_prof - col_y / 2;       // 140 mm (centro da coluna dianteira)
