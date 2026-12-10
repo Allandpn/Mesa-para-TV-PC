@@ -33,8 +33,8 @@ col_y = 30;                // Metalon 30x20: 30 mm em Y
 tubo_20 = 20;              // Metalon 20x20 (sobras reaproveitadas)
 
 sapata_mao_h = 120;        // Altura da mão francesa na coluna dianteira
-parafuso_m8_y1 = 20;
-parafuso_m8_y2 = 385;      // Entre-eixos = 365 mm
+parafuso_m8_y1 = 55;       // No vão livre entre coluna traseira (0..30) e dianteira (125..155) — acesso livre p/ chave!
+parafuso_m8_y2 = 380;      // À frente da mão francesa (que termina em Y=345) — entre-eixos = 325 mm
 
 // Degrau elevado (20 cm acima do tampo) para o braço articulado do monitor central 29"
 degrau_z_rel = 200;
@@ -43,10 +43,12 @@ degrau_prof = 160;
 degrau_esp = 15;
 
 /* [Pantógrafo Duplo Interno] */
-braco_w = 20;              // Metalon 30x20 em pé: 20 mm em X
+braco_w = 20;              // Metalon 30x20 em pé: 20 mm em X (chapa 16 recomendada)
 braco_h = 30;              // Metalon 30x20 em pé: 30 mm de altura
-braco_ponta_extra = 22;    // Sobra além do centro do pino M8
+braco_ponta_extra = 22;    // Sobra além do centro do pino M10
 folga_arruela = 3;         // Arruela de nylon/tecnil entre chapas/tubos
+pino_art_d = 10;           // Pinos das 8 articulações: M10 classe 8.8 (corpo liso)
+bucha_art_d_ext = 16;      // Bucha tubular soldada internamente nos tubos (Ø16xØ10.4)
 
 pino_y = torre_prof - col_y / 2;       // 140 mm (centro da coluna dianteira)
 pino_hp = 250;                         // Altura do paralelogramo (Hp)
@@ -60,19 +62,30 @@ quadro_larg = 2 * (torre_vao_interno / 2 - 2 * folga_arruela - braco_w); // 1058
 quadro_tubo_x = 20;
 quadro_tubo_y = 20;
 
-/* [Pistão a Gás (Porta-malas ~500mm aberto / ~295mm fechado, 390-400 N)] */
-// Base avançada +80 mm (orelha soldada na coluna) e 130 mm abaixo do pino inferior
-// (dH = 380 mm): mantém equilíbrio próximo a "gravidade zero" de +75° até -45°!
-pistao_base_z_rel = pino_inf_z_rel - 130; // 820 mm (130 mm acima dos monitores 24")
-pistao_base_y_off = 80;                   // Orelha de 80 mm à frente da coluna dianteira
-pistao_base_y = pino_y + pistao_base_y_off; // 220 mm
-pistao_furos = [110, 120, 130];
+/* [Pistão a Gás (Porta-malas 500 mm aberto / 300 mm fechado, 480-500 N)] */
+// Base avançada +110 mm (orelha nervurada + clevis duplo cisalhamento na coluna)
+// e 130 mm abaixo do pino inferior (dH = 380 mm): compensa a progressão K≈1.30 do gás,
+// garante folga de curso (488.5 mm em +75° / 307.8 mm em -45°) e equilíbrio biestável suave!
+pistao_base_z_rel = pino_inf_z_rel - 130; // 820 mm (fundo da nervura em 740 mm -> 50 mm acima do monitor 24")
+pistao_base_y_off = 110;                  // Orelha nervurada de 110 mm à frente da coluna dianteira
+pistao_base_y = pino_y + pistao_base_y_off; // 250 mm
+pistao_furos = [95, 105, 115];            // Furos de regulagem no braço superior (padrão = 105 mm)
 pistao_furo_dist = pistao_furos[pistao_furo_idx];
 pistao_x_centro = mesa_larg / 2 + 22;     // ±597 mm (lado EXTERNO das colunas da torre)
 pistao_cil_d = 22;
 pistao_haste_d = 10;
 pistao_fechado_ref = 300;
 pistao_aberto_ref = 500;
+pistao_forca_nom = 500;                   // Força nominal por pistão na extensão (N) — recomendado 480-500 N
+pistao_k_prog = 1.30;                     // Fator de progressão real de pistão automotivo (F_fechado / F_aberto)
+pistao_atrito = 30;                       // Atrito interno típico dos retentores por pistão (N)
+
+// Massas realistas para cálculo de telemetria física no console
+massa_tv = 18.9;                          // LG OLED C1 55"
+massa_sb = 7.7;                           // Soundbar Samsung 11.1.4
+massa_quadro_elg = 7.5;                   // Quadro "H" + suporte ELG + suportes L + alças + ferragens
+massa_suspensa = massa_tv + massa_sb + massa_quadro_elg; // 34.1 kg
+massa_bracos = 4.0;                       // 4 braços + barra sync + buchas/pinos + metade dos pistões
 
 /* [TV LG OLED C1 55", Suporte ELG e Soundbar Samsung] */
 tv_larg = 1230;
@@ -113,7 +126,7 @@ mon_lat_ang = 25;          // Ângulo para dentro (graus)
 mon_c_costas_y = (cenario_monitores == 1) ? 100 : 160;
 
 // ============================================================================
-// CÁLCULOS CINEMÁTICOS DERIVADOS
+// CÁLCULOS CINEMÁTICOS E FÍSICOS DERIVADOS
 // ============================================================================
 // Se usar_animacao=true, faz ida e volta suave (+75 -> angulo_min_tv -> +75)
 angulo_braco = usar_animacao
@@ -140,13 +153,45 @@ quadro_base_z = pino_inf_front_z - quadro_drop;
 // Face frontal do quadro móvel em Y
 quadro_front_y = pino_front_y + quadro_tubo_y / 2;
 
-// Comprimento real do pistão no ângulo atual (e extremos +75° e -20°)
+// Comprimento real do pistão no ângulo dado
 function pistao_len_para(ang, dist_furo) =
     let(
         p0 = [pistao_base_y, z_tampo + pistao_base_z_rel],
         p1 = [pino_y + dist_furo * cos(ang), pino_sup_traseiro_z + dist_furo * sin(ang)]
     )
     norm(p1 - p0);
+
+// Braço de momento efetivo d_eff (mm) do pistão em relação ao pivô superior
+function pistao_deff_para(ang, dist_furo) =
+    let(
+        vx = (pino_y + dist_furo * cos(ang)) - pistao_base_y,
+        vz = (pino_sup_traseiro_z + dist_furo * sin(ang)) - (z_tampo + pistao_base_z_rel),
+        L = sqrt(vx * vx + vz * vz),
+        ux = vx / L,
+        uz = vz / L
+    )
+    dist_furo * (cos(ang) * uz - sin(ang) * ux);
+
+// Força real de 1 pistão a gás (N) considerando progressão K na compressão
+function pistao_forca_para(ang, dist_furo) =
+    let(
+        L = pistao_len_para(ang, dist_furo),
+        curso = pistao_aberto_ref - pistao_fechado_ref,
+        comp = max(0, min(1, (pistao_aberto_ref - L) / curso))
+    )
+    pistao_forca_nom * (1 + (pistao_k_prog - 1) * comp);
+
+// Torque gravitacional no mecanismo do paralelogramo (N·m)
+function tau_grav_para(ang) =
+    (massa_suspensa * (braco_len / 1000) + massa_bracos * (braco_len / 2000)) * 9.81 * cos(ang);
+
+// Torque total dos 2 pistões (N·m)
+function tau_pistao_para(ang, dist_furo) =
+    2 * pistao_forca_para(ang, dist_furo) * (pistao_deff_para(ang, dist_furo) / 1000);
+
+// Saldo tangencial equivalente na alça (kgf): + empurra p/ cima | - tende a descer
+function forca_mao_para(ang, dist_furo) =
+    (tau_pistao_para(ang, dist_furo) - tau_grav_para(ang)) / (braco_len / 1000) / 9.81;
 
 pistao_len_atual = pistao_len_para(angulo_braco, pistao_furo_dist);
 pistao_len_pc    = pistao_len_para(75, pistao_furo_dist);
@@ -164,5 +209,10 @@ cor_quadro      = [0.25, 0.45, 0.35];
 cor_pistao_cil  = [0.12, 0.12, 0.14];
 cor_pistao_haste= [0.80, 0.82, 0.85];
 cor_pino        = [0.85, 0.65, 0.15];
+cor_parafuso    = [0.28, 0.30, 0.34]; // Aço carbono escurecido classe 8.8
+cor_aco_zincado = [0.76, 0.78, 0.82]; // Arruelas e porcas zincadas
+cor_bucha       = [0.72, 0.56, 0.24]; // Bucha de aço/latão usinada (destaque visual)
+cor_tecnil      = [0.93, 0.92, 0.86]; // Arruelas de nylon/tecnil
 cor_elg         = [0.10, 0.10, 0.12];
 cor_alca        = [0.85, 0.25, 0.20];
+

@@ -13,8 +13,8 @@ usar_animacao = false;
 angulo_braco_manual = -45; // [-45:1:75]
 // Ângulo mínimo da animação e cálculo do pistão no Modo TV
 angulo_min_tv = -45; // [-45:5:-20]
-// Furo de regulagem do pistão no braço superior (0=110mm, 1=120mm, 2=130mm)
-pistao_furo_idx = 1; // [0:110 mm, 1:120 mm (Padrão -45 deg), 2:130 mm]
+// Furo de regulagem do pistão no braço superior (0=95mm, 1=105mm, 2=115mm)
+pistao_furo_idx = 1; // [0:95 mm, 1:105 mm (Padrao 500N -45 deg), 2:115 mm]
 // Posicionamento dos 3 monitores
 cenario_monitores = 2; // [1:Cenário 1 (Recuado), 2:Cenário 2 (À frente da torre)]
 
@@ -22,6 +22,7 @@ mostrar_mesa = true;
 mostrar_torre = true;
 mostrar_pantografo = true;
 mostrar_envelopes = true;
+mostrar_fixacao_parede = true;
 mostrar_teto = false;
 pe_direito = 2650; // [2300:50:3200]
 
@@ -77,12 +78,19 @@ tv_centro_z     = tv_base_z + tv_alt / 2;
 folga_y_central = (pino_front_y - quadro_tubo_y / 2) - y_front_mon_central;
 folga_y_lateral = (pino_front_y - quadro_tubo_y / 2) - y_ponta_mon_lat;
 
+// Telemetria física do pistão (K = 1.30, massa suspensa realista = 34.1 kg)
+f_mao_atual = forca_mao_para(angulo_braco, pistao_furo_dist);
+f_mao_pc    = forca_mao_para(75, pistao_furo_dist);
+f_mao_0     = forca_mao_para(0, pistao_furo_dist);
+f_mao_tv    = forca_mao_para(angulo_min_tv, pistao_furo_dist);
+
 echo("============================================================");
-echo(str("CONFIG: Braco=", braco_len, " mm | PinoInf=", pino_inf_z_rel, " mm | ELG_off=", elg_z_offset, " mm | Torre=", torre_alt, " mm"));
+echo(str("CONFIG: Braco=", braco_len, " mm | PinoInf=", pino_inf_z_rel, " mm | ELG_off=", elg_z_offset, " mm | Torre=", torre_alt, " mm | Pinos=M", pino_art_d, " 8.8"));
 echo(str("ANGULO BRACO: ", round(angulo_braco * 10) / 10, " deg | Pino frontal Y = ", round(pino_front_y), " mm"));
 echo(str("ALTURAS (Z_rel tampo): Base Soundbar = ", round(sb_base_z_rel), " mm | Base Alca = ", round(alca_base_z_rel), " mm | Braco Inf sobre 24\" = ", round(z_braco_inf_em_mon), " mm"));
 echo(str("TV (do piso): Base = ", round(tv_base_z), " mm | Centro = ", round(tv_centro_z), " mm | Topo = ", round(tv_topo_z), " mm (Pe-direito = ", pe_direito, " mm)"));
-echo(str("PISTAO (furo ", pistao_furo_dist, " mm): Atual = ", round(pistao_len_atual), " mm | +75 deg = ", round(pistao_len_pc), " mm | ", angulo_min_tv, " deg = ", round(pistao_len_tv), " mm | Curso = ", round(pistao_len_pc - pistao_len_tv), " mm"));
+echo(str("PISTAO 2x", pistao_forca_nom, "N (furo ", pistao_furo_dist, " mm, base +", pistao_base_y_off, " mm): Atual = ", round(pistao_len_atual * 10) / 10, " mm | +75 deg = ", round(pistao_len_pc * 10) / 10, " mm | ", angulo_min_tv, " deg = ", round(pistao_len_tv * 10) / 10, " mm | Curso = ", round((pistao_len_pc - pistao_len_tv) * 10) / 10, " mm"));
+echo(str("EQUILIBRIO NA ALCA (K=", pistao_k_prog, ", ", massa_suspensa, " kg): Atual = ", round(f_mao_atual * 10) / 10, " kgf | +75 deg = ", round(f_mao_pc * 10) / 10, " kgf | 0 deg = ", round(f_mao_0 * 10) / 10, " kgf | ", angulo_min_tv, " deg = ", round(f_mao_tv * 10) / 10, " kgf (+ sobe / - apoia no batente)"));
 echo(str("FOLGA Y REAL: vs Central (Y=", round(y_front_mon_central), ") = ", round(folga_y_central), " mm | vs Pontas 24\" (Y=", round(y_ponta_mon_lat), ") = ", round(folga_y_lateral), " mm"));
 
 if (z_braco_inf_em_mon < mon_lat_topo_z_rel) {
@@ -97,10 +105,11 @@ if (sb_base_z_rel < mon_lat_topo_z_rel && folga_y_lateral < 0) {
 if (sb_base_z_rel < 40) {
     echo(str("ALERTA TAMPO: Soundbar muito proxima ou colidindo com o tampo/teclado (Z_rel = ", round(sb_base_z_rel), " mm)!"));
 }
-if (pistao_len_tv < pistao_fechado_ref - 20 || pistao_len_pc > pistao_aberto_ref + 15) {
-    echo("ALERTA PISTAO: Curso fora da faixa recomendada — ajustar pistao_furo_idx!");
+if (pistao_len_tv < pistao_fechado_ref + 3 || pistao_len_pc > pistao_aberto_ref - 3) {
+    echo(str("ALERTA PISTAO: Folga de fim de curso insuficiente (ref ", pistao_fechado_ref, "..", pistao_aberto_ref, " mm) — ajustar pistao_furo_idx!"));
 }
 if (tv_topo_z > pe_direito - 30) {
     echo("ALERTA TETO: Topo da TV muito proximo ou colidindo com o pe-direito!");
 }
 echo("============================================================");
+

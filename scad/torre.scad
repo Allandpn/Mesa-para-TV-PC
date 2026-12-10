@@ -40,8 +40,9 @@ module torre_desmontavel() {
     color(cor_metal_20x20) {
         espelhar_x() {
             // Mão francesa da sapata avançada até Z_rel = 120 mm na coluna dianteira
+            // Termina em Y = sapata_prof - 55 (345 mm) deixando espaço livre para arruela/chave do M8 em Y = 380
             tubo_entre(
-                [x_col_c, sapata_prof - 15, z0 + 30],
+                [x_col_c, sapata_prof - 55, z0 + 30],
                 [x_col_c, torre_prof, z0 + sapata_mao_h],
                 tubo_20, tubo_20
             );
@@ -83,26 +84,51 @@ module torre_desmontavel() {
         }
     }
 
+    // --- PONTEIRAS PLÁSTICAS NAS PONTAS FRONTAIS DAS SAPATAS ---
+    color([0.10, 0.10, 0.11]) {
+        espelhar_x() {
+            caixa(x_col - 0.5, sapata_prof, z0 - 0.5, col_x + 1, 4, 31);
+        }
+    }
+
+    // --- BUCHAS TUBULARES SOLDADAS NAS COLUNAS DIANTEIRAS (PIVÔS M10 DO PANTÓGRAFO) ---
+    // Impedem amassamento da parede do metalon ao apertar e ovalização dos furos com o tempo
+    espelhar_x() {
+        bucha_tubular([x_col, pino_y, pino_inf_traseiro_z],
+                      [hx,    pino_y, pino_inf_traseiro_z],
+                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.8);
+        bucha_tubular([x_col, pino_y, pino_sup_traseiro_z],
+                      [hx,    pino_y, pino_sup_traseiro_z],
+                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.8);
+    }
+
+    // --- CANTONEIRAS SUPERIORES DA TORRE NA PAREDE (TRAVAMENTO LATERAL + ANTI-TOMBAMENTO) ---
+    if (mostrar_fixacao_parede) {
+        espelhar_x() {
+            cantoneira_parede_realista(x_col, z_trav_sup + 15, dir_aba = -1, aba_parede = 45, aba_tubo = 30, alt = 45);
+        }
+    }
+
     // --- DEGRAU DE MDF (20 cm ACIMA DO TAMPO) PARA BRAÇO DO MONITOR CENTRAL 29" ---
     color(cor_mdf) {
         caixa_cx(0, z0 + degrau_z_rel - degrau_esp, degrau_larg, degrau_prof, degrau_esp);
     }
 
-    // --- 4 PARAFUSOS PASSANTES M8 (FIXAÇÃO TORRE <-> MESA) ---
-    color(cor_pino) {
-        espelhar_x() {
-            for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
-                // Haste M8 atravessando sapata (30) + MDF (15) + longarina mesa (30)
-                translate([x_col_c, yp, mesa_alt_metal - mesa_trav_h - 12])
-                    cylinder(h = 30 + tampo_esp + mesa_trav_h + 24, d = 8, $fn = 16);
-                // Cabeça / arruela larga superior
-                translate([x_col_c, yp, z0 + 30])
-                    cylinder(h = 6, d = 22, $fn = 20);
-                // Porca parlock inferior
-                translate([x_col_c, yp, mesa_alt_metal - mesa_trav_h - 10])
-                    cylinder(h = 8, d = 18, $fn = 6);
-            }
+    // --- 4 PARAFUSOS PASSANTES M8 8.8 + BUCHAS ESPAÇADORAS AÇO-AÇO (TORRE <-> MESA) ---
+    // Bucha espaçadora interna (Ø13xØ8.4) atravessando sapata (30) + MDF (15) + longarina (30)
+    // impede que o MDF esmague com o tempo e que os tubos metalon amassem no aperto!
+    espelhar_x() {
+        for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
+            z_bot_long = mesa_alt_metal - mesa_trav_h;
+            z_top_sap  = z0 + 30;
+            // Bucha espaçadora contínua aço-aço (sapata + MDF + longarina)
+            bucha_tubular([x_col_c, yp, z_bot_long], [x_col_c, yp, z_top_sap],
+                          d_ext = 13, d_int = 8.4, saliencia = 0.4);
+            // Parafuso sextavado M8x100 classe 8.8 + arruelas largas de funileiro + porca parlock
+            parafuso_sextavado([x_col_c, yp, z_top_sap], [x_col_c, yp, z_bot_long],
+                               d = 8, arruela_larga = true);
         }
     }
 }
+
 
