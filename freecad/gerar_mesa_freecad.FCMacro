@@ -1,0 +1,1318 @@
+# -*- coding: utf-8 -*-
+"""
+GERADOR PARAMÉTRICO FREECAD — MESA PC + TORRE DESMONTÁVEL + PANTÓGRAFO TV 55" + SOUNDBAR
+Inclui:
+  - Planilha Paramétrica (00_Parametros) com todas as dimensões, especificações e lista de corte
+  - Sólidos B-Rep organizados em subconjuntos (01..05) com conexões realistas (M10/M8/M6, buchas,
+    arruelas tecnil, clevis duplo cisalhamento, nervuras, batentes tangentes, trava rápida, cantoneiras)
+  - Cotas 3D completas e organizadas por subconjunto (06_Cotas_3D_Mesa, 07_Cotas_3D_Torre,
+    08_Cotas_3D_Pantografo_Pistao, 09_Cotas_3D_Quadro_TV)
+  - Pranchas 2D de Desenho Técnico (TechDraw) com vistas ortográficas e cotas de fabricação
+
+Uso no FreeCAD:
+  - Abra o arquivo pronto `mesa_tv_pc_pantografo.FCStd`, OU
+  - Execute esta macro no FreeCAD (Macro -> Macros -> Executar) alterando ANGULO_BRACO abaixo (-45 a +75).
+"""
+
+import math
+import os
+import FreeCAD as App
+import Part
+
+GUI_UP = getattr(App, "GuiUp", False)
+if GUI_UP:
+    import FreeCADGui as Gui
+
+try:
+    import Draft
+except Exception:
+    Draft = None
+
+# ============================================================================
+# CONFIGURAÇÃO PRINCIPAL DA GERAÇÃO (altere se quiser regerar em outro ângulo)
+# ============================================================================
+ANGULO_BRACO = float(os.environ.get("FC_ANGULO_BRACO", "-45.0"))  # -45 (Modo TV) a +75 (Modo PC)
+PISTAO_FURO_IDX = int(os.environ.get("FC_PISTAO_FURO_IDX", "1")) # 0=95, 1=105 (padrão), 2=115
+CENARIO_MONITORES = int(os.environ.get("FC_CENARIO_MON", "2"))   # 1=Recuado(100), 2=À frente(160)
+MOSTRAR_ENVELOPES = os.environ.get("FC_ENVELOPES", "1") == "1"
+MOSTRAR_PAREDE = True
+PRATELEIRA_PC_INTERNA = True
+
+# ============================================================================
+# PARÂMETROS GEOMÉTRICOS E DE ENGENHARIA (mm) — 1:1 COM SCAD ATUALIZADO
+# ============================================================================
+P = {
+    # Mesa Inferior (Projeto original SketchUp)
+    "mesa_larg": 1150.0,
+    "mesa_prof": 610.0,
+    "mesa_alt_metal": 700.0,
+    "tampo_esp": 15.0,
+    "mesa_perf_x": 20.0,
+    "mesa_perf_y": 30.0,
+    "mesa_trav_h": 30.0,
+    "mesa_mao_comp": 140.0,
+    "prateleira_pc_larg": 275.0,
+    "prateleira_pc_prof": 650.0,
+    "prateleira_pc_z": 300.0,
+    "cantoneira_parede_z": 120.0,
+
+    # Torre Desmontável
+    "torre_prof": 155.0,
+    "col_x": 20.0,
+    "col_y": 30.0,
+    "tubo_20": 20.0,
+    "sapata_prof": 400.0,
+    "sapata_mao_h": 120.0,
+    "sapata_mao_y": 345.0,
+    "parafuso_m8_y1": 55.0,
+    "parafuso_m8_y2": 380.0,
+    "degrau_z_rel": 200.0,
+    "degrau_larg": 240.0,
+    "degrau_prof": 160.0,
+    "degrau_esp": 15.0,
+
+    # Pantógrafo Duplo
+    "braco_len": 360.0,
+    "braco_w": 20.0,
+    "braco_h": 30.0,
+    "braco_ponta_extra": 22.0,
+    "folga_arruela": 3.0,
+    "pino_art_d": 10.0,
+    "bucha_art_d_ext": 16.0,
+    "pino_inf_z_rel": 950.0,
+    "pino_hp": 250.0,
+    "angulo_min_tv": -45.0,
+    "angulo_max_pc": 75.0,
+
+    # Pistões a Gás (500 mm aberto / 300 mm fechado, 480-500 N)
+    "pistao_base_z_off": -130.0,   # Z_rel = 820 mm (dH = 380 mm)
+    "pistao_base_y_off": 110.0,    # Y = 250 mm
+    "pistao_furos": [95.0, 105.0, 115.0],
+    "pistao_x_off": 22.0,          # X = ±597 mm
+    "pistao_cil_d": 22.0,
+    "pistao_haste_d": 10.0,
+    "pistao_aberto_ref": 500.0,
+    "pistao_fechado_ref": 300.0,
+    "pistao_forca_nom": 500.0,
+    "pistao_k_prog": 1.30,
+
+    # Quadro "H", ELG, TV, Soundbar e Alças
+    "quadro_tubo_x": 20.0,
+    "quadro_tubo_y": 20.0,
+    "elg_z_offset": -140.0,
+    "quadro_drop_extra": 10.0,
+    "elg_larg": 445.0,
+    "elg_alt": 120.0,
+    "elg_esp": 30.0,
+    "elg_eixo_base_tv": 340.0,
+    "tv_larg": 1230.0,
+    "tv_prof": 47.0,
+    "tv_alt": 710.0,
+    "sb_larg": 1230.0,
+    "sb_prof": 138.0,
+    "sb_alt": 70.0,
+    "sb_gap_tv": 15.0,
+    "sb_suporte_dist": 700.0,
+    "alca_lat_proj_x": 110.0,
+    "alca_lat_alt": 130.0,
+    "alca_d": 12.0,
+
+    # Monitores (envelopes)
+    "mon_c_larg": 689.0,
+    "mon_c_alt": 313.0,
+    "mon_c_prof": 45.0,
+    "mon_c_topo_z_rel": 650.0,
+    "mon_lat_larg": 325.0,
+    "mon_lat_alt": 540.0,
+    "mon_lat_prof": 45.0,
+    "mon_lat_topo_z_rel": 690.0,
+    "mon_lat_ang": 25.0,
+}
+
+# Derivados
+P["z_tampo"] = P["mesa_alt_metal"] + P["tampo_esp"]                       # 715
+P["hx"] = P["mesa_larg"] / 2.0                                            # 575
+P["pino_y"] = P["torre_prof"] - P["col_y"] / 2.0                          # 140
+P["pino_sup_z_rel"] = P["pino_inf_z_rel"] + P["pino_hp"]                  # 1200
+P["torre_alt"] = P["pino_sup_z_rel"] + 50.0                               # 1250
+P["torre_vao_interno"] = P["mesa_larg"] - 2.0 * P["col_x"]                # 1110
+P["braco_x_centro"] = P["torre_vao_interno"] / 2.0 - P["folga_arruela"] - P["braco_w"] / 2.0  # 542
+P["quadro_larg"] = 2.0 * (P["torre_vao_interno"] / 2.0 - 2.0 * P["folga_arruela"] - P["braco_w"])  # 1058
+P["quadro_drop"] = 410.0 - P["elg_z_offset"] - P["quadro_drop_extra"]     # 540
+P["pistao_base_z_rel"] = P["pino_inf_z_rel"] + P["pistao_base_z_off"]     # 820
+P["pistao_base_y"] = P["pino_y"] + P["pistao_base_y_off"]                 # 250
+P["pistao_furo_dist"] = P["pistao_furos"][PISTAO_FURO_IDX]                # 105
+P["pistao_x_centro"] = P["hx"] + P["pistao_x_off"]                        # 597
+P["mon_c_costas_y"] = 100.0 if CENARIO_MONITORES == 1 else 160.0
+
+th = math.radians(ANGULO_BRACO)
+P["pino_inf_traseiro_z"] = P["z_tampo"] + P["pino_inf_z_rel"]             # 1665
+P["pino_sup_traseiro_z"] = P["z_tampo"] + P["pino_sup_z_rel"]             # 1915
+P["pino_front_y"] = P["pino_y"] + P["braco_len"] * math.cos(th)
+P["pino_inf_front_z"] = P["pino_inf_traseiro_z"] + P["braco_len"] * math.sin(th)
+P["pino_sup_front_z"] = P["pino_sup_traseiro_z"] + P["braco_len"] * math.sin(th)
+P["elg_eixo_z"] = P["pino_inf_front_z"] + P["elg_z_offset"]
+P["tv_base_z"] = P["elg_eixo_z"] - P["elg_eixo_base_tv"]
+P["tv_topo_z"] = P["tv_base_z"] + P["tv_alt"]
+P["sb_topo_z"] = P["tv_base_z"] - P["sb_gap_tv"]
+P["sb_base_z"] = P["sb_topo_z"] - P["sb_alt"]
+P["quadro_base_z"] = P["pino_inf_front_z"] - P["quadro_drop"]
+P["quadro_front_y"] = P["pino_front_y"] + P["quadro_tubo_y"] / 2.0
+
+
+def pistao_len_para(ang_deg, dist_furo):
+    a = math.radians(ang_deg)
+    dy = (P["pino_y"] + dist_furo * math.cos(a)) - P["pistao_base_y"]
+    dz = (P["pino_sup_traseiro_z"] + dist_furo * math.sin(a)) - (P["z_tampo"] + P["pistao_base_z_rel"])
+    return math.hypot(dy, dz)
+
+
+P["pistao_len_atual"] = pistao_len_para(ANGULO_BRACO, P["pistao_furo_dist"])
+P["pistao_len_pc"] = pistao_len_para(75.0, P["pistao_furo_dist"])
+P["pistao_len_tv"] = pistao_len_para(-45.0, P["pistao_furo_dist"])
+
+# ============================================================================
+# CORES
+# ============================================================================
+COR = {
+    "mesa_metal": (0.18, 0.19, 0.22),
+    "metal_30x20": (0.24, 0.27, 0.32),
+    "metal_20x20": (0.38, 0.43, 0.50),
+    "mdf": (0.76, 0.62, 0.46),
+    "braco": (0.15, 0.38, 0.65),
+    "quadro": (0.22, 0.48, 0.36),
+    "pistao_cil": (0.12, 0.12, 0.14),
+    "pistao_haste": (0.82, 0.85, 0.88),
+    "parafuso": (0.28, 0.30, 0.34),
+    "zincado": (0.78, 0.80, 0.84),
+    "parlock_azul": (0.12, 0.40, 0.82),
+    "bucha": (0.76, 0.58, 0.22),
+    "tecnil": (0.94, 0.93, 0.87),
+    "borracha": (0.11, 0.11, 0.12),
+    "elg": (0.11, 0.11, 0.13),
+    "alca": (0.85, 0.24, 0.20),
+    "bucha_parede": (0.64, 0.67, 0.72),
+    "env_tv": (0.12, 0.38, 0.85),
+    "env_sb": (0.65, 0.20, 0.80),
+    "env_mon": (0.12, 0.78, 0.38),
+    "env_tec": (0.90, 0.80, 0.20),
+}
+
+# ============================================================================
+# PRIMITIVAS B-REP (PART)
+# ============================================================================
+V = App.Vector
+
+
+def mk_box(x0, y0, z0, dx, dy, dz):
+    return Part.makeBox(dx, dy, dz, V(x0, y0, z0))
+
+
+def mk_box_cx(y0, z0, dx, dy, dz):
+    return Part.makeBox(dx, dy, dz, V(-dx / 2.0, y0, z0))
+
+
+def mk_cyl_between(p1, p2, d):
+    v1, v2 = V(*p1), V(*p2)
+    dv = v2 - v1
+    L = dv.Length
+    if L < 1e-4:
+        return None
+    return Part.makeCylinder(d / 2.0, L, v1, dv)
+
+
+def mk_tube_hollow_between(p1, p2, d_ext, d_int):
+    c_out = mk_cyl_between(p1, p2, d_ext)
+    c_in = mk_cyl_between(p1, p2, d_int)
+    if c_out is None:
+        return None
+    return c_out.cut(c_in) if c_in is not None else c_out
+
+
+def mk_rect_between(p1, p2, sx, sy, extra=0.0):
+    """Cria tubo retangular (seção sx x sy) ligando p1 a p2, com sobra extra em cada ponta."""
+    v1, v2 = V(*p1), V(*p2)
+    dv = v2 - v1
+    L = dv.Length
+    if L < 1e-4:
+        return None
+    d = dv.normalize()
+    ref = V(1, 0, 0) if abs(d.x) < 0.9 else V(0, 1, 0)
+    ux = (ref - d * ref.dot(d)).normalize()
+    uy = d.cross(ux).normalize()
+
+    p_start = v1 - d * extra
+    pts = [
+        p_start - ux * (sx / 2.0) - uy * (sy / 2.0),
+        p_start + ux * (sx / 2.0) - uy * (sy / 2.0),
+        p_start + ux * (sx / 2.0) + uy * (sy / 2.0),
+        p_start - ux * (sx / 2.0) + uy * (sy / 2.0),
+    ]
+    pts.append(pts[0])
+    wire = Part.makePolygon(pts)
+    face = Part.Face(wire)
+    return face.extrude(d * (L + 2.0 * extra))
+
+
+def mk_tri_prism_yz(x_c, p0_yz, p1_yz, p2_yz, esp):
+    pts = [
+        V(x_c - esp / 2.0, p0_yz[0], p0_yz[1]),
+        V(x_c - esp / 2.0, p1_yz[0], p1_yz[1]),
+        V(x_c - esp / 2.0, p2_yz[0], p2_yz[1]),
+        V(x_c - esp / 2.0, p0_yz[0], p0_yz[1]),
+    ]
+    return Part.Face(Part.makePolygon(pts)).extrude(V(esp, 0, 0))
+
+
+def mk_tri_prism_xz(y_c, p0_xz, p1_xz, p2_xz, esp):
+    pts = [
+        V(p0_xz[0], y_c - esp / 2.0, p0_xz[1]),
+        V(p1_xz[0], y_c - esp / 2.0, p1_xz[1]),
+        V(p2_xz[0], y_c - esp / 2.0, p2_xz[1]),
+        V(p0_xz[0], y_c - esp / 2.0, p0_xz[1]),
+    ]
+    return Part.Face(Part.makePolygon(pts)).extrude(V(0, esp, 0))
+
+
+def mk_hex_prism(p_base, dir_vec, h, d_vertices):
+    d = V(*dir_vec).normalize()
+    ref = V(1, 0, 0) if abs(d.x) < 0.9 else V(0, 1, 0)
+    ux = (ref - d * ref.dot(d)).normalize()
+    uy = d.cross(ux).normalize()
+    r = d_vertices / 2.0
+    pb = V(*p_base)
+    pts = []
+    for k in range(6):
+        ang = math.radians(60 * k)
+        pts.append(pb + ux * (r * math.cos(ang)) + uy * (r * math.sin(ang)))
+    pts.append(pts[0])
+    return Part.Face(Part.makePolygon(pts)).extrude(d * h)
+
+
+def mirror_x_shape(shape):
+    return shape.mirror(V(0, 0, 0), V(1, 0, 0))
+
+
+def both_sides(shape):
+    return [shape, mirror_x_shape(shape)]
+
+
+def add_part(doc, group, name, shapes, color_key, transparency=0, visible=True):
+    valid = [s for s in shapes if s is not None]
+    if not valid:
+        return None
+    comp = Part.makeCompound(valid) if len(valid) > 1 else valid[0]
+    obj = doc.addObject("Part::Feature", name)
+    obj.Shape = comp
+    group.addObject(obj)
+    if GUI_UP and hasattr(obj, "ViewObject") and obj.ViewObject is not None:
+        obj.ViewObject.ShapeColor = COR[color_key]
+        obj.ViewObject.Transparency = transparency
+        obj.ViewObject.Visibility = visible
+        try:
+            obj.ViewObject.LineWidth = 1.0
+        except Exception:
+            pass
+    return obj
+
+
+# ============================================================================
+# GERADORES DE HARDWARE REALISTA (COLETAM SÓLIDOS POR COR/MATERIAL)
+# ============================================================================
+def add_parafuso_shapes(buckets, p1, p2, d=10.0, arruela_larga=False):
+    v1, v2 = V(*p1), V(*p2)
+    dv = v2 - v1
+    L = dv.Length
+    if L < 1e-4:
+        return
+    u = dv.normalize()
+    h_cab = d * 0.65
+    d_cab = d * 1.75
+    d_arr = d * 3.2 if arruela_larga else d * 2.1
+    e_arr = 2.5 if arruela_larga else 2.0
+    h_porca = d * 0.85
+    h_nylon = d * 0.30
+    sobra = 4.0
+
+    # Cabeça sextavada + haste
+    buckets["parafuso"].append(mk_hex_prism(v1 - u * (e_arr + h_cab), u, h_cab, d_cab))
+    buckets["parafuso"].append(
+        mk_cyl_between(v1 - u * e_arr, v1 + u * (L + e_arr + h_porca + h_nylon + sobra), d)
+    )
+    # Arruelas + porca sextavada zincadas
+    buckets["zincado"].append(mk_cyl_between(v1 - u * e_arr, v1, d_arr))
+    buckets["zincado"].append(mk_cyl_between(v2, v2 + u * e_arr, d_arr))
+    buckets["zincado"].append(mk_hex_prism(v2 + u * e_arr, u, h_porca, d_cab))
+    # Anel azul da porca Parlock
+    buckets["parlock_azul"].append(
+        mk_cyl_between(v2 + u * (e_arr + h_porca), v2 + u * (e_arr + h_porca + h_nylon), d * 1.48)
+    )
+
+
+def add_bucha_shapes(buckets, p1, p2, d_ext=16.0, d_int=10.4, saliencia=0.6):
+    v1, v2 = V(*p1), V(*p2)
+    u = (v2 - v1).normalize()
+    buckets["bucha"].append(mk_tube_hollow_between(v1 - u * saliencia, v2 + u * saliencia, d_ext, d_int))
+
+
+def add_tecnil_shapes(buckets, p1, p2, d_ext=24.0, d_int=10.4):
+    buckets["tecnil"].append(mk_tube_hollow_between(p1, p2, d_ext, d_int))
+
+
+def add_cantoneira_parede(buckets_metal, buckets_hw, x_face_in, z_c, aba_parede=45.0, aba_tubo=35.0, alt=50.0, esp=3.0):
+    x_p0 = x_face_in - aba_parede
+    x_t0 = x_face_in - esp
+    x_furo = x_face_in - aba_parede * 0.58
+    for s in [
+        mk_box(x_p0, 0, z_c - alt / 2.0, aba_parede, esp, alt),
+        mk_box(x_t0, 0, z_c - alt / 2.0, esp, aba_tubo, alt),
+        mk_box(x_face_in - 16.0, 0, z_c - alt / 2.0, 16.0, 16.0, esp),
+    ]:
+        buckets_metal.extend(both_sides(s))
+
+    for sx in (1.0, -1.0):
+        xf = sx * x_furo
+        buckets_hw["bucha_parede"].append(mk_cyl_between((xf, 0, z_c), (xf, -50.0, z_c), 10.0))
+        buckets_hw["zincado"].append(mk_cyl_between((xf, esp, z_c), (xf, esp + 2.0, z_c), 20.0))
+        buckets_hw["parafuso"].append(mk_hex_prism((xf, esp + 2.0, z_c), (0, 1, 0), 6.0, 14.0))
+
+
+# ============================================================================
+# 1. PLANILHA PARAMÉTRICA E LISTA DE CORTE (Spreadsheet)
+# ============================================================================
+def criar_planilha_parametros(doc):
+    sh = doc.addObject("Spreadsheet::Sheet", "Parametros_e_Cotas")
+    sh.Label = "00_Parametros_e_Lista_Corte"
+
+    rows = [
+        ("SECAO", "PARAMETRO", "VALOR", "UNID", "OBSERVACAO"),
+        ("MESA INFERIOR", "mesa_larg", P["mesa_larg"], "mm", "Largura externa total (X = -575..+575)"),
+        ("MESA INFERIOR", "mesa_prof", P["mesa_prof"], "mm", "Profundidade externa (Y = 0..610)"),
+        ("MESA INFERIOR", "mesa_alt_metal", P["mesa_alt_metal"], "mm", "Altura estrutura metalon 20x30"),
+        ("MESA INFERIOR", "tampo_esp", P["tampo_esp"], "mm", "MDF 15 mm -> Z_tampo = 715 mm"),
+        ("MESA INFERIOR", "prateleira_pc_larg", P["prateleira_pc_larg"], "mm", "Medido da face externa do pe esq (vao livre 855 mm)"),
+        ("MESA INFERIOR", "prateleira_pc_prof", P["prateleira_pc_prof"], "mm", "Profundidade prateleira gabinete PC"),
+        ("MESA INFERIOR", "prateleira_pc_z", P["prateleira_pc_z"], "mm", "Altura prateleira PC do piso"),
+        ("MESA INFERIOR", "cantoneira_inf_z", P["cantoneira_parede_z"], "mm", "Fixacao parede inferior (bucha S10)"),
+        ("MESA INFERIOR", "cantoneira_sup_z", P["mesa_alt_metal"] - P["mesa_trav_h"] - 15.0, "mm", "Fixacao parede superior sob o tampo (bucha S10)"),
+        ("TORRE", "torre_alt", P["torre_alt"], "mm", "Altura acima do tampo (Z_topo = 1965 mm)"),
+        ("TORRE", "torre_prof", P["torre_prof"], "mm", "Profundidade colunas (Y = 0..155)"),
+        ("TORRE", "torre_vao_interno", P["torre_vao_interno"], "mm", "Vao interno entre colunas 30x20"),
+        ("TORRE", "sapata_prof", P["sapata_prof"], "mm", "Sapata 30x20 sobre tampo (Y = 0..400)"),
+        ("TORRE", "sapata_mao_y", P["sapata_mao_y"], "mm", "Fim da mao francesa na sapata (livre do M8)"),
+        ("TORRE", "sapata_mao_h", P["sapata_mao_h"], "mm", "Altura da mao francesa na coluna dianteira"),
+        ("TORRE", "parafuso_m8_y1", P["parafuso_m8_y1"], "mm", "Parafuso M8x100 traseiro c/ bucha aco-aco"),
+        ("TORRE", "parafuso_m8_y2", P["parafuso_m8_y2"], "mm", "Parafuso M8x100 dianteiro (entre-eixos = 325 mm)"),
+        ("TORRE", "degrau_z_rel", P["degrau_z_rel"], "mm", "Degrau MDF 240x160 para monitor central 29 pol"),
+        ("PANTOGRAFO", "braco_len", P["braco_len"], "mm", "Distancia entre-centros dos pinos M10"),
+        ("PANTOGRAFO", "pino_y", P["pino_y"], "mm", "Eixo dos pinos traseiros na coluna dianteira"),
+        ("PANTOGRAFO", "pino_inf_z_rel", P["pino_inf_z_rel"], "mm", "Pino inferior acima do tampo (Z = 1665 mm)"),
+        ("PANTOGRAFO", "pino_sup_z_rel", P["pino_sup_z_rel"], "mm", "Pino superior acima do tampo (Z = 1915 mm)"),
+        ("PANTOGRAFO", "pino_hp", P["pino_hp"], "mm", "Altura do paralelogramo (Hp)"),
+        ("PANTOGRAFO", "pino_art_d", P["pino_art_d"], "mm", "8 articulacoes M10x70 classe 8.8 + buchas Ø16"),
+        ("PANTOGRAFO", "angulo_modelo", ANGULO_BRACO, "deg", "Angulo atual (-45 Modo TV / +75 Modo PC)"),
+        ("PISTAO A GAS", "pistao_forca_nom", P["pistao_forca_nom"], "N", "Par 480-500 N nominal (500 aberto / 300 fechado)"),
+        ("PISTAO A GAS", "pistao_base_z_rel", P["pistao_base_z_rel"], "mm", "Base pistao acima tampo (dH = 380 mm)"),
+        ("PISTAO A GAS", "pistao_base_y_off", P["pistao_base_y_off"], "mm", "Avanco orelha nervurada -> Y = 250 mm"),
+        ("PISTAO A GAS", "pistao_furo_dist", P["pistao_furo_dist"], "mm", "Furo padrao no braco superior (reg. 95/105/115)"),
+        ("PISTAO A GAS", "pistao_len_pc_75", round(P["pistao_len_pc"], 1), "mm", "Comprimento em +75 deg (folga 11.5 mm p/ 500 mm)"),
+        ("PISTAO A GAS", "pistao_len_tv_m45", round(P["pistao_len_tv"], 1), "mm", "Comprimento em -45 deg (folga 7.8 mm p/ 300 mm)"),
+        ("QUADRO H", "quadro_larg", P["quadro_larg"], "mm", "Largura externa quadro H (entre arruelas tecnil)"),
+        ("QUADRO H", "quadro_drop", P["quadro_drop"], "mm", "Prolongamento abaixo do pino inferior frontal"),
+        ("QUADRO H", "elg_z_offset", P["elg_z_offset"], "mm", "Offset vertical eixo ELG relativo ao pino inf"),
+        ("QUADRO H", "sb_suporte_dist", P["sb_suporte_dist"], "mm", "Distancia entre os 2 suportes L Samsung"),
+        ("QUADRO H", "tv_base_z_piso", round(P["tv_base_z"], 1), "mm", "Altura base TV do piso no angulo atual"),
+        ("QUADRO H", "tv_topo_z_piso", round(P["tv_topo_z"], 1), "mm", "Altura topo TV do piso no angulo atual"),
+        ("QUADRO H", "sb_folga_tampo", round(P["sb_base_z"] - P["z_tampo"], 1), "mm", "Folga base Soundbar acima do tampo"),
+    ]
+    for idx, r in enumerate(rows, start=1):
+        sh.set(f"A{idx}", str(r[0]))
+        sh.set(f"B{idx}", str(r[1]))
+        sh.set(f"C{idx}", str(r[2]))
+        sh.set(f"D{idx}", str(r[3]))
+        sh.set(f"E{idx}", str(r[4]))
+    return sh
+
+
+# ============================================================================
+# 2. CONSTRUÇÃO DOS 5 SUBCONJUNTOS 3D B-REP
+# ============================================================================
+def construir_mesa_inferior(doc):
+    grp = doc.addObject("App::DocumentObjectGroup", "G01_Mesa_Inferior")
+    grp.Label = "01_Mesa_Inferior"
+    hx = P["hx"]
+    px, py, th_m = P["mesa_perf_x"], P["mesa_perf_y"], P["mesa_trav_h"]
+    alt_m, prof_m = P["mesa_alt_metal"], P["mesa_prof"]
+
+    metal = []
+    # 4 pés 20x30 (sobre ponteiras de 6 mm)
+    metal.extend(both_sides(mk_box(hx - px, 0, 6, px, py, alt_m - th_m - 6)))
+    metal.extend(both_sides(mk_box(hx - px, prof_m - py, 6, px, py, alt_m - th_m - 6)))
+    # Quadro superior
+    metal.append(mk_box_cx(0, alt_m - th_m, P["mesa_larg"], px, th_m))
+    metal.append(mk_box_cx(prof_m - px, alt_m - th_m, P["mesa_larg"], px, th_m))
+    metal.extend(both_sides(mk_box(hx - px, px, alt_m - th_m, px, prof_m - 2 * px, th_m)))
+    metal.append(mk_box_cx(px, alt_m - th_m, px, prof_m - 2 * px, th_m))
+    # 4 mãos francesas superiores
+    mc = P["mesa_mao_comp"]
+    metal.extend(both_sides(mk_rect_between((hx - px, 10, alt_m - th_m - mc), (hx - px - mc, 10, alt_m - th_m), 16, 16)))
+    metal.extend(both_sides(mk_rect_between((hx - px, prof_m - 10, alt_m - th_m - mc), (hx - px - mc, prof_m - 10, alt_m - th_m), 16, 16)))
+    # 2 travessas laterais inferiores
+    metal.extend(both_sides(mk_box(hx - px, py, P["prateleira_pc_z"] - th_m, px, prof_m - 2 * py, th_m)))
+
+    # Suporte prateleira PC (lado esquerdo) + barra de contenção fiel ao SketchUp
+    dir_p = 1.0 if PRATELEIRA_PC_INTERNA else -1.0
+    x_bp = (-hx + px) if PRATELEIRA_PC_INTERNA else (-hx)
+    comp_b = (P["prateleira_pc_larg"] - px - 10.0) if PRATELEIRA_PC_INTERNA else (P["prateleira_pc_larg"] - 15.0)
+    for yp in (py / 2.0, prof_m - py / 2.0):
+        metal.append(mk_box(min(x_bp, x_bp + dir_p * comp_b), yp - 10, P["prateleira_pc_z"] - 20, comp_b, 20, 20))
+        metal.append(mk_rect_between((x_bp + dir_p * 4, yp, P["prateleira_pc_z"] - 165),
+                                     (x_bp + dir_p * (comp_b - 22), yp, P["prateleira_pc_z"] - 18), 18, 18))
+    if PRATELEIRA_PC_INTERNA:
+        metal.append(mk_box(-hx + 2, py, P["prateleira_pc_z"] + P["tampo_esp"] + 40, 16, prof_m - 2 * py, 16))
+    # Abas fixação tampo
+    for xa in (-hx + px, 0.0, hx - px - 24.0):
+        for ya in (120.0, prof_m - 140.0):
+            metal.append(mk_box(xa, ya, alt_m - 4, 24, 20, 4))
+
+    # Ponteiras borracha nos 4 pés
+    ponteiras = []
+    ponteiras.extend(both_sides(mk_box(hx - px - 1, -1, 0, px + 2, py + 2, 6)))
+    ponteiras.extend(both_sides(mk_box(hx - px - 1, prof_m - py - 1, 0, px + 2, py + 2, 6)))
+
+    # Cantoneiras de parede (inferior Z=120 + superior Z=655)
+    hw_parede = {"bucha_parede": [], "zincado": [], "parafuso": []}
+    if MOSTRAR_PAREDE:
+        add_cantoneira_parede(metal, hw_parede, hx - px, P["cantoneira_parede_z"], alt=50.0)
+        add_cantoneira_parede(metal, hw_parede, hx - px, alt_m - th_m - 15.0, alt=40.0)
+
+    # Tampos MDF
+    x_prat0 = (-hx + px) if PRATELEIRA_PC_INTERNA else (-hx - P["prateleira_pc_larg"])
+    larg_prat = (P["prateleira_pc_larg"] - px) if PRATELEIRA_PC_INTERNA else P["prateleira_pc_larg"]
+    mdfs = [
+        mk_box_cx(0, alt_m, P["mesa_larg"], prof_m, P["tampo_esp"]),
+        mk_box(x_prat0, (prof_m - P["prateleira_pc_prof"]) / 2.0, P["prateleira_pc_z"], larg_prat, P["prateleira_pc_prof"], P["tampo_esp"]),
+    ]
+
+    add_part(doc, grp, "Mesa_Estrutura_Metalon_20x30", metal, "mesa_metal")
+    add_part(doc, grp, "Mesa_Ponteiras_Pes", ponteiras, "borracha")
+    add_part(doc, grp, "Mesa_Tampos_MDF_15mm", mdfs, "mdf")
+    if MOSTRAR_PAREDE:
+        add_part(doc, grp, "Mesa_Buchas_S10_Parede", hw_parede["bucha_parede"], "bucha_parede")
+        add_part(doc, grp, "Mesa_Arruelas_Parede", hw_parede["zincado"], "zincado")
+        add_part(doc, grp, "Mesa_Parafusos_Parede", hw_parede["parafuso"], "parafuso")
+    return grp
+
+
+def construir_torre(doc):
+    grp = doc.addObject("App::DocumentObjectGroup", "G02_Torre_Desmontavel")
+    grp.Label = "02_Torre_Desmontavel"
+    hx, col_x, col_y, t20 = P["hx"], P["col_x"], P["col_y"], P["tubo_20"]
+    x_col = hx - col_x
+    x_col_c = hx - col_x / 2.0
+    y_col_f = P["torre_prof"] - col_y
+    z0 = P["z_tampo"]
+    z_trav_inf = z0 + P["degrau_z_rel"] - P["degrau_esp"] - 30.0
+    z_trav_sup = z0 + P["pino_sup_z_rel"] - 15.0
+
+    m30 = []
+    m30.extend(both_sides(mk_box(x_col, 0, z0, col_x, P["sapata_prof"], 30)))
+    m30.extend(both_sides(mk_box(x_col, 0, z0 + 30, col_x, col_y, P["torre_alt"] - 30)))
+    m30.extend(both_sides(mk_box(x_col, y_col_f, z0 + 30, col_x, col_y, P["torre_alt"] - 30)))
+    m30.extend(both_sides(mk_box(x_col, col_y, z0 + P["torre_alt"] - 30, col_x, P["torre_prof"] - 2 * col_y, 30)))
+    m30.append(mk_box_cx(0, z_trav_inf, P["torre_vao_interno"], col_x, 30))
+    m30.append(mk_box_cx(0, z_trav_sup, P["torre_vao_interno"], col_x, 30))
+
+    m20 = []
+    # Mão francesa sapata (Y=345 -> livre do M8 em Y=380)
+    m20.extend(both_sides(mk_rect_between((x_col_c, P["sapata_mao_y"], z0 + 30), (x_col_c, P["torre_prof"], z0 + P["sapata_mao_h"]), t20, t20)))
+    # Diagonais laterais
+    m20.extend(both_sides(mk_rect_between((x_col_c, col_y / 2.0, z0 + 120), (x_col_c, P["pino_y"], z0 + 650), t20, t20)))
+    m20.extend(both_sides(mk_rect_between((x_col_c, P["pino_y"], z0 + 650), (x_col_c, col_y / 2.0, z0 + P["pino_sup_z_rel"]), t20, t20)))
+    # Mãos francesas superiores traseiras
+    m20.extend(both_sides(mk_rect_between((x_col, 10, z_trav_sup - 200), (x_col - 200, 10, z_trav_sup), t20, t20)))
+    # Estrutura do degrau do monitor central 29"
+    for sx in (-1.0, 1.0):
+        x_mf = sx * (P["degrau_larg"] / 2.0 - 30.0)
+        m20.append(mk_box(x_mf - t20 / 2.0, 0, z0, t20, t20, z_trav_inf - z0))
+        m20.append(mk_box(x_mf - t20 / 2.0, col_x, z0 + P["degrau_z_rel"] - P["degrau_esp"] - t20, t20, P["degrau_prof"] - col_x, t20))
+        m20.append(mk_rect_between((x_mf, 10, z0 + 35), (x_mf, P["degrau_prof"] - 20, z0 + P["degrau_z_rel"] - P["degrau_esp"] - t20), t20, t20))
+
+    ponteiras = both_sides(mk_box(x_col - 0.5, P["sapata_prof"], z0 - 0.5, col_x + 1, 4, 31))
+    degrau_mdf = [mk_box_cx(0, z0 + P["degrau_z_rel"] - P["degrau_esp"], P["degrau_larg"], P["degrau_prof"], P["degrau_esp"])]
+
+    hw = {"parafuso": [], "zincado": [], "parlock_azul": [], "bucha": [], "bucha_parede": []}
+    # Buchas soldadas nas colunas dianteiras (pivôs M10)
+    for sx in (1.0, -1.0):
+        for zp in (P["pino_inf_traseiro_z"], P["pino_sup_traseiro_z"]):
+            add_bucha_shapes(hw, (sx * x_col, P["pino_y"], zp), (sx * hx, P["pino_y"], zp),
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.8)
+    # 4 Parafusos passantes M8x100 + buchas espaçadoras aço-aço (sapata + MDF + longarina)
+    z_bot_long = P["mesa_alt_metal"] - P["mesa_trav_h"]
+    z_top_sap = z0 + 30.0
+    for sx in (1.0, -1.0):
+        for yp in (P["parafuso_m8_y1"], P["parafuso_m8_y2"]):
+            add_bucha_shapes(hw, (sx * x_col_c, yp, z_bot_long), (sx * x_col_c, yp, z_top_sap),
+                             d_ext=13.0, d_int=8.4, saliencia=0.4)
+            add_parafuso_shapes(hw, (sx * x_col_c, yp, z_top_sap), (sx * x_col_c, yp, z_bot_long),
+                                d=8.0, arruela_larga=True)
+
+    # Cantoneiras superiores da torre na parede
+    if MOSTRAR_PAREDE:
+        add_cantoneira_parede(m30, hw, x_col, z_trav_sup + 15.0, aba_parede=45.0, aba_tubo=30.0, alt=45.0)
+
+    add_part(doc, grp, "Torre_Metalon_30x20", m30, "metal_30x20")
+    add_part(doc, grp, "Torre_Travamentos_20x20", m20, "metal_20x20")
+    add_part(doc, grp, "Torre_Ponteiras_Sapatas", ponteiras, "borracha")
+    add_part(doc, grp, "Torre_Degrau_MDF", degrau_mdf, "mdf")
+    add_part(doc, grp, "Torre_Buchas_Internas", hw["bucha"], "bucha")
+    add_part(doc, grp, "Torre_Parafusos_M8_88", hw["parafuso"], "parafuso")
+    add_part(doc, grp, "Torre_Arruelas_Porcas", hw["zincado"], "zincado")
+    add_part(doc, grp, "Torre_Aneis_Parlock", hw["parlock_azul"], "parlock_azul")
+    if MOSTRAR_PAREDE:
+        add_part(doc, grp, "Torre_Buchas_S10_Parede", hw["bucha_parede"], "bucha_parede")
+    return grp
+
+
+def construir_pantografo_e_pistoes(doc):
+    grp = doc.addObject("App::DocumentObjectGroup", "G03_Pantografo_e_Pistoes")
+    grp.Label = "03_Pantografo_e_Pistoes"
+
+    hx = P["hx"]
+    x_col_in = hx - P["col_x"]
+    hx_q = P["quadro_larg"] / 2.0
+    xc_br = P["braco_x_centro"]
+    x_br_out = xc_br + P["braco_w"] / 2.0
+    x_br_in = xc_br - P["braco_w"] / 2.0
+    xc_p = P["pistao_x_centro"]
+
+    bracos = []
+    suportes = []
+    cilindros = []
+    hastes = []
+    borrachas = []
+    travas_vermelhas = []
+    hw = {"parafuso": [], "zincado": [], "parlock_azul": [], "bucha": [], "tecnil": []}
+
+    # 4 Braços 30x20 em pé + barra sincronizadora
+    bracos.extend(both_sides(mk_rect_between(
+        (xc_br, P["pino_y"], P["pino_inf_traseiro_z"]),
+        (xc_br, P["pino_front_y"], P["pino_inf_front_z"]),
+        P["braco_w"], P["braco_h"], extra=P["braco_ponta_extra"]
+    )))
+    bracos.extend(both_sides(mk_rect_between(
+        (xc_br, P["pino_y"], P["pino_sup_traseiro_z"]),
+        (xc_br, P["pino_front_y"], P["pino_sup_front_z"]),
+        P["braco_w"], P["braco_h"], extra=P["braco_ponta_extra"]
+    )))
+    y_sync = P["pino_y"] + (P["braco_len"] / 2.0) * math.cos(th)
+    z_sync = P["pino_sup_traseiro_z"] + (P["braco_len"] / 2.0) * math.sin(th)
+    bracos.append(mk_box_cx(y_sync - 10, z_sync - 10, 2.0 * x_br_in, 20, 20))
+
+    # 8 Articulações M10 8.8 + buchas + arruelas tecnil
+    for sx in (1.0, -1.0):
+        # Pivôs traseiros
+        for zp in (P["pino_inf_traseiro_z"], P["pino_sup_traseiro_z"]):
+            add_bucha_shapes(hw, (sx * x_br_in, P["pino_y"], zp), (sx * x_br_out, P["pino_y"], zp),
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.6)
+            add_tecnil_shapes(hw, (sx * x_br_out, P["pino_y"], zp), (sx * x_col_in, P["pino_y"], zp),
+                              d_ext=24.0, d_int=P["pino_art_d"] + 0.4)
+            add_parafuso_shapes(hw, (sx * hx, P["pino_y"], zp), (sx * x_br_in, P["pino_y"], zp), d=P["pino_art_d"])
+        # Pivôs frontais
+        for zp in (P["pino_inf_front_z"], P["pino_sup_front_z"]):
+            add_bucha_shapes(hw, (sx * x_br_in, P["pino_front_y"], zp), (sx * x_br_out, P["pino_front_y"], zp),
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.6)
+            add_tecnil_shapes(hw, (sx * hx_q, P["pino_front_y"], zp), (sx * x_br_in, P["pino_front_y"], zp),
+                              d_ext=24.0, d_int=P["pino_art_d"] + 0.4)
+            add_bucha_shapes(hw, (sx * (hx_q - P["quadro_tubo_x"]), P["pino_front_y"], zp), (sx * hx_q, P["pino_front_y"], zp),
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.6)
+            add_parafuso_shapes(hw, (sx * x_br_out, P["pino_front_y"], zp),
+                                (sx * (hx_q - P["quadro_tubo_x"]), P["pino_front_y"], zp), d=P["pino_art_d"])
+
+    # Batentes de borracha tangentes (-45° e +75°)
+    def add_batente(p_cont, n_vec):
+        nv = V(*n_vec).normalize()
+        pc = V(*p_cont)
+        pb = pc + nv * 12.0
+        pch = pb + nv * 4.0
+        borrachas.extend(both_sides(mk_cyl_between(pc, pb, 20.0)))
+        for sx in (1.0, -1.0):
+            hw["zincado"].append(mk_cyl_between((sx * pb.x, pb.y, pb.z), (sx * pch.x, pch.y, pch.z), 22.0))
+            hw["parafuso"].append(mk_hex_prism((sx * pch.x, pch.y, pch.z), (sx * nv.x, nv.y, nv.z), 8.0, 8.0))
+        return pb
+
+    a_tv = math.radians(P["angulo_min_tv"])
+    n_inf = (0.0, math.sin(a_tv), -math.cos(a_tv))
+    p_c_inf = (xc_br, P["pino_y"] + 55.0 * math.cos(a_tv) + 15.0 * math.sin(a_tv),
+               P["pino_inf_traseiro_z"] + 55.0 * math.sin(a_tv) - 15.0 * math.cos(a_tv))
+    pb_inf = add_batente(p_c_inf, n_inf)
+    suportes.extend(both_sides(mk_rect_between((x_col_in - 2, P["pino_y"] + 10, pb_inf.z - 12),
+                                               (pb_inf.x, pb_inf.y, pb_inf.z), 18, 12)))
+
+    a_pc = math.radians(P["angulo_max_pc"])
+    n_sup = (0.0, -math.sin(a_pc), math.cos(a_pc))
+    p_c_sup = (xc_br, P["pino_y"] + 38.0 * math.cos(a_pc) - 15.0 * math.sin(a_pc),
+               P["pino_sup_traseiro_z"] + 38.0 * math.sin(a_pc) + 15.0 * math.cos(a_pc))
+    pb_sup = add_batente(p_c_sup, n_sup)
+    suportes.extend(both_sides(mk_rect_between((x_col_in - 2, P["pino_y"] - 10, P["pino_sup_traseiro_z"] + 36),
+                                               (pb_sup.x, pb_sup.y, pb_sup.z), 18, 12)))
+
+    # Pino trava rápida Ø10 mm (Modo PC +75°, altura ergonômica no braço inferior)
+    s_tr, d_tr = 55.0, 10.0
+    y_tr = P["pino_y"] + s_tr * math.cos(a_pc) + (15.0 + d_tr / 2.0 + 1.5) * math.sin(a_pc)
+    z_tr = P["pino_inf_traseiro_z"] + s_tr * math.sin(a_pc) - (15.0 + d_tr / 2.0 + 1.5) * math.cos(a_pc)
+    suportes.extend(both_sides(mk_box(x_col_in, P["torre_prof"] - 2, z_tr - 13, P["col_x"], (y_tr + 14) - (P["torre_prof"] - 2), 26)))
+    for sx in (1.0, -1.0):
+        add_bucha_shapes(hw, (sx * x_col_in, y_tr, z_tr), (sx * hx, y_tr, z_tr), d_ext=16.0, d_int=d_tr + 0.4, saliencia=1.0)
+        x_ext = (hx + 2.0) if ANGULO_BRACO >= 73.0 else (hx + 28.0)
+        x_int = (x_br_in - 6.0) if ANGULO_BRACO >= 73.0 else (x_col_in + 2.0)
+        hastes.append(mk_cyl_between((sx * x_ext, y_tr, z_tr), (sx * x_int, y_tr, z_tr), d_tr))
+        travas_vermelhas.append(mk_cyl_between((sx * x_ext, y_tr, z_tr), (sx * (x_ext + 10.0), y_tr, z_tr), d_tr + 6.0))
+        arg_out = mk_cyl_between((sx * (x_ext + 18.0), y_tr - 2.0, z_tr), (sx * (x_ext + 18.0), y_tr + 2.0, z_tr), 26.0)
+        arg_in = mk_cyl_between((sx * (x_ext + 18.0), y_tr - 3.0, z_tr), (sx * (x_ext + 18.0), y_tr + 3.0, z_tr), 18.0)
+        travas_vermelhas.append(arg_out.cut(arg_in))
+
+    # Ancoragem inferior do pistão (+110 mm, nervurada, clevis duplo cisalhamento)
+    z_pb = P["z_tampo"] + P["pistao_base_z_rel"]
+    y_pb = P["pistao_base_y"]
+    suportes.extend(both_sides(mk_box(hx, P["torre_prof"] - P["col_y"], z_pb - 80, 4, P["col_y"], 105)))
+    suportes.extend(both_sides(mk_box(hx + 4, P["torre_prof"] - P["col_y"], z_pb - 15,
+                                      (xc_p + 12) - (hx + 4), (y_pb - 16) - (P["torre_prof"] - P["col_y"]), 30)))
+    suportes.extend(both_sides(mk_tri_prism_yz(hx + 16, (P["torre_prof"], z_pb - 15),
+                                               (y_pb - 18, z_pb - 15), (P["torre_prof"], z_pb - 80), esp=5.0)))
+    # Abas clevis inferior
+    for x_aba in (xc_p - 12, xc_p + 8):
+        aba = mk_box(x_aba, y_pb - 16, z_pb - 13, 4, 29, 26)
+        furo = mk_cyl_between((x_aba - 1, y_pb, z_pb), (x_aba + 5, y_pb, z_pb), 10.2)
+        suportes.extend(both_sides(aba.cut(furo)))
+
+    # Ancoragem superior no braço superior (saddle 4 mm + toco + nervura + clevis)
+    y_pt = P["pino_y"] + P["pistao_furo_dist"] * math.cos(th)
+    z_pt = P["pino_sup_traseiro_z"] + P["pistao_furo_dist"] * math.sin(th)
+    suportes.extend(both_sides(mk_rect_between(
+        (x_br_out + 2, P["pino_y"] + 78 * math.cos(th), P["pino_sup_traseiro_z"] + 78 * math.sin(th)),
+        (x_br_out + 2, P["pino_y"] + 132 * math.cos(th), P["pino_sup_traseiro_z"] + 132 * math.sin(th)),
+        4.0, P["braco_h"] + 2.0
+    )))
+    bracos.extend(both_sides(mk_rect_between((x_br_out + 3, y_pt, z_pt), (xc_p - 12, y_pt, z_pt), 22.0, 22.0)))
+    bracos.extend(both_sides(mk_tri_prism_xz(y_pt, (x_br_out + 3, z_pt - 11), (xc_p - 14, z_pt - 11), (x_br_out + 3, z_pt - 26), esp=4.0)))
+    for x_aba in (xc_p - 12, xc_p + 8):
+        aba = mk_cyl_between((x_aba, y_pt, z_pt), (x_aba + 4, y_pt, z_pt), 26.0)
+        furo = mk_cyl_between((x_aba - 1, y_pt, z_pt), (x_aba + 5, y_pt, z_pt), 10.2)
+        suportes.extend(both_sides(aba.cut(furo)))
+    suportes.extend(both_sides(mk_box(xc_p - 12, y_pt - 11, z_pt + 11, 24, 22, 4)))
+
+    # Pistões a gás realistas + pinos M10 8.8 nos 2 clevises
+    for sx in (1.0, -1.0):
+        add_parafuso_shapes(hw, (sx * (xc_p + 12), y_pb, z_pb), (sx * (xc_p - 12), y_pb, z_pb), d=10.0)
+        add_parafuso_shapes(hw, (sx * (xc_p + 12), y_pt, z_pt), (sx * (xc_p - 12), y_pt, z_pt), d=10.0)
+
+        p_base = V(sx * xc_p, y_pb, z_pb)
+        p_topo = V(sx * xc_p, y_pt, z_pt)
+        dv = p_topo - p_base
+        L_p = dv.Length
+        u_p = dv.normalize()
+        p_sup_fim = p_topo - u_p * 14.0
+        p_inf_fim = p_base + u_p * 14.0
+        cil_len = min(230.0, L_p - 44.0)
+        p_selo = p_sup_fim - u_p * cil_len
+
+        # Olhais + buchas
+        for po in (p_base, p_topo):
+            cilindros.append(mk_tube_hollow_between((po.x - 7, po.y, po.z), (po.x + 7, po.y, po.z), 20.0, 12.0))
+            hw["bucha"].append(mk_tube_hollow_between((po.x - 7.3, po.y, po.z), (po.x + 7.3, po.y, po.z), 12.4, 10.2))
+        cilindros.append(mk_cyl_between(p_selo, p_sup_fim, P["pistao_cil_d"]))
+        cilindros.append(mk_cyl_between(p_selo - u_p * 8.0, p_selo, P["pistao_cil_d"] + 2.0))
+        hastes.append(mk_cyl_between(p_inf_fim, p_selo - u_p * 8.0, P["pistao_haste_d"]))
+
+    add_part(doc, grp, "Pantografo_Bracos_30x20_Sync", bracos, "braco")
+    add_part(doc, grp, "Pantografo_Suportes_Clevis_Orelhas", suportes, "metal_30x20")
+    add_part(doc, grp, "Pistoes_Cilindros_500N", cilindros, "pistao_cil")
+    add_part(doc, grp, "Pistoes_Hastes_Cromadas", hastes, "pistao_haste")
+    add_part(doc, grp, "Pantografo_Batentes_Borracha", borrachas, "borracha")
+    add_part(doc, grp, "Pantografo_Travas_Rapidas_Argola", travas_vermelhas, "alca")
+    add_part(doc, grp, "Pantografo_Buchas_Soldadas", hw["bucha"], "bucha")
+    add_part(doc, grp, "Pantografo_Arruelas_Tecnil", hw["tecnil"], "tecnil")
+    add_part(doc, grp, "Pantografo_Parafusos_M10_88", hw["parafuso"], "parafuso")
+    add_part(doc, grp, "Pantografo_Arruelas_Porcas", hw["zincado"], "zincado")
+    add_part(doc, grp, "Pantografo_Aneis_Parlock", hw["parlock_azul"], "parlock_azul")
+    return grp
+
+
+def construir_quadro_elg_soundbar(doc):
+    grp = doc.addObject("App::DocumentObjectGroup", "G04_Quadro_H_ELG_Soundbar")
+    grp.Label = "04_Quadro_H_ELG_Soundbar"
+    hx_q = P["quadro_larg"] / 2.0
+    qt_x, qt_y = P["quadro_tubo_x"], P["quadro_tubo_y"]
+    y_q0 = P["pino_front_y"] - qt_y / 2.0
+    q_front_y = P["quadro_front_y"]
+
+    q20 = []
+    q20.extend(both_sides(mk_box(hx_q - qt_x, y_q0, P["quadro_base_z"], qt_x, qt_y, (P["pino_sup_front_z"] + 25.0) - P["quadro_base_z"])))
+    q20.append(mk_box_cx(y_q0, P["pino_sup_front_z"] - 10.0, P["quadro_larg"] - 2 * qt_x, qt_y, 20.0))
+    q20.append(mk_box_cx(y_q0, P["quadro_base_z"], P["quadro_larg"] - 2 * qt_x, qt_y, 20.0))
+
+    q30 = [
+        mk_box_cx(y_q0, P["elg_eixo_z"] - 15.0, P["quadro_larg"] - 2 * qt_x, qt_y, 30.0),
+        mk_box_cx(y_q0, P["elg_eixo_z"] - 65.0, P["quadro_larg"] - 2 * qt_x, qt_y, 20.0),
+    ]
+
+    elg = [mk_box_cx(q_front_y, P["elg_eixo_z"] - P["elg_alt"] / 2.0, P["elg_larg"], 16.0, P["elg_alt"])]
+    elg.extend(both_sides(mk_box(150.0 - 15.0, q_front_y + 16.0, P["elg_eixo_z"] - 220.0, 30.0, P["elg_esp"] - 16.0, 300.0)))
+
+    # Suportes L Samsung + pads borracha
+    x_sb = P["sb_suporte_dist"] / 2.0
+    elg.extend(both_sides(mk_box(x_sb - 18.0, q_front_y, P["sb_base_z"] - 4.0, 36.0, 4.0, 60.0)))
+    elg.extend(both_sides(mk_box(x_sb - 18.0, q_front_y, P["sb_base_z"] - 4.0, 36.0, 110.0, 4.0)))
+    pads = both_sides(mk_box(x_sb - 15.0, q_front_y + 12.0, P["sb_base_z"], 30.0, 88.0, 2.0))
+
+    # Parafusos M6 ELG + suportes L
+    hw = {"parafuso": [], "zincado": [], "parlock_azul": []}
+    for sx in (1.0, -1.0):
+        for zp in (P["elg_eixo_z"], P["elg_eixo_z"] - 55.0):
+            add_parafuso_shapes(hw, (sx * 180.0, q_front_y + 16.0, zp), (sx * 180.0, y_q0, zp), d=6.0)
+        add_parafuso_shapes(hw, (sx * x_sb, q_front_y + 4.0, P["quadro_base_z"] + 10.0),
+                            (sx * x_sb, y_q0, P["quadro_base_z"] + 10.0), d=6.0)
+
+    # 2 Alças laterais Ø12 mm
+    alcas = []
+    x_in, x_out = hx_q, hx_q + P["alca_lat_proj_x"]
+    y_a = P["pino_front_y"]
+    z_a1, z_a2 = P["quadro_base_z"] + 10.0, P["quadro_base_z"] + 10.0 + P["alca_lat_alt"]
+    for s in [
+        mk_cyl_between((x_in, y_a, z_a1), (x_out, y_a, z_a1), P["alca_d"]),
+        mk_cyl_between((x_in, y_a, z_a2), (x_out, y_a, z_a2), P["alca_d"]),
+        mk_cyl_between((x_out, y_a, z_a1), (x_out, y_a, z_a2), P["alca_d"]),
+    ]:
+        alcas.extend(both_sides(s))
+
+    add_part(doc, grp, "Quadro_H_Metalon_20x20", q20, "quadro")
+    add_part(doc, grp, "Quadro_H_Travessas_ELG_30x20", q30, "metal_30x20")
+    add_part(doc, grp, "Suporte_ELG_e_L_Soundbar", elg, "elg")
+    add_part(doc, grp, "Soundbar_Pads_Borracha", pads, "borracha")
+    add_part(doc, grp, "Quadro_H_Alcas_Laterais", alcas, "alca")
+    add_part(doc, grp, "Quadro_H_Parafusos_M6", hw["parafuso"], "parafuso")
+    add_part(doc, grp, "Quadro_H_Arruelas_Porcas_M6", hw["zincado"], "zincado")
+    add_part(doc, grp, "Quadro_H_Parlock_M6", hw["parlock_azul"], "parlock_azul")
+    return grp
+
+
+def construir_envelopes(doc):
+    grp = doc.addObject("App::DocumentObjectGroup", "G05_Envelopes_Referencia")
+    grp.Label = "05_Envelopes_Referencia"
+    y_tv = P["quadro_front_y"] + P["elg_esp"]
+    tv = [mk_box_cx(y_tv, P["tv_base_z"], P["tv_larg"], P["tv_prof"], P["tv_alt"])]
+    sb = [mk_box_cx(P["quadro_front_y"], P["sb_base_z"], P["sb_larg"], P["sb_prof"], P["sb_alt"])]
+
+    z_mc = P["z_tampo"] + P["mon_c_topo_z_rel"] - P["mon_c_alt"]
+    mons = [mk_box_cx(P["mon_c_costas_y"], z_mc, P["mon_c_larg"], P["mon_c_prof"], P["mon_c_alt"])]
+
+    z_ml = P["z_tampo"] + P["mon_lat_topo_z_rel"] - P["mon_lat_alt"]
+    b_ml = Part.makeBox(P["mon_lat_larg"], P["mon_lat_prof"], P["mon_lat_alt"], V(0, -P["mon_lat_prof"] / 2.0, 0))
+    b_ml.rotate(V(0, 0, 0), V(0, 0, 1), P["mon_lat_ang"])
+    b_ml.translate(V(P["mon_c_larg"] / 2.0 + 8.0, P["mon_c_costas_y"] + P["mon_c_prof"] / 2.0, z_ml))
+    mons.extend(both_sides(b_ml))
+
+    tec = [mk_box_cx(350.0, P["z_tampo"], 720.0, 230.0, 50.0)]
+
+    add_part(doc, grp, "Env_TV_OLED_55_C1", tv, "env_tv", transparency=72, visible=MOSTRAR_ENVELOPES)
+    add_part(doc, grp, "Env_Soundbar_Samsung", sb, "env_sb", transparency=65, visible=MOSTRAR_ENVELOPES)
+    add_part(doc, grp, "Env_3_Monitores", mons, "env_mon", transparency=72, visible=MOSTRAR_ENVELOPES)
+    add_part(doc, grp, "Env_Teclado_Mouse", tec, "env_tec", transparency=75, visible=MOSTRAR_ENVELOPES)
+    return grp
+
+
+# ============================================================================
+# 3. COTAS 3D COMPLETAS (Draft Dimensions — VISÍVEIS DIRETO NA VIEWPORT 3D!)
+# ============================================================================
+def add_dim_3d(doc, group, name, label, p1, p2, p_dim, normal=(0, 1, 0),
+               font_size=36.0, arrow_size=13.0, color=(0.06, 0.12, 0.28), override=None):
+    if Draft is None:
+        return None
+    dim = Draft.make_linear_dimension(V(*p1), V(*p2), V(*p_dim))
+    dim.Label = label
+    try:
+        dim.Normal = V(*normal)
+    except Exception:
+        pass
+    group.addObject(dim)
+    if GUI_UP and hasattr(dim, "ViewObject") and dim.ViewObject is not None:
+        vo = dim.ViewObject
+        try:
+            vo.FontSize = font_size
+            vo.ArrowSize = arrow_size
+            vo.ArrowType = "Arrow"
+            vo.TextSpacing = 14.0
+            vo.ExtLines = 24.0
+            vo.ExtOvershoot = 10.0
+            vo.DimOvershoot = 8.0
+            vo.LineWidth = 2.0
+            vo.LineColor = color
+            vo.TextColor = color
+            vo.Decimals = 1 if (override and "." in override) else 0
+            vo.ShowUnit = True
+            vo.DisplayMode = "3D"
+            vo.FlipArrows = False
+            if override:
+                vo.Override = override
+        except Exception:
+            pass
+    return dim
+
+
+def construir_cotas_3d(doc):
+    g_root = doc.addObject("App::DocumentObjectGroup", "G06_Cotas_3D")
+    g_root.Label = "06_Cotas_3D"
+
+    g_mesa = doc.addObject("App::DocumentObjectGroup", "Cotas_Mesa")
+    g_mesa.Label = "06a_Cotas_Mesa_Inferior"
+    g_torre = doc.addObject("App::DocumentObjectGroup", "Cotas_Torre")
+    g_torre.Label = "06b_Cotas_Torre_Sapatas"
+    g_pant = doc.addObject("App::DocumentObjectGroup", "Cotas_Pantografo")
+    g_pant.Label = "06c_Cotas_Pantografo_Pistoes"
+    g_quad = doc.addObject("App::DocumentObjectGroup", "Cotas_Quadro_TV")
+    g_quad.Label = "06d_Cotas_Quadro_TV_Soundbar"
+    for g in (g_mesa, g_torre, g_pant, g_quad):
+        g_root.addObject(g)
+
+    hx = P["hx"]
+    z_t = P["z_tampo"]
+    c_mesa = (0.06, 0.14, 0.36)
+    c_torre = (0.62, 0.16, 0.04)
+    c_pant = (0.04, 0.44, 0.18)
+    c_quad = (0.48, 0.06, 0.54)
+
+    # --- A) COTAS MESA INFERIOR ---
+    add_dim_3d(doc, g_mesa, "Cota_Mesa_Larg", "Largura Mesa 1150",
+               (-hx, P["mesa_prof"], 0), (hx, P["mesa_prof"], 0), (0, P["mesa_prof"] + 130, 0),
+               normal=(0, 0, 1), font_size=40.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Mesa_Prof", "Profundidade Mesa 610",
+               (hx, 0, 0), (hx, P["mesa_prof"], 0), (hx + 130, P["mesa_prof"] / 2.0, 0),
+               normal=(0, 0, 1), font_size=40.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Mesa_AltMetal", "Altura Metalon 700",
+               (hx, P["mesa_prof"], 0), (hx, P["mesa_prof"], P["mesa_alt_metal"]), (hx + 100, P["mesa_prof"], 350),
+               normal=(0, 1, 0), font_size=34.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Mesa_AltTampo", "Altura Tampo 715",
+               (hx, P["mesa_prof"], 0), (hx, P["mesa_prof"], z_t), (hx + 205, P["mesa_prof"], 350),
+               normal=(0, 1, 0), font_size=34.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Prat_PC_Alt", "Altura Prateleira PC 300",
+               (-hx, P["mesa_prof"], 0), (-hx, P["mesa_prof"], P["prateleira_pc_z"]), (-hx - 110, P["mesa_prof"], 150),
+               normal=(0, 1, 0), font_size=34.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Prat_PC_Larg", "Prateleira PC 275",
+               (-hx, P["mesa_prof"], P["prateleira_pc_z"]), (-hx + P["prateleira_pc_larg"], P["mesa_prof"], P["prateleira_pc_z"]),
+               (-hx + 140, P["mesa_prof"] + 90, P["prateleira_pc_z"]), normal=(0, 0, 1), font_size=30.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Vao_Pernas", "Vao Pernas 855",
+               (-hx + P["prateleira_pc_larg"], P["mesa_prof"], P["prateleira_pc_z"]), (hx - P["mesa_perf_x"], P["mesa_prof"], P["prateleira_pc_z"]),
+               (120, P["mesa_prof"] + 90, P["prateleira_pc_z"]), normal=(0, 0, 1), font_size=30.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Cant_Parede_Inf", "Cantoneira Parede Inf 120",
+               (hx, 0, 0), (hx, 0, P["cantoneira_parede_z"]), (hx + 95, 0, 60),
+               normal=(0, -1, 0), font_size=26.0, color=c_mesa)
+    add_dim_3d(doc, g_mesa, "Cota_Cant_Parede_Sup", "Cantoneira Parede Sup 655",
+               (hx, 0, 0), (hx, 0, P["mesa_alt_metal"] - P["mesa_trav_h"] - 15), (hx + 195, 0, 330),
+               normal=(0, -1, 0), font_size=26.0, color=c_mesa)
+
+    # --- B) COTAS TORRE E SAPATAS ---
+    add_dim_3d(doc, g_torre, "Cota_Torre_Alt", "Altura Torre 1250",
+               (-hx, 0, z_t), (-hx, 0, z_t + P["torre_alt"]), (-hx - 130, 0, z_t + 625),
+               normal=(0, 1, 0), font_size=38.0, color=c_torre)
+    add_dim_3d(doc, g_torre, "Cota_Alt_Total_Torre", "Altura Total Torre 1965",
+               (-hx, 0, 0), (-hx, 0, z_t + P["torre_alt"]), (-hx - 260, 0, 980),
+               normal=(0, 1, 0), font_size=40.0, color=c_torre)
+    add_dim_3d(doc, g_torre, "Cota_Torre_Prof", "Profundidade Torre 155",
+               (hx, 0, z_t + P["torre_alt"]), (hx, P["torre_prof"], z_t + P["torre_alt"]),
+               (hx, P["torre_prof"] / 2.0, z_t + P["torre_alt"] + 90), normal=(1, 0, 0), font_size=30.0, color=c_torre)
+    add_dim_3d(doc, g_torre, "Cota_Torre_Vao", "Vao Interno Torre 1110",
+               (-hx + P["col_x"], 0, z_t + P["torre_alt"]), (hx - P["col_x"], 0, z_t + P["torre_alt"]),
+               (0, 0, z_t + P["torre_alt"] + 115), normal=(0, 1, 0), font_size=38.0, color=c_torre)
+    add_dim_3d(doc, g_torre, "Cota_Sapata_Prof", "Sapata 400",
+               (hx, 0, z_t), (hx, P["sapata_prof"], z_t), (hx + 115, 200, z_t),
+               normal=(0, 0, 1), font_size=30.0, color=c_torre)
+    add_dim_3d(doc, g_torre, "Cota_Parafusos_M8", "Entre-eixos M8 325",
+               (hx, P["parafuso_m8_y1"], z_t + 35), (hx, P["parafuso_m8_y2"], z_t + 35),
+               (hx + 215, 220, z_t + 35), normal=(0, 0, 1), font_size=26.0, color=c_torre, override="325 mm (M8 Y=55..380)")
+    add_dim_3d(doc, g_torre, "Cota_Degrau_Alt", "Degrau Monitor 200",
+               (P["degrau_larg"] / 2.0, P["degrau_prof"], z_t),
+               (P["degrau_larg"] / 2.0, P["degrau_prof"], z_t + P["degrau_z_rel"]),
+               (P["degrau_larg"] / 2.0 + 80, P["degrau_prof"], z_t + 100),
+               normal=(0, 1, 0), font_size=28.0, color=c_torre)
+
+    # --- C) COTAS PANTÓGRAFO E PISTÕES ---
+    add_dim_3d(doc, g_pant, "Cota_Pino_Inf_Z", "Pino Inf Z_rel 950",
+               (hx, P["pino_y"], z_t), (hx, P["pino_y"], P["pino_inf_traseiro_z"]),
+               (hx, -95, z_t + 475), normal=(1, 0, 0), font_size=32.0, color=c_pant)
+    add_dim_3d(doc, g_pant, "Cota_Pino_Hp", "Altura Paralelogramo Hp 250",
+               (hx, P["pino_y"], P["pino_inf_traseiro_z"]), (hx, P["pino_y"], P["pino_sup_traseiro_z"]),
+               (hx, -95, P["pino_inf_traseiro_z"] + 125), normal=(1, 0, 0), font_size=32.0, color=c_pant)
+    add_dim_3d(doc, g_pant, "Cota_Braco_Len", "Braco Entre-Centros 360",
+               (P["braco_x_centro"], P["pino_y"], P["pino_sup_traseiro_z"]),
+               (P["braco_x_centro"], P["pino_front_y"], P["pino_sup_front_z"]),
+               (P["braco_x_centro"] + 85, (P["pino_y"] + P["pino_front_y"]) / 2.0 + 75,
+                (P["pino_sup_traseiro_z"] + P["pino_sup_front_z"]) / 2.0 + 75),
+               normal=(1, 0, 0), font_size=30.0, color=c_pant, override="L=360 mm (M10)")
+    add_dim_3d(doc, g_pant, "Cota_Pistao_Base_Z", "Base Pistao Z_rel 820",
+               (P["pistao_x_centro"], P["pistao_base_y"], z_t),
+               (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]),
+               (P["pistao_x_centro"], P["mesa_prof"] + 105, z_t + 410),
+               normal=(1, 0, 0), font_size=30.0, color=c_pant)
+    add_dim_3d(doc, g_pant, "Cota_Pistao_Avanco_Y", "Avanco Orelha +110",
+               (P["pistao_x_centro"], P["pino_y"], z_t + P["pistao_base_z_rel"]),
+               (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]),
+               (P["pistao_x_centro"], 195, z_t + P["pistao_base_z_rel"] - 105),
+               normal=(1, 0, 0), font_size=26.0, color=c_pant, override="+110 mm (Y=250)")
+    y_pt = P["pino_y"] + P["pistao_furo_dist"] * math.cos(th)
+    z_pt = P["pino_sup_traseiro_z"] + P["pistao_furo_dist"] * math.sin(th)
+    add_dim_3d(doc, g_pant, "Cota_Pistao_Len_Atual", "Pistao Atual",
+               (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]),
+               (P["pistao_x_centro"], y_pt, z_pt),
+               (P["pistao_x_centro"], (P["pistao_base_y"] + y_pt) / 2.0 + 135,
+                (z_t + P["pistao_base_z_rel"] + z_pt) / 2.0),
+               normal=(1, 0, 0), font_size=26.0, color=c_pant,
+               override=f"{P['pistao_len_atual']:.1f} mm (2x500N)")
+
+    # --- D) COTAS QUADRO "H", TV E SOUNDBAR ---
+    hx_q = P["quadro_larg"] / 2.0
+    add_dim_3d(doc, g_quad, "Cota_Quadro_Larg", "Largura Quadro H 1058",
+               (-hx_q, P["pino_front_y"], P["pino_sup_front_z"] + 25),
+               (hx_q, P["pino_front_y"], P["pino_sup_front_z"] + 25),
+               (0, P["pino_front_y"], P["pino_sup_front_z"] + 125),
+               normal=(0, 1, 0), font_size=34.0, color=c_quad)
+    add_dim_3d(doc, g_quad, "Cota_Quadro_Drop", "Quadro Drop 540",
+               (-hx_q, P["pino_front_y"], P["quadro_base_z"]),
+               (-hx_q, P["pino_front_y"], P["pino_inf_front_z"]),
+               (-hx_q - 110, P["pino_front_y"], (P["quadro_base_z"] + P["pino_inf_front_z"]) / 2.0),
+               normal=(0, 1, 0), font_size=30.0, color=c_quad)
+    add_dim_3d(doc, g_quad, "Cota_SB_Suportes", "Suportes Soundbar 700",
+               (-P["sb_suporte_dist"] / 2.0, P["quadro_front_y"], P["sb_base_z"]),
+               (P["sb_suporte_dist"] / 2.0, P["quadro_front_y"], P["sb_base_z"]),
+               (0, P["quadro_front_y"] + 85, P["sb_base_z"] - 65),
+               normal=(0, 1, 0), font_size=28.0, color=c_quad)
+    add_dim_3d(doc, g_quad, "Cota_SB_Folga_Tampo", "Folga Soundbar Tampo",
+               (0, P["quadro_front_y"] + 60, z_t),
+               (0, P["quadro_front_y"] + 60, P["sb_base_z"]),
+               (120, P["quadro_front_y"] + 60, (z_t + P["sb_base_z"]) / 2.0),
+               normal=(0, 1, 0), font_size=28.0, color=c_quad)
+    add_dim_3d(doc, g_quad, "Cota_TV_Topo_Piso", "Topo TV do Piso",
+               (P["tv_larg"] / 2.0, P["quadro_front_y"] + P["elg_esp"], 0),
+               (P["tv_larg"] / 2.0, P["quadro_front_y"] + P["elg_esp"], P["tv_topo_z"]),
+               (P["tv_larg"] / 2.0 + 235, P["quadro_front_y"] + P["elg_esp"], P["tv_topo_z"] / 2.0),
+               normal=(0, 1, 0), font_size=36.0, color=c_quad)
+
+    return g_root
+
+
+# ============================================================================
+# 4. PRANCHAS TÉCNICAS 2D (TechDraw A3 — Vistas Ortográficas + Cotas Exatas)
+# ============================================================================
+def _achar_template_a3():
+    res_dir = App.getResourceDir()
+    td_root = os.path.join(res_dir, "Mod", "TechDraw", "Templates")
+    for pref in ("A3_Landscape_ISO5457_advanced.svg", "A3_Landscape_ISO7200TD.svg", "A3_Landscape_blank.svg"):
+        for root, _, files in os.walk(td_root):
+            if pref in files:
+                return os.path.join(root, pref)
+    for root, _, files in os.walk(td_root):
+        for fn in sorted(files):
+            if "A3_Landscape" in fn and fn.endswith(".svg"):
+                return os.path.join(root, fn)
+    return None
+
+
+def _esperar_hlr(doc, page, views, timeout_s=25.0):
+    """Em modo GUI, o TechDraw calcula HLR em thread assíncrona; aguarda geometria ficar pronta."""
+    import time
+    if GUI_UP and hasattr(page, "ViewObject") and page.ViewObject is not None:
+        try:
+            page.ViewObject.show()
+        except Exception:
+            pass
+    doc.recompute()
+    t0 = time.time()
+    while time.time() - t0 < timeout_s:
+        if GUI_UP:
+            Gui.updateGui()
+        pronto = True
+        for v in views:
+            try:
+                if len(v.getVisibleEdges()) == 0:
+                    pronto = False
+                    break
+            except Exception:
+                pronto = False
+                break
+        if pronto:
+            return True
+        time.sleep(0.15)
+    return False
+
+
+def _add_td_dim_3d(doc, page, view, name, dim_type, p1_3d, p2_3d, pos_x, pos_y, fmt="%.0f", font_size=3.2):
+    """Cria cota 2D TechDraw exata a partir de 2 pontos 3D reais no modelo."""
+    import TechDraw
+    t1 = view.makeCosmeticVertex3d(V(*p1_3d))
+    t2 = view.makeCosmeticVertex3d(V(*p2_3d))
+    if not t1 or not t2:
+        return None
+    pt1 = view.getCosmeticVertex(t1).Point * float(view.Scale)
+    pt2 = view.getCosmeticVertex(t2).Point * float(view.Scale)
+    view.removeCosmeticVertex(t1)
+    view.removeCosmeticVertex(t2)
+
+    dim = TechDraw.makeDistanceDim(view, dim_type, pt1, pt2)
+    if dim is None:
+        return None
+    dim.Label = name
+    try:
+        dim.FormatSpec = fmt
+    except Exception:
+        pass
+    dim.X = pos_x
+    dim.Y = pos_y
+    if GUI_UP and hasattr(dim, "ViewObject") and dim.ViewObject is not None:
+        try:
+            dim.ViewObject.Fontsize = font_size
+            dim.ViewObject.LineWidth = 0.25
+        except Exception:
+            pass
+    return dim
+
+
+def _preencher_legenda(tpl, titulo, subtitulo, escala, folha):
+    try:
+        texts = dict(tpl.EditableTexts)
+        for k in list(texts.keys()):
+            kl = k.lower()
+            if kl in ("title", "fc-title", "drawing_title"):
+                texts[k] = titulo
+            elif "supplementary" in kl or "subtitle" in kl or kl in ("title2", "title3", "fc-title2", "fc-title3"):
+                texts[k] = subtitulo if "1" in kl or "sub" in kl else ""
+            elif "scale" in kl:
+                texts[k] = escala
+            elif "sheet" in kl:
+                texts[k] = folha
+            elif "material" in kl:
+                texts[k] = "Metalon 30x20 / 20x20 + MDF 15mm"
+            elif "author" in kl or "created" in kl or "design" in kl:
+                texts[k] = "Allandpn"
+            elif "approved" in kl:
+                texts[k] = "Revisao Eng."
+            elif "document type" in kl or "doc_type" in kl:
+                texts[k] = "Desenho de Fabricacao"
+            elif "status" in kl:
+                texts[k] = "Aprovado"
+            elif "language" in kl:
+                texts[k] = "PT-BR"
+        tpl.EditableTexts = texts
+    except Exception:
+        pass
+
+
+def criar_pranchas_techdraw(doc, grupos_estrutura, grp_pantografo, grp_torre):
+    try:
+        import TechDraw
+    except Exception:
+        App.Console.PrintWarning("TechDraw indisponivel neste ambiente; pulando pranchas 2D.\n")
+        return []
+
+    tpl_path = _achar_template_a3()
+    if tpl_path is None:
+        App.Console.PrintWarning("Nenhum template A3 TechDraw encontrado.\n")
+        return []
+
+    objs_struct = []
+    for g in grupos_estrutura:
+        objs_struct.extend(list(g.Group))
+
+    hx = P["hx"]
+    z_t = P["z_tampo"]
+    hx_q = P["quadro_larg"] / 2.0
+
+    def mk_view(page, name, label, objs, direction, x_dir, x_pos, y_pos, scale):
+        v = doc.addObject("TechDraw::DrawViewPart", name)
+        v.Label = label
+        v.Source = objs
+        v.Direction = V(*direction)
+        if x_dir is not None:
+            try:
+                v.XDirection = V(*x_dir)
+            except Exception:
+                pass
+        v.ScaleType = "Custom"
+        v.Scale = scale
+        page.addView(v)
+        # IMPORTANTE: X e Y devem ser atribuídos APÓS page.addView(v)!
+        v.X = x_pos
+        v.Y = y_pos
+        return v
+
+    # ========================================================================
+    # PRANCHA 01: VISTAS GERAIS (Frontal, Lateral Direita, Superior, Isométrica)
+    # Regra da mão direita para Z para cima: Y_tela = Direction x XDirection = +Z
+    # ========================================================================
+    p1 = doc.addObject("TechDraw::DrawPage", "Prancha_01_Geral")
+    p1.Label = "10_Prancha_A3_Vistas_Gerais"
+    tpl1 = doc.addObject("TechDraw::DrawSVGTemplate", "Template_A3_01")
+    tpl1.Template = tpl_path
+    p1.Template = tpl1
+    _preencher_legenda(tpl1, "MESA PC + TORRE + PANTOGRAFO TV 55\"", "Vistas Gerais e Cotas Principais", "1:15", "1 / 2")
+
+    sc = 1.0 / 15.0
+    # Vista Frontal: Direction=(0,-1,0), XDirection=(1,0,0) -> Y_tela=+Z (em pé!), X<0 à esquerda (prat. PC)
+    v_front = mk_view(p1, "Vista_Frontal", "Vista Frontal (1:15)", objs_struct, (0, -1, 0), (1, 0, 0), 92, 198, sc)
+    # Vista Lateral Direita: Direction=(1,0,0), XDirection=(0,1,0) -> Y_tela=+Z (em pé!), Y=0 parede à esq, Y=610 à dir
+    v_side = mk_view(p1, "Vista_Lateral_Dir", "Vista Lateral Direita (1:15)", objs_struct, (1, 0, 0), (0, 1, 0), 222, 198, sc)
+    # Vista Superior: Direction=(0,0,1), XDirection=(1,0,0) -> X à dir, Y p/ cima
+    v_top = mk_view(p1, "Vista_Superior", "Vista Superior (1:15)", objs_struct, (0, 0, 1), (1, 0, 0), 92, 62, sc)
+    # Vista Isométrica (Z para cima automático: Direction=(1,1,0.75), XDirection=(-1,1,0))
+    v_iso = mk_view(p1, "Vista_Isometrica", "Vista Isometrica (1:20)", objs_struct, (1, 1, 0.75), (-1, 1, 0), 342, 198, 1.0 / 20.0)
+
+    anno = doc.addObject("TechDraw::DrawViewAnnotation", "Notas_Fabricacao")
+    anno.Label = "Resumo de Fabricacao"
+    anno.TextSize = 2.6
+    anno.Text = [
+        "RESUMO DE FABRICACAO (TODAS AS MEDIDAS EM mm):",
+        "- Mesa inferior: 1150 x 610 x 700 (MDF 15 -> Z=715) | Prat. PC: 275 x 650 a Z=300 (vao 855)",
+        "- Torre: 1150 x 155 x 1250 (Z_topo=1965) | Sapatas: 400 | Parafusos M8: Y=55 e Y=380 (buchas aco-aco)",
+        "- Pantografo: 4 bracos 30x20 (ch.16) L=360 | Pivos M10x70 8.8 c/ buchas Ø16 + Tecnil 3mm",
+        "- Pinos traseiros: Y=140, Z_rel=950 e 1200 (Hp=250) | Quadro H: larg 1058, drop 540, ELG off -140",
+        "- Pistoes a gas: 2x 480-500N (500/300) | Base: Y=250 (+110), Z_rel=820 | Furo: 105 (95/105/115)",
+        "- Curso real: 488.5 (+75 deg) / 307.8 (-45 deg) | Cilindro em cima, haste cromada p/ baixo",
+        "- Trava rapida Ø10 no braco inf (Z=1713) | 6 cantoneiras parede S10 (Z=120, Z=655 e topo torre)",
+    ]
+    p1.addView(anno)
+    anno.X = 285
+    anno.Y = 92
+
+    _esperar_hlr(doc, p1, [v_front, v_side, v_top, v_iso])
+
+    # Cotas 2D exatas na Vista Frontal (em pé: base em y≈-65, topo em y≈+65)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Largura_1150", "DistanceX", (-hx, 0, 0), (hx, 0, 0), 0, -76)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Vao_Torre_1110", "DistanceX", (-hx + 20, 0, z_t + P["torre_alt"]), (hx - 20, 0, z_t + P["torre_alt"]), 0, 74)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Quadro_1058", "DistanceX", (-hx_q, P["pino_front_y"], P["pino_sup_front_z"]), (hx_q, P["pino_front_y"], P["pino_sup_front_z"]), 0, 56)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Prat_275", "DistanceX", (-hx, P["mesa_prof"], 300), (-hx + 275, P["mesa_prof"], 300), -28, -56)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Vao_Pernas_855", "DistanceX", (-hx + 275, P["mesa_prof"], 300), (hx - 20, P["mesa_prof"], 300), 10, -56)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Alt_Total_1965", "DistanceY", (-hx, 0, 0), (-hx, 0, z_t + P["torre_alt"]), -60, 0)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Alt_Torre_1250", "DistanceY", (-hx, 0, z_t), (-hx, 0, z_t + P["torre_alt"]), -48, 22)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Alt_Tampo_715", "DistanceY", (-hx, 0, 0), (-hx, 0, z_t), -48, -42)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Alt_Prat_300", "DistanceY", (hx, 0, 0), (hx, 0, 300), 50, -56)
+    _add_td_dim_3d(doc, p1, v_front, "Cota_Alt_Metal_700", "DistanceY", (hx, 0, 0), (hx, 0, 700), 62, -42)
+
+    # Cotas 2D exatas na Vista Lateral Direita (em pé: parede Y=0 à esq, frente Y=610 à dir)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Prof_Mesa_610", "DistanceX", (hx, 0, 0), (hx, P["mesa_prof"], 0), 0, -76)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Sapata_400", "DistanceX", (hx, 0, z_t), (hx, P["sapata_prof"], z_t), -6, -26)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Torre_Prof_155", "DistanceX", (hx, 0, z_t + P["torre_alt"]), (hx, P["torre_prof"], z_t + P["torre_alt"]), -16, 74)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Pino_Inf_950", "DistanceY", (hx, P["pino_y"], z_t), (hx, P["pino_y"], P["pino_inf_traseiro_z"]), -40, 14)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Pino_Hp_250", "DistanceY", (hx, P["pino_y"], P["pino_inf_traseiro_z"]), (hx, P["pino_y"], P["pino_sup_traseiro_z"]), -40, 56)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Base_Pistao_820", "DistanceY", (P["pistao_x_centro"], P["pistao_base_y"], z_t),
+                   (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]), 40, 10)
+    _add_td_dim_3d(doc, p1, v_side, "Cota_Cant_120", "DistanceY", (hx, 0, 0), (hx, 0, 120), -40, -60)
+
+    # Cotas 2D exatas na Vista Superior
+    _add_td_dim_3d(doc, p1, v_top, "Cota_Sup_Larg_1150", "DistanceX", (-hx, 0, z_t), (hx, 0, z_t), 0, -34)
+    _add_td_dim_3d(doc, p1, v_top, "Cota_Sup_Prof_610", "DistanceY", (-hx, 0, z_t), (-hx, P["mesa_prof"], z_t), -52, 0)
+    _add_td_dim_3d(doc, p1, v_top, "Cota_Sup_Prat_650", "DistanceY", (-hx + 20, -20, 300), (-hx + 20, 630, 300), -64, 0)
+
+    # ========================================================================
+    # PRANCHA 02: DETALHE AMPLIADO TORRE + PANTÓGRAFO + PISTÃO (1:7.5)
+    # ========================================================================
+    p2 = doc.addObject("TechDraw::DrawPage", "Prancha_02_Detalhe_Pantografo")
+    p2.Label = "11_Prancha_A3_Detalhe_Pantografo"
+    tpl2 = doc.addObject("TechDraw::DrawSVGTemplate", "Template_A3_02")
+    tpl2.Template = tpl_path
+    p2.Template = tpl2
+    _preencher_legenda(tpl2, "DETALHE: TORRE + PANTOGRAFO + PISTAO 500N", "Conexoes M10/M8, Clevis e Batentes", "1:7.5", "2 / 2")
+
+    objs_det = list(grp_torre.Group) + list(grp_pantografo.Group)
+    sc_det = 1.0 / 7.5
+    v_det_lat = mk_view(p2, "Det_Lateral_Pantografo", "Detalhe Lateral Pantografo e Pistao (1:7.5)",
+                        objs_det, (1, 0, 0), (0, 1, 0), 120, 165, sc_det)
+    v_det_iso = mk_view(p2, "Det_Iso_Pantografo", "Detalhe Isometrico Conexoes (1:11)",
+                        objs_det, (1, 0.7, 0.55), (-0.7, 1, 0), 312, 200, 1.0 / 11.0)
+
+    anno2 = doc.addObject("TechDraw::DrawViewAnnotation", "Notas_Pantografo")
+    anno2.Label = "Especificacao Conexoes e Pistoes"
+    anno2.TextSize = 2.6
+    anno2.Text = [
+        "ESPECIFICACAO DE CONEXOES E SOLDA:",
+        "1) 8 Articulacoes: M10x70 8.8 (corpo liso) + buchas Ø16xØ10.4 soldadas",
+        "   nas colunas, bracos e quadro H + arruelas Tecnil Ø24x3mm + Parlock.",
+        "2) Sapatas: 4x M8x100 8.8 (Y=55 e Y=380, entre-eixos 325) c/ buchas",
+        "   internas Ø13xØ8.4 atravessando sapata + MDF 15 + longarina aco-aco.",
+        "3) Pistoes: 2x 480-500N (500/300), cilindro em cima, haste p/ baixo.",
+        "   Clevis em U (duplo cisalhamento 4mm) + nervura 5mm sob orelha +110.",
+        "4) Batentes borracha tangentes (+75/-45 deg) | Trava Ø10 em Z=1713mm.",
+    ]
+    p2.addView(anno2)
+    anno2.X = 305
+    anno2.Y = 98
+
+    _esperar_hlr(doc, p2, [v_det_lat, v_det_iso])
+
+    # Cotas detalhadas na Prancha 02 (Lateral ampliada em pé: parede à esq, braço à dir)
+    y_pt = P["pino_y"] + P["pistao_furo_dist"] * math.cos(th)
+    z_pt = P["pino_sup_traseiro_z"] + P["pistao_furo_dist"] * math.sin(th)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_Torre_1250", "DistanceY", (hx, 0, z_t), (hx, 0, z_t + P["torre_alt"]), -66, 0, font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_PinoInf_950", "DistanceY", (hx, P["pino_y"], z_t), (hx, P["pino_y"], P["pino_inf_traseiro_z"]), -48, -20, font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_Hp_250", "DistanceY", (hx, P["pino_y"], P["pino_inf_traseiro_z"]), (hx, P["pino_y"], P["pino_sup_traseiro_z"]), -48, 60, font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_BasePistao_820", "DistanceY", (P["pistao_x_centro"], P["pistao_base_y"], z_t),
+                   (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]), 54, -26, font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_Braco_360", "Distance",
+                   (P["braco_x_centro"], P["pino_y"], P["pino_sup_traseiro_z"]),
+                   (P["braco_x_centro"], P["pino_front_y"], P["pino_sup_front_z"]), 46, 66, font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_Pistao_Len", "Distance",
+                   (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]),
+                   (P["pistao_x_centro"], y_pt, z_pt), 66, 34, fmt="%.1f", font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_Orelha_110", "DistanceX",
+                   (P["pistao_x_centro"], P["pino_y"], z_t + P["pistao_base_z_rel"]),
+                   (P["pistao_x_centro"], P["pistao_base_y"], z_t + P["pistao_base_z_rel"]), -8, 10, font_size=3.2)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_Sapata_400", "DistanceX", (hx, 0, z_t), (hx, P["sapata_prof"], z_t), -4, -96, font_size=3.5)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_M8_325", "DistanceX", (hx, P["parafuso_m8_y1"], z_t), (hx, P["parafuso_m8_y2"], z_t), 0, -108, font_size=3.3)
+    _add_td_dim_3d(doc, p2, v_det_lat, "Det_TorreProf_155", "DistanceX", (hx, 0, z_t + P["torre_alt"]), (hx, P["torre_prof"], z_t + P["torre_alt"]), -22, 96, font_size=3.5)
+
+    doc.recompute()
+    return [p1, p2]
+
+
+# ============================================================================
+# EXECUÇÃO PRINCIPAL
+# ============================================================================
+def gerar_projeto(save_path=None):
+    doc_name = "Mesa_TV_PC_Pantografo"
+    if doc_name in App.listDocuments():
+        App.closeDocument(doc_name)
+    doc = App.newDocument(doc_name)
+    doc.Label = "Mesa PC + Torre + Pantografo TV 55"
+
+    criar_planilha_parametros(doc)
+    g1 = construir_mesa_inferior(doc)
+    g2 = construir_torre(doc)
+    g3 = construir_pantografo_e_pistoes(doc)
+    g4 = construir_quadro_elg_soundbar(doc)
+    construir_envelopes(doc)
+    construir_cotas_3d(doc)
+
+    doc.recompute()
+    criar_pranchas_techdraw(doc, [g1, g2, g3, g4], g3, g2)
+    doc.recompute()
+
+    if GUI_UP:
+        try:
+            Gui.Selection.clearSelection()
+            views3d = Gui.ActiveDocument.mdiViewsOfType("Gui::View3DInventor")
+            if views3d:
+                views3d[0].viewIsometric()
+                views3d[0].fitAll()
+        except Exception:
+            pass
+
+    if save_path:
+        doc.saveAs(save_path)
+        App.Console.PrintMessage(f"Arquivo FreeCAD salvo com sucesso em: {save_path}\n")
+
+    return doc
+
+
+if __name__ == "__main__" or __name__ == "__console__":
+    out_fcstd = os.environ.get("FC_OUTPUT_PATH", "")
+    gerar_projeto(out_fcstd if out_fcstd else None)
+
+
