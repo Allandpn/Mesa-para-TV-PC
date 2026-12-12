@@ -29,10 +29,10 @@ module pantografo_e_quadro() {
         for (zp = [pino_inf_traseiro_z, pino_sup_traseiro_z]) {
             // Bucha interna soldada no braço
             bucha_tubular([x_braco_in, pino_y, zp], [x_braco_out, pino_y, zp],
-                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.6);
+                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.6);
             // Arruela de deslize em Nylon/Tecnil (3 mm) entre coluna e braço
             arruela_tecnil([x_braco_out, pino_y, zp], [x_col_in, pino_y, zp],
-                           d_ext = 24, d_int = pino_art_d + 0.4);
+                           d_ext = 24, d_int = pino_art_d + 0.3);
             // Parafuso M10x70 classe 8.8 (corpo liso) + arruelas + porca parlock
             parafuso_sextavado([hx, pino_y, zp], [x_braco_in, pino_y, zp], d = pino_art_d);
         }
@@ -41,13 +41,13 @@ module pantografo_e_quadro() {
         for (zp = [pino_inf_front_z, pino_sup_front_z]) {
             // Bucha interna soldada na ponta frontal do braço
             bucha_tubular([x_braco_in, pino_front_y, zp], [x_braco_out, pino_front_y, zp],
-                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.6);
+                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.6);
             // Arruela de deslize em Nylon/Tecnil (3 mm) entre braço e quadro "H"
             arruela_tecnil([hx_quadro, pino_front_y, zp], [x_braco_in, pino_front_y, zp],
-                           d_ext = 24, d_int = pino_art_d + 0.4);
+                           d_ext = 24, d_int = pino_art_d + 0.3);
             // Bucha interna soldada no montante do quadro "H"
             bucha_tubular([hx_quadro - quadro_tubo_x, pino_front_y, zp], [hx_quadro, pino_front_y, zp],
-                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.6);
+                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.6);
             // Parafuso M10x70 classe 8.8 (corpo liso) + arruelas + porca parlock
             parafuso_sextavado([x_braco_out, pino_front_y, zp],
                                [hx_quadro - quadro_tubo_x, pino_front_y, zp], d = pino_art_d);

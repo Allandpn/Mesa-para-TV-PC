@@ -48,7 +48,7 @@ braco_h = 30;              // Metalon 30x20 em pé: 30 mm de altura
 braco_ponta_extra = 22;    // Sobra além do centro do pino M10
 folga_arruela = 3;         // Arruela de nylon/tecnil entre chapas/tubos
 pino_art_d = 10;           // Pinos das 8 articulações: M10 classe 8.8 (corpo liso)
-bucha_art_d_ext = 16;      // Bucha tubular soldada internamente nos tubos (Ø16xØ10.4)
+bucha_art_d_ext = 12.7;     // Bucha tubular soldada internamente nos tubos (Ø12,7xØ10,3)
 
 pino_y = torre_prof - col_y / 2;       // 140 mm (centro da coluna dianteira)
 pino_hp = 250;                         // Altura do paralelogramo (Hp)

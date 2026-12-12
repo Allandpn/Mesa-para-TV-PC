@@ -78,7 +78,7 @@ P = {
     "braco_ponta_extra": 22.0,
     "folga_arruela": 3.0,
     "pino_art_d": 10.0,
-    "bucha_art_d_ext": 16.0,
+    "bucha_art_d_ext": 12.7,
     "pino_inf_z_rel": 950.0,
     "pino_hp": 250.0,
     "angulo_min_tv": -45.0,
@@ -409,7 +409,7 @@ def criar_planilha_parametros(doc):
         ("PANTOGRAFO", "pino_inf_z_rel", P["pino_inf_z_rel"], "mm", "Pino inferior acima do tampo (Z = 1665 mm)"),
         ("PANTOGRAFO", "pino_sup_z_rel", P["pino_sup_z_rel"], "mm", "Pino superior acima do tampo (Z = 1915 mm)"),
         ("PANTOGRAFO", "pino_hp", P["pino_hp"], "mm", "Altura do paralelogramo (Hp)"),
-        ("PANTOGRAFO", "pino_art_d", P["pino_art_d"], "mm", "8 articulacoes M10x70 classe 8.8 + buchas Ø16"),
+        ("PANTOGRAFO", "pino_art_d", P["pino_art_d"], "mm", "8 articulacoes M10x70 classe 8.8 + buchas Ø12.7 (tubo 1/2" x1.2)"),
         ("PANTOGRAFO", "angulo_modelo", ANGULO_BRACO, "deg", "Angulo atual (-45 Modo TV / +75 Modo PC)"),
         ("PISTAO A GAS", "pistao_forca_nom", P["pistao_forca_nom"], "N", "Par 480-500 N nominal (500 aberto / 300 fechado)"),
         ("PISTAO A GAS", "pistao_base_z_rel", P["pistao_base_z_rel"], "mm", "Base pistao acima tampo (dH = 380 mm)"),
@@ -546,7 +546,7 @@ def construir_torre(doc):
     for sx in (1.0, -1.0):
         for zp in (P["pino_inf_traseiro_z"], P["pino_sup_traseiro_z"]):
             add_bucha_shapes(hw, (sx * x_col, P["pino_y"], zp), (sx * hx, P["pino_y"], zp),
-                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.8)
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.3, saliencia=0.8)
     # 4 Parafusos passantes M8x100 + buchas espaçadoras aço-aço (sapata + MDF + longarina)
     z_bot_long = P["mesa_alt_metal"] - P["mesa_trav_h"]
     z_top_sap = z0 + 30.0
@@ -614,18 +614,18 @@ def construir_pantografo_e_pistoes(doc):
         # Pivôs traseiros
         for zp in (P["pino_inf_traseiro_z"], P["pino_sup_traseiro_z"]):
             add_bucha_shapes(hw, (sx * x_br_in, P["pino_y"], zp), (sx * x_br_out, P["pino_y"], zp),
-                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.6)
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.3, saliencia=0.6)
             add_tecnil_shapes(hw, (sx * x_br_out, P["pino_y"], zp), (sx * x_col_in, P["pino_y"], zp),
-                              d_ext=24.0, d_int=P["pino_art_d"] + 0.4)
+                              d_ext=24.0, d_int=P["pino_art_d"] + 0.3)
             add_parafuso_shapes(hw, (sx * hx, P["pino_y"], zp), (sx * x_br_in, P["pino_y"], zp), d=P["pino_art_d"])
         # Pivôs frontais
         for zp in (P["pino_inf_front_z"], P["pino_sup_front_z"]):
             add_bucha_shapes(hw, (sx * x_br_in, P["pino_front_y"], zp), (sx * x_br_out, P["pino_front_y"], zp),
-                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.6)
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.3, saliencia=0.6)
             add_tecnil_shapes(hw, (sx * hx_q, P["pino_front_y"], zp), (sx * x_br_in, P["pino_front_y"], zp),
-                              d_ext=24.0, d_int=P["pino_art_d"] + 0.4)
+                              d_ext=24.0, d_int=P["pino_art_d"] + 0.3)
             add_bucha_shapes(hw, (sx * (hx_q - P["quadro_tubo_x"]), P["pino_front_y"], zp), (sx * hx_q, P["pino_front_y"], zp),
-                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.4, saliencia=0.6)
+                             d_ext=P["bucha_art_d_ext"], d_int=P["pino_art_d"] + 0.3, saliencia=0.6)
             add_parafuso_shapes(hw, (sx * x_br_out, P["pino_front_y"], zp),
                                 (sx * (hx_q - P["quadro_tubo_x"]), P["pino_front_y"], zp), d=P["pino_art_d"])
 
@@ -1172,7 +1172,7 @@ def criar_pranchas_techdraw(doc, grupos_estrutura, grp_pantografo, grp_torre):
         "RESUMO DE FABRICACAO (TODAS AS MEDIDAS EM mm):",
         "- Mesa inferior: 1150 x 610 x 700 (MDF 15 -> Z=715) | Prat. PC: 275 x 650 a Z=300 (vao 855)",
         "- Torre: 1150 x 155 x 1250 (Z_topo=1965) | Sapatas: 400 | Parafusos M8: Y=55 e Y=380 (buchas aco-aco)",
-        "- Pantografo: 4 bracos 30x20 (ch.16) L=360 | Pivos M10x70 8.8 c/ buchas Ø16 + Tecnil 3mm",
+        "- Pantografo: 4 bracos 30x20 (ch.16) L=360 | Pivos M10x70 8.8 c/ buchas Ø12.7 (tubo 1/2" x1.2) + Tecnil 3mm",
         "- Pinos traseiros: Y=140, Z_rel=950 e 1200 (Hp=250) | Quadro H: larg 1058, drop 540, ELG off -140",
         "- Pistoes a gas: 2x 480-500N (500/300) | Base: Y=250 (+110), Z_rel=820 | Furo: 105 (95/105/115)",
         "- Curso real: 488.5 (+75 deg) / 307.8 (-45 deg) | Cilindro em cima, haste cromada p/ baixo",
@@ -1233,7 +1233,7 @@ def criar_pranchas_techdraw(doc, grupos_estrutura, grp_pantografo, grp_torre):
     anno2.TextSize = 2.6
     anno2.Text = [
         "ESPECIFICACAO DE CONEXOES E SOLDA:",
-        "1) 8 Articulacoes: M10x70 8.8 (corpo liso) + buchas Ø16xØ10.4 soldadas",
+        "1) 8 Articulacoes: M10x70 8.8 (corpo liso) + buchas Ø12.7 (tubo 1/2" x1.2)xØ10.4 soldadas",
         "   nas colunas, bracos e quadro H + arruelas Tecnil Ø24x3mm + Parlock.",
         "2) Sapatas: 4x M8x100 8.8 (Y=55 e Y=380, entre-eixos 325) c/ buchas",
         "   internas Ø13xØ8.4 atravessando sapata + MDF 15 + longarina aco-aco.",

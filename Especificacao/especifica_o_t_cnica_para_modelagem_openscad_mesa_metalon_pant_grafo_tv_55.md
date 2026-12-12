@@ -72,7 +72,7 @@ pistao_furos = [95, 105, 115]; // Furo padrão = 105 mm
 ### 3.2. Torre Desmontável (Estrutura Enxuta)
 * **Perfis:** Metalon `30 × 20 mm` (chapa 16 recomendada, 1,5 mm) + `20 × 20 mm` (reaproveitado das sobras já cortadas).
 * **Dimensões:** `1150 (X) × 155 (Y) × 1250 (Z_rel) mm`.
-* **4 Colunas Verticais (`30 × 20 mm`):** Orientadas com o lado de **`30 mm` na profundidade (`Y`)** e `20 mm` na largura (`X`). As colunas dianteiras recebem **buchas tubulares internas soldadas (`Ø16 × Ø10,4 mm`)** nos pivôs `M10`.
+* **4 Colunas Verticais (`30 × 20 mm`):** Orientadas com o lado de **`30 mm` na profundidade (`Y`)** e `20 mm` na largura (`X`). As colunas dianteiras recebem **buchas tubulares internas soldadas (`Ø12,7 × Ø10,3 mm (tubo redondo 1/2" × 1,2 mm, furo Ø13)`)** nos pivôs `M10`.
 * **Travamentos mínimos (enxutos):**
   * **Laterais (`Y = 0` a `155`):** 2 diagonais simples em `20 × 20 mm` por lado (fechando os triângulos).
   * **Traseira (`Y = 0`):** 2 travessas horizontais em `30 × 20 mm` (vão `1110 mm`) + 2 mãos francesas curtas (`200 mm`) em `20 × 20 mm` nos cantos superiores + degrau de MDF a `Z_rel = 200 mm` para o monitor central 29".
@@ -89,7 +89,7 @@ pistao_furos = [95, 105, 115]; // Furo padrão = 105 mm
   * Altura do paralelogramo: $H_p = 250\text{ mm}$.
 * **4 Braços Paralelos (2 por lado):**
   * Comprimento entre-centros: $L_b = 360\text{ mm}$.
-  * Material: Metalon `30 × 20 mm` em pé (chapa 16 / 1,5 mm recomendada) com **buchas tubulares internas soldadas (`Ø16 × Ø10,4 mm`)** em todas as pontas.
+  * Material: Metalon `30 × 20 mm` em pé (chapa 16 / 1,5 mm recomendada) com **buchas tubulares internas soldadas (`Ø12,7 × Ø10,3 mm (tubo redondo 1/2" × 1,2 mm, furo Ø13)`)** em todas as pontas.
 * **8 Articulações:** Parafusos `M10 × 70` classe `8.8` (corpo liso na região de giro) + **arruelas de nylon/tecnil (`Ø24 × Ø10,4 × 3 mm`)** entre peças rotativas + porcas parlock.
 * **Pistões a Gás (1 par automotivo `500 mm` aberto / `300 mm` fechado):**
   * Especificação alvo: **500 mm aberto / 300 mm fechado** (curso `200 mm`), força nominal de **480 N a 500 N** por unidade (considerando fator de progressão real $K \approx 1{,}30$ na compressão).
@@ -103,7 +103,7 @@ pistao_furos = [95, 105, 115]; // Furo padrão = 105 mm
 
 ### 3.4. Quadro Frontal Móvel ("H" Rígido) + Suporte ELG
 * **Função:** Conectar os dois paralelogramos na frente, obrigando ambos os lados a subirem e descerem nivelados.
-* **Material:** Montantes e travessas em metalon `20 × 20 mm` (com buchas internas `Ø16 × Ø10,4 mm` nos pinos frontais) + travessa intermediária principal em `30 × 20 mm` em pé.
+* **Material:** Montantes e travessas em metalon `20 × 20 mm` (com buchas internas `Ø12,7 × Ø10,3 mm (tubo redondo 1/2" × 1,2 mm, furo Ø13)` nos pinos frontais) + travessa intermediária principal em `30 × 20 mm` em pé.
 * **Largura externa:** `1058 mm` (entre os braços internos e arruelas de tecnil).
 * **Montantes verticais:** Unem os pinos frontais (`Hp = 250 mm`) e descem **`540 mm`** abaixo do pino inferior (`quadro_drop`).
 * **Travessa intermediária (`30 × 20` em pé + reforço `20 × 20`):** Recebe a chapa do **suporte fixo ultra-slim ELG** (`445 × 120 × 30 mm`, VESA `300 × 200 mm`) com 4 parafusos passantes `M6` + porcas parlock.

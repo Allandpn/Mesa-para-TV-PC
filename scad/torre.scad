@@ -96,10 +96,10 @@ module torre_desmontavel() {
     espelhar_x() {
         bucha_tubular([x_col, pino_y, pino_inf_traseiro_z],
                       [hx,    pino_y, pino_inf_traseiro_z],
-                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.8);
+                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.8);
         bucha_tubular([x_col, pino_y, pino_sup_traseiro_z],
                       [hx,    pino_y, pino_sup_traseiro_z],
-                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.4, saliencia = 0.8);
+                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.8);
     }
 
     // --- CANTONEIRAS SUPERIORES DA TORRE NA PAREDE (TRAVAMENTO LATERAL + ANTI-TOMBAMENTO) ---
