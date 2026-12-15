@@ -13,14 +13,16 @@ usar_animacao = false;
 angulo_braco_manual = -45; // [-45:1:75]
 // Ângulo mínimo da animação e cálculo do pistão no Modo TV
 angulo_min_tv = -45; // [-45:5:-20]
-// Furo de regulagem do pistão no braço superior (0=95mm, 1=105mm, 2=115mm)
-pistao_furo_idx = 1; // [0:95 mm, 1:105 mm (Padrao 500N -45 deg), 2:115 mm]
+// Furo de regulagem do pistão no braço superior (0=90mm, 1=105mm; entre-centros 15mm -> 4,5mm parede sólida)
+pistao_furo_idx = 1; // [0:90 mm (Pistao mais forte / sem Soundbar), 1:105 mm (Padrao 500N -45 deg)]
 // Posicionamento dos 3 monitores
 cenario_monitores = 2; // [1:Cenário 1 (Recuado), 2:Cenário 2 (À frente da torre)]
 
 mostrar_mesa = true;
 mostrar_torre = true;
 mostrar_pantografo = true;
+// Exibir parafusos, buchas, arruelas, pistoes e suportes aparafusados (false = mostra furos abertos p/ medicao)
+mostrar_ferragens = true;
 mostrar_envelopes = true;
 mostrar_fixacao_parede = true;
 mostrar_teto = false;

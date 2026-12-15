@@ -49,6 +49,11 @@ braco_ponta_extra = 22;    // Sobra além do centro do pino M10
 folga_arruela = 3;         // Arruela de nylon/tecnil entre chapas/tubos
 pino_art_d = 10;           // Pinos das 8 articulações: M10 classe 8.8 (corpo liso)
 bucha_art_d_ext = 12.7;     // Bucha tubular soldada internamente nos tubos (Ø12,7xØ10,3)
+furo_bucha_art_d = 13.0;    // Furo real nos tubos p/ soldar bucha 1/2" x 1,2 mm (Ø12,7xØ10,3)
+furo_bucha_m8_d = 13.2;     // Furo passante vertical p/ bucha espaçadora Ø13xØ8,4 (sapata+MDF+longarina)
+furo_pistao_d = 10.5;       // Furo nas clevis de duplo cisalhamento p/ parafuso M10 8.8
+furo_m6_d = 6.5;            // Furo passante no quadro "H" p/ parafusos M6 (ELG e suportes L Soundbar)
+furo_trava_bucha_d = 16.2;  // Furo na orelha guia da trava rápida p/ bucha Ø16xØ10,4
 
 pino_y = torre_prof - col_y / 2;       // 140 mm (centro da coluna dianteira)
 pino_hp = 250;                         // Altura do paralelogramo (Hp)
@@ -69,7 +74,7 @@ quadro_tubo_y = 20;
 pistao_base_z_rel = pino_inf_z_rel - 130; // 820 mm (fundo da nervura em 740 mm -> 50 mm acima do monitor 24")
 pistao_base_y_off = 110;                  // Orelha nervurada de 110 mm à frente da coluna dianteira
 pistao_base_y = pino_y + pistao_base_y_off; // 250 mm
-pistao_furos = [95, 105, 115];            // Furos de regulagem no braço superior (padrão = 105 mm)
+pistao_furos = [90, 105];                 // 2 furos de regulagem no braço superior (entre-centros 15 mm -> 4,5 mm parede sólida; padrão = 105 mm)
 pistao_furo_dist = pistao_furos[pistao_furo_idx];
 pistao_x_centro = mesa_larg / 2 + 22;     // ±597 mm (lado EXTERNO das colunas da torre)
 pistao_cil_d = 22;

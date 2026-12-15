@@ -15,17 +15,30 @@ module torre_desmontavel() {
     z_trav_inf = z0 + degrau_z_rel - degrau_esp - 30;
     z_trav_sup = z0 + pino_sup_z_rel - 15;
 
-    // --- PEÇAS EM METALON 30x20 mm ---
+    // --- PEÇAS EM METALON 30x20 mm (COM FURAÇÕES REAIS SUBTRAÍDAS) ---
     color(cor_metal_30x20) {
         espelhar_x() {
             // Sapatas avançadas na base (Y = 0 até sapata_prof, 20 mm em X, 30 mm em Z)
-            caixa(x_col, 0, z0, col_x, sapata_prof, 30);
+            // Furos verticais Ø13,2 mm em Y = 55 e Y = 380 mm (buchas espaçadoras M8 aço-aço)
+            difference() {
+                caixa(x_col, 0, z0, col_x, sapata_prof, 30);
+                for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
+                    translate([x_col_c, yp, z0 - 1])
+                        cylinder(h = 32, d = furo_bucha_m8_d, $fn = 24);
+                }
+            }
 
             // Coluna traseira (30 mm em Y, 20 mm em X) acima da sapata
             caixa(x_col, 0, z0 + 30, col_x, col_y, torre_alt - 30);
 
             // Coluna dianteira (Y = 125..155, centro em Y = 140 = pino_y)
-            caixa(x_col, y_col_f, z0 + 30, col_x, col_y, torre_alt - 30);
+            // Furos horizontais Ø13,0 mm nos pivôs M10 (Z_rel = 950 e 1200 mm) p/ soldar buchas 1/2"x1,2mm
+            difference() {
+                caixa(x_col, y_col_f, z0 + 30, col_x, col_y, torre_alt - 30);
+                for (zp = [pino_inf_traseiro_z, pino_sup_traseiro_z]) {
+                    cilindro_entre([x_col - 2, pino_y, zp], [hx + 2, pino_y, zp], furo_bucha_art_d, fn = 24);
+                }
+            }
 
             // Fechamento superior lateral unindo coluna traseira e dianteira
             caixa(x_col, col_y, z0 + torre_alt - 30, col_x, torre_prof - 2 * col_y, 30);
@@ -93,13 +106,15 @@ module torre_desmontavel() {
 
     // --- BUCHAS TUBULARES SOLDADAS NAS COLUNAS DIANTEIRAS (PIVÔS M10 DO PANTÓGRAFO) ---
     // Impedem amassamento da parede do metalon ao apertar e ovalização dos furos com o tempo
-    espelhar_x() {
-        bucha_tubular([x_col, pino_y, pino_inf_traseiro_z],
-                      [hx,    pino_y, pino_inf_traseiro_z],
-                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.8);
-        bucha_tubular([x_col, pino_y, pino_sup_traseiro_z],
-                      [hx,    pino_y, pino_sup_traseiro_z],
-                      d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.8);
+    if (mostrar_ferragens) {
+        espelhar_x() {
+            bucha_tubular([x_col, pino_y, pino_inf_traseiro_z],
+                          [hx,    pino_y, pino_inf_traseiro_z],
+                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.8);
+            bucha_tubular([x_col, pino_y, pino_sup_traseiro_z],
+                          [hx,    pino_y, pino_sup_traseiro_z],
+                          d_ext = bucha_art_d_ext, d_int = pino_art_d + 0.3, saliencia = 0.8);
+        }
     }
 
     // --- CANTONEIRAS SUPERIORES DA TORRE NA PAREDE (TRAVAMENTO LATERAL + ANTI-TOMBAMENTO) ---
@@ -117,16 +132,18 @@ module torre_desmontavel() {
     // --- 4 PARAFUSOS PASSANTES M8 8.8 + BUCHAS ESPAÇADORAS AÇO-AÇO (TORRE <-> MESA) ---
     // Bucha espaçadora interna (Ø13xØ8.4) atravessando sapata (30) + MDF (15) + longarina (30)
     // impede que o MDF esmague com o tempo e que os tubos metalon amassem no aperto!
-    espelhar_x() {
-        for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
-            z_bot_long = mesa_alt_metal - mesa_trav_h;
-            z_top_sap  = z0 + 30;
-            // Bucha espaçadora contínua aço-aço (sapata + MDF + longarina)
-            bucha_tubular([x_col_c, yp, z_bot_long], [x_col_c, yp, z_top_sap],
-                          d_ext = 13, d_int = 8.4, saliencia = 0.4);
-            // Parafuso sextavado M8x100 classe 8.8 + arruelas largas de funileiro + porca parlock
-            parafuso_sextavado([x_col_c, yp, z_top_sap], [x_col_c, yp, z_bot_long],
-                               d = 8, arruela_larga = true);
+    if (mostrar_ferragens) {
+        espelhar_x() {
+            for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
+                z_bot_long = mesa_alt_metal - mesa_trav_h;
+                z_top_sap  = z0 + 30;
+                // Bucha espaçadora contínua aço-aço (sapata + MDF + longarina)
+                bucha_tubular([x_col_c, yp, z_bot_long], [x_col_c, yp, z_top_sap],
+                              d_ext = 13, d_int = 8.4, saliencia = 0.4);
+                // Parafuso sextavado M8x100 classe 8.8 + arruelas largas de funileiro + porca parlock
+                parafuso_sextavado([x_col_c, yp, z_top_sap], [x_col_c, yp, z_bot_long],
+                                   d = 8, arruela_larga = true);
+            }
         }
     }
 }

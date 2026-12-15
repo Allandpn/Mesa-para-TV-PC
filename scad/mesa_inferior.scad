@@ -21,10 +21,16 @@ module mesa_inferior() {
         caixa_cx(0, mesa_alt_metal - mesa_trav_h, mesa_larg, mesa_perf_x, mesa_trav_h);
         caixa_cx(mesa_prof - mesa_perf_x, mesa_alt_metal - mesa_trav_h, mesa_larg, mesa_perf_x, mesa_trav_h);
 
-        // Longarinas laterais (X = ±555..±575)
+        // Longarinas laterais (X = ±555..±575) com furos passantes Ø13,2 mm (Y = 55 e 380) p/ buchas M8
         espelhar_x() {
-            caixa(hx - mesa_perf_x, mesa_perf_x, mesa_alt_metal - mesa_trav_h,
-                  mesa_perf_x, mesa_prof - 2 * mesa_perf_x, mesa_trav_h);
+            difference() {
+                caixa(hx - mesa_perf_x, mesa_perf_x, mesa_alt_metal - mesa_trav_h,
+                      mesa_perf_x, mesa_prof - 2 * mesa_perf_x, mesa_trav_h);
+                for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
+                    translate([hx - mesa_perf_x / 2, yp, mesa_alt_metal - mesa_trav_h - 1])
+                        cylinder(h = mesa_trav_h + 2, d = furo_bucha_m8_d, $fn = 24);
+                }
+            }
         }
 
         // Travessa central sob o tampo (X = 0, Y = 20..590)
@@ -108,8 +114,16 @@ module mesa_inferior() {
 
     // --- TAMPOS DE MDF (15 mm) ---
     color(cor_mdf) {
-        // Tampo principal da mesa (Z = 700..715 mm)
-        caixa_cx(0, mesa_alt_metal, mesa_larg, mesa_prof, tampo_esp);
+        // Tampo principal da mesa (Z = 700..715 mm) com 4 furos passantes Ø13,2 mm alinhados às sapatas
+        difference() {
+            caixa_cx(0, mesa_alt_metal, mesa_larg, mesa_prof, tampo_esp);
+            espelhar_x() {
+                for (yp = [parafuso_m8_y1, parafuso_m8_y2]) {
+                    translate([hx - mesa_perf_x / 2, yp, mesa_alt_metal - 1])
+                        cylinder(h = tampo_esp + 2, d = furo_bucha_m8_d, $fn = 24);
+                }
+            }
+        }
 
         // Prateleira inferior esquerda para o gabinete do PC (650 mm prof., alinhada ao SketchUp original)
         x_prat_0 = prateleira_pc_interna ? (-hx + mesa_perf_x) : (-hx - prateleira_pc_larg);

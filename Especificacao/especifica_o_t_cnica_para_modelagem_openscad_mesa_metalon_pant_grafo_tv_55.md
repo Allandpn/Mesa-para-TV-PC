@@ -50,7 +50,7 @@ angulo_braco_manual = -45; // Variar entre -45 e +75 (ou usar_animacao = true)
 // --- PISTÃO A GÁS (PORTA-MALAS 500 mm ABERTO / 300 mm FECHADO, 480-500 N) ---
 pistao_base_z_rel = 820;   // 130 mm abaixo do pino inferior (dH = 380 mm)
 pistao_base_y_off = 110;   // Orelha nervurada avançada +110 mm (Y = 250 mm)
-pistao_furos = [95, 105, 115]; // Furo padrão = 105 mm
+pistao_furos = [90, 105];  // 2 furos (entre-centros 15 mm -> 4,5 mm parede sólida; padrão = 105 mm)
 ```
 
 ---
@@ -95,7 +95,7 @@ pistao_furos = [95, 105, 115]; // Furo padrão = 105 mm
   * Especificação alvo: **500 mm aberto / 300 mm fechado** (curso `200 mm`), força nominal de **480 N a 500 N** por unidade (considerando fator de progressão real $K \approx 1{,}30$ na compressão).
   * Montagem correta: **cilindro em cima, haste cromada para baixo** (mantém o retentor lubrificado).
   * **Ancoragem inferior na torre (`Y = 250 mm`, `Z_rel = 820 mm`, `X = ±597 mm`):** chapa lateral de reforço `4 mm` + braço avançado `+110 mm` + **nervura triangular (gusset `5 mm`)** sob a orelha (fundo em `Z_rel = 740 mm`, `50 mm` acima dos monitores 24") + **clevis (suporte em "U" de duplo cisalhamento)** com pino `M10 8.8`.
-  * **Ancoragem superior no braço superior:** chapa *saddle* de reforço `4 mm` com 3 furos de regulagem a **`95 mm`, `105 mm` (padrão) e `115 mm`** + toco estrutural nervurado + **clevis de duplo cisalhamento** com pino `M10 8.8`.
+  * **Ancoragem superior no braço superior:** chapa *saddle* de reforço `4 mm` + **clevis de duplo cisalhamento funcional com 2 furos reais `Ø10,5 mm` a `90 mm` e `105 mm` (padrão)** (entre-centros `15 mm` → `4,5 mm` de parede de aço sólida entre furos) e pino `M10 8.8`.
   * **Comprimentos reais no furo padrão (`105 mm`):** **`488,5 mm` em $+75^\circ$** (`11,5 mm` de folga aberto) e **`307,8 mm` em $-45^\circ$** (`7,8 mm` de folga fechado), curso utilizado `180,7 mm`.
 * **Batentes e Travas Mecânicas Obrigatórias:**
   * **Modo PC ($+75^\circ$):** 2 batentes cilíndricos de borracha tangentes ao braço superior em `+75°` + **2 pinos trava rápida `Ø10 mm`** em altura ergonômica no braço inferior (`Z = 1713 mm` do piso), passando por bucha soldada na face frontal da coluna `1,5 mm` abaixo do braço (impede queda mesmo se ambos os pistões falharem).
