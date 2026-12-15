@@ -66,17 +66,24 @@ braco_x_centro = torre_vao_interno / 2 - folga_arruela - braco_w / 2; // 542 mm
 quadro_larg = 2 * (torre_vao_interno / 2 - 2 * folga_arruela - braco_w); // 1058 mm
 quadro_tubo_x = 20;
 quadro_tubo_y = 20;
+quadro_topo_extra = 75;    // Prolongamento dos montantes acima do pivô superior (+50 mm sobre os 25 mm originais p/ travessa ficar acima do parafuso M10)
 
 /* [Pistão a Gás (Porta-malas 500 mm aberto / 300 mm fechado, 480-500 N)] */
-// Base avançada +110 mm (orelha nervurada + clevis duplo cisalhamento na coluna)
+// Apoios do pistão fabricados em chapa laminada / barra chata 1 1/4" x 1/4" (31,75 x 6,35 mm)
+chapa_pistao_larg = 31.75;                // 1 1/4" (barra chata laminada)
+chapa_pistao_esp = 6.35;                  // 1/4" (espessura)
+clevis_vao_x = 16.0;                      // Vão interno livre da clevis (olhal 14 mm + 1 mm folga/lado)
+
+// Base avançada +110 mm (clevis duplo cisalhamento + mão francesa em chapa 1 1/4" x 1/4")
 // e 130 mm abaixo do pino inferior (dH = 380 mm): compensa a progressão K≈1.30 do gás,
 // garante folga de curso (488.5 mm em +75° / 307.8 mm em -45°) e equilíbrio biestável suave!
-pistao_base_z_rel = pino_inf_z_rel - 130; // 820 mm (fundo da nervura em 740 mm -> 50 mm acima do monitor 24")
-pistao_base_y_off = 110;                  // Orelha nervurada de 110 mm à frente da coluna dianteira
+pistao_base_z_rel = pino_inf_z_rel - 130; // 820 mm (fundo da mão francesa em 740 mm -> 50 mm acima do monitor 24")
+pistao_base_y_off = 110;                  // Avanço de +110 mm à frente do eixo da coluna dianteira
 pistao_base_y = pino_y + pistao_base_y_off; // 250 mm
 pistao_furos = [90, 105];                 // 2 furos de regulagem no braço superior (entre-centros 15 mm -> 4,5 mm parede sólida; padrão = 105 mm)
 pistao_furo_dist = pistao_furos[pistao_furo_idx];
-pistao_x_centro = mesa_larg / 2 + 22;     // ±597 mm (lado EXTERNO das colunas da torre)
+// Aba interna da clevis inferior soldada rente à face externa da coluna (X = 575..581,35) -> centro em 589,35 mm
+pistao_x_centro = mesa_larg / 2 + chapa_pistao_esp + clevis_vao_x / 2; // ±589,35 mm
 pistao_cil_d = 22;
 pistao_haste_d = 10;
 pistao_fechado_ref = 300;

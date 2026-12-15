@@ -94,8 +94,8 @@ pistao_furos = [90, 105];  // 2 furos (entre-centros 15 mm -> 4,5 mm parede sól
 * **Pistões a Gás (1 par automotivo `500 mm` aberto / `300 mm` fechado):**
   * Especificação alvo: **500 mm aberto / 300 mm fechado** (curso `200 mm`), força nominal de **480 N a 500 N** por unidade (considerando fator de progressão real $K \approx 1{,}30$ na compressão).
   * Montagem correta: **cilindro em cima, haste cromada para baixo** (mantém o retentor lubrificado).
-  * **Ancoragem inferior na torre (`Y = 250 mm`, `Z_rel = 820 mm`, `X = ±597 mm`):** chapa lateral de reforço `4 mm` + braço avançado `+110 mm` + **nervura triangular (gusset `5 mm`)** sob a orelha (fundo em `Z_rel = 740 mm`, `50 mm` acima dos monitores 24") + **clevis (suporte em "U" de duplo cisalhamento)** com pino `M10 8.8`.
-  * **Ancoragem superior no braço superior:** chapa *saddle* de reforço `4 mm` + **clevis de duplo cisalhamento funcional com 2 furos reais `Ø10,5 mm` a `90 mm` e `105 mm` (padrão)** (entre-centros `15 mm` → `4,5 mm` de parede de aço sólida entre furos) e pino `M10 8.8`.
+  * **Ancoragem inferior na torre (`Y = 250 mm`, `Z_rel = 820 mm`, `X = ±589,35 mm`):** clevis de duplo cisalhamento + mão francesa diagonal fabricados em **chapa laminada / barra chata `1 1/4" × 1/4"` (`31,75 × 6,35 mm`)**, com aba interna soldada rente à face externa da coluna (`X = ±575..±581,35 mm`), vão interno `16 mm` e pino `M10 8.8`.
+  * **Ancoragem superior no braço superior (`X = ±589,35 mm`):** ponte superior deitada sobre o topo do braço + 2 nervuras de travamento + **clevis de duplo cisalhamento com 2 furos reais `Ø10,5 mm` a `90 mm` e `105 mm` (padrão)**, tudo em **barra chata `1 1/4" × 1/4"` (`31,75 × 6,35 mm`)** (`15 mm` entre centros → `4,5 mm` de parede de aço sólida entre furos) e pino `M10 8.8`.
   * **Comprimentos reais no furo padrão (`105 mm`):** **`488,5 mm` em $+75^\circ$** (`11,5 mm` de folga aberto) e **`307,8 mm` em $-45^\circ$** (`7,8 mm` de folga fechado), curso utilizado `180,7 mm`.
 * **Batentes e Travas Mecânicas Obrigatórias:**
   * **Modo PC ($+75^\circ$):** 2 batentes cilíndricos de borracha tangentes ao braço superior em `+75°` + **2 pinos trava rápida `Ø10 mm`** em altura ergonômica no braço inferior (`Z = 1713 mm` do piso), passando por bucha soldada na face frontal da coluna `1,5 mm` abaixo do braço (impede queda mesmo se ambos os pistões falharem).
@@ -105,7 +105,7 @@ pistao_furos = [90, 105];  // 2 furos (entre-centros 15 mm -> 4,5 mm parede sól
 * **Função:** Conectar os dois paralelogramos na frente, obrigando ambos os lados a subirem e descerem nivelados.
 * **Material:** Montantes e travessas em metalon `20 × 20 mm` (com buchas internas `Ø12,7 × Ø10,3 mm (tubo redondo 1/2" × 1,2 mm, furo Ø13)` nos pinos frontais) + travessa intermediária principal em `30 × 20 mm` em pé.
 * **Largura externa:** `1058 mm` (entre os braços internos e arruelas de tecnil).
-* **Montantes verticais:** Unem os pinos frontais (`Hp = 250 mm`) e descem **`540 mm`** abaixo do pino inferior (`quadro_drop`).
+* **Montantes verticais (`L = 865 mm`):** Unem os pinos frontais (`Hp = 250 mm`), descem **`540 mm`** abaixo do pino inferior (`quadro_drop`) e sobem **`75 mm`** acima do pino superior (`+50 mm` extras para que a travessa superior fique `55 mm` acima do eixo do parafuso `M10`, facilitando a fixação no braço superior).
 * **Travessa intermediária (`30 × 20` em pé + reforço `20 × 20`):** Recebe a chapa do **suporte fixo ultra-slim ELG** (`445 × 120 × 30 mm`, VESA `300 × 200 mm`) com 4 parafusos passantes `M6` + porcas parlock.
 * **Travessa inferior:** Recebe os 2 apoios em "L" originais Samsung (com parafusos `M6` passantes e pads de borracha antivibração) e **2 alças laterais** (`Ø12 mm`, projeção `110 mm`, pega vertical `130 mm`).
 

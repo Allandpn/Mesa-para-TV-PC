@@ -133,39 +133,58 @@ module pantografo_e_quadro() {
         }
 
         // ====================================================================
-        // ANCORAGEM INFERIOR DO PISTÃO (+110 mm, NERVURADA, CLEVIS DUPLO CISALHAMENTO)
+        // ANCORAGEM INFERIOR DO PISTÃO EM CHAPA LAMINADA 1 1/4" x 1/4" (31,75 x 6,35 mm)
+        // Aba interna soldada rente à face externa da coluna (X = 575..581,35 mm),
+        // vão interno 16 mm, aba externa em X = 597,35..603,70 mm + mão francesa inferior.
         // ====================================================================
         z_p_base = z_tampo + pistao_base_z_rel;
         p_pist_base = [pistao_x_centro, pistao_base_y, z_p_base];
+        x_cl_in0  = pistao_x_centro - clevis_vao_x / 2 - chapa_pistao_esp; // 575,00 mm (face externa da coluna)
+        x_cl_out0 = pistao_x_centro + clevis_vao_x / 2;                     // 597,35 mm
+        y_cl_frente = pistao_base_y + 16;                                   // 266 mm (16 mm além do centro do furo)
+        y_cl_tras_ext = pistao_base_y - 40;                                 // 210 mm (aba externa de 56 mm)
 
         color(cor_metal_30x20) {
-            // Chapa de reforço lateral (4 mm) soldada na face externa da coluna dianteira
-            caixa(hx, torre_prof - col_y, z_p_base - 80, 4, col_y, 105);
-            // Braço estrutural horizontal (tubo 20x30 ou chapa fechada) avançando até a clevis em Y=250
-            caixa(hx + 4, torre_prof - col_y, z_p_base - 15,
-                  (pistao_x_centro + 12) - (hx + 4), (pistao_base_y - 16) - (torre_prof - col_y), 30);
-            // Nervura triangular (gusset 5 mm) sob a orelha: absorve os ~55 N·m sem fletir a coluna!
-            // Fundo da nervura em Z_rel = 740 mm (50 mm acima do monitor 24" em Z_rel = 690 mm)
-            nervura_yz(hx + 16,
-                       [torre_prof, z_p_base - 15],
-                       [pistao_base_y - 18, z_p_base - 15],
-                       [torre_prof, z_p_base - 80], esp = 5);
-            // Clevis (suporte em "U" de duplo cisalhamento, chapa 4 mm) com furo real Ø10,5 mm
-            clevis_pistao_x(pistao_x_centro, pistao_base_y, z_p_base,
-                            vao_x = 16, esp_chapa = 4, r_orelha = 13, d_furo = furo_pistao_d,
-                            comp_base = 16, dir_base_y = -1);
+            // Peça 1: Braço/aba interna em barra chata 31,75 x 6,35 mm (L = 141 mm: Y = 125..266 mm)
+            difference() {
+                caixa(x_cl_in0, torre_prof - col_y, z_p_base - chapa_pistao_larg / 2,
+                      chapa_pistao_esp, y_cl_frente - (torre_prof - col_y), chapa_pistao_larg);
+                translate([x_cl_in0 - 1, pistao_base_y, z_p_base])
+                    rotate([0, 90, 0]) cylinder(h = chapa_pistao_esp + 2, d = furo_pistao_d, $fn = 24);
+            }
+            // Peça 2: Aba externa da clevis em barra chata 31,75 x 6,35 mm (L = 56 mm: Y = 210..266 mm)
+            difference() {
+                caixa(x_cl_out0, y_cl_tras_ext, z_p_base - chapa_pistao_larg / 2,
+                      chapa_pistao_esp, y_cl_frente - y_cl_tras_ext, chapa_pistao_larg);
+                translate([x_cl_out0 - 1, pistao_base_y, z_p_base])
+                    rotate([0, 90, 0]) cylinder(h = chapa_pistao_esp + 2, d = furo_pistao_d, $fn = 24);
+            }
+            // Peça 3: Fechamento traseiro do "U" em barra chata 31,75 x 6,35 mm (L = 16 mm entre as abas)
+            caixa(x_cl_in0 + chapa_pistao_esp, y_cl_tras_ext, z_p_base - chapa_pistao_larg / 2,
+                  clevis_vao_x, chapa_pistao_esp, chapa_pistao_larg);
+
+            // Peça 4: Mão francesa diagonal em barra chata 31,75 x 6,35 mm (L ≈ 105 mm, pontas chanfradas)
+            // Sai da face frontal da coluna (Z_rel = 740 mm, 50 mm acima do monitor 24") até sob o braço interno
+            intersection() {
+                tubo_entre([x_cl_in0 + chapa_pistao_esp / 2, torre_prof - 15, z_p_base - 80 - 15],
+                           [x_cl_in0 + chapa_pistao_esp / 2, pistao_base_y - 22 + 15, z_p_base - chapa_pistao_larg / 2 + 15],
+                           chapa_pistao_esp, chapa_pistao_larg);
+                caixa(x_cl_in0 - 1, torre_prof, z_p_base - 95,
+                      chapa_pistao_esp + 2, pistao_base_y - torre_prof, 95 - chapa_pistao_larg / 2);
+            }
         }
         if (mostrar_ferragens) {
             // Parafuso M10 8.8 + parlock em duplo cisalhamento no olhal inferior do pistão
-            parafuso_sextavado([pistao_x_centro + 12, pistao_base_y, z_p_base],
-                               [pistao_x_centro - 12, pistao_base_y, z_p_base], d = 10);
+            parafuso_sextavado([x_cl_out0 + chapa_pistao_esp, pistao_base_y, z_p_base],
+                               [x_cl_in0, pistao_base_y, z_p_base], d = 10);
         }
 
         // ====================================================================
-        // ANCORAGEM SUPERIOR NO BRAÇO SUPERIOR: CLEVIS 2 FUROS FUNCIONAL (90 / 105 mm)
-        // Entre-centros 15 mm -> 4,5 mm de parede de aço sólida entre os furos Ø10,5 mm!
-        // Permite trocar o furo apenas soltando o M10, com acesso livre p/ chave 17 mm
-        // por trás da aba interna e folga >= 22 mm para a coluna em todo o curso (-45°..+75°).
+        // ANCORAGEM SUPERIOR NO BRAÇO SUPERIOR EM CHAPA LAMINADA 1 1/4" x 1/4" (31,75 x 6,35 mm)
+        // Clevis 2 furos funcional (90 / 105 mm, entre-centros 15 mm -> 4,5 mm parede sólida):
+        //   - Ponte superior deitada no topo do braço (apoia nos 20 mm do metalon 30x20!)
+        //   - 2 abas paralelas 31,75 x 6,35 mm (L = 53 mm) com furos Ø10,5 mm em 90 e 105 mm
+        //   - 2 nervuras verticais de travamento (31,75 x 6,35 mm, L = 23 mm) nas extremidades
         // ====================================================================
         p_pist_topo = [
             pistao_x_centro,
@@ -173,37 +192,38 @@ module pantografo_e_quadro() {
             pino_sup_traseiro_z + pistao_furo_dist * sin(angulo_braco)
         ];
 
-        dx_p_clev = pistao_x_centro - x_braco_out; // 45 mm da face externa do braço até o centro do pistão
+        dx_cl_in0  = x_cl_in0 - x_braco_out;  // 23,00 mm (vão livre entre face externa do braço 552 e aba interna 575)
+        dx_cl_out0 = x_cl_out0 - x_braco_out; // 45,35 mm
+        dx_cl_ext  = dx_cl_out0 + chapa_pistao_esp; // 51,70 mm (face externa total em X = 603,70 mm)
+        u_clev_ini = 71;
+        u_clev_fim = 124; // L = 53 mm (folga >= 19 mm da coluna em +75°)
+        u_ponte_c  = (pistao_furos[0] + pistao_furos[1]) / 2; // 97,5 mm
+
         translate([x_braco_out, pino_y, pino_sup_traseiro_z])
             rotate([angulo_braco, 0, 0]) {
                 color(cor_metal_30x20) {
-                    // Chapa saddle lateral (4 mm) soldada na face externa do braço superior (73..122 mm)
-                    caixa(0, 73, -15, 4, 49, 42);
-                    // Viga ponte superior (acima da linha de furos, Z_local = +13..+27) ligando braço às 2 abas
-                    // Mantém a face interna da clevis livre em Z_local = -13..+13 para encaixe da porca/chave 17 mm
-                    caixa(4, 77, 13, dx_p_clev + 8, 41, 14);
-                    // 2 Nervuras laterais de extremidade (4 mm, em u = 73..77 e 118..122) travando a aba interna
-                    caixa(4, 73, -13, dx_p_clev - 16, 4, 40);
-                    caixa(4, 118, -13, dx_p_clev - 16, 4, 40);
+                    // Peça 1: Ponte superior em barra chata 31,75 x 6,35 mm DEITADA sobre o topo do braço
+                    // Vai da face interna do braço (-20 mm = X 532) até a face externa da clevis (X 603,70) -> L = 71,7 mm
+                    caixa(-braco_w, u_ponte_c - chapa_pistao_larg / 2, braco_h / 2,
+                          braco_w + dx_cl_ext, chapa_pistao_larg, chapa_pistao_esp);
 
-                    // 2 Abas paralelas da clevis (duplo cisalhamento, chapa 4 mm, vão interno 16 mm)
-                    // com 2 FUROS REAIS Ø10,5 mm em 90 e 105 mm (parede sólida de 4,5 mm entre furos!)
-                    for (x_aba_ini = [dx_p_clev - 12, dx_p_clev + 8]) {
+                    // Peças 2 e 3: 2 Nervuras verticais de extremidade em barra chata 31,75 x 6,35 mm (L = 23 mm)
+                    // Soldadas entre a face externa do braço (x=0) e a aba interna (x=23), deixando 40,3 mm livres p/ chave 17 mm
+                    caixa(0, u_clev_ini, braco_h / 2 - chapa_pistao_larg,
+                          dx_cl_in0, chapa_pistao_esp, chapa_pistao_larg);
+                    caixa(0, u_clev_fim - chapa_pistao_esp, braco_h / 2 - chapa_pistao_larg,
+                          dx_cl_in0, chapa_pistao_esp, chapa_pistao_larg);
+
+                    // Peças 4 e 5: 2 Abas paralelas da clevis em barra chata 31,75 x 6,35 mm (L = 53 mm)
+                    // Encostam sob a ponte superior (Z_local = +15 mm) e têm 2 furos reais Ø10,5 mm em 90 e 105 mm
+                    for (x_aba_ini = [dx_cl_in0, dx_cl_out0]) {
                         difference() {
-                            union() {
-                                hull() {
-                                    translate([x_aba_ini, pistao_furos[0], 0])
-                                        rotate([0, 90, 0]) cylinder(h = 4, r = 13, $fn = 24);
-                                    translate([x_aba_ini, pistao_furos[1], 0])
-                                        rotate([0, 90, 0]) cylinder(h = 4, r = 13, $fn = 24);
-                                }
-                                // Continuidade vertical soldada na viga ponte superior
-                                caixa(x_aba_ini, 77, 0, 4, 41, 15);
-                            }
+                            caixa(x_aba_ini, u_clev_ini, braco_h / 2 - chapa_pistao_larg,
+                                  chapa_pistao_esp, u_clev_fim - u_clev_ini, chapa_pistao_larg);
                             for (rf = pistao_furos) {
                                 translate([x_aba_ini - 1, rf, 0])
                                     rotate([0, 90, 0])
-                                        cylinder(h = 6, d = furo_pistao_d, $fn = 22);
+                                        cylinder(h = chapa_pistao_esp + 2, d = furo_pistao_d, $fn = 24);
                             }
                         }
                     }
@@ -212,8 +232,9 @@ module pantografo_e_quadro() {
 
         if (mostrar_ferragens) {
             // Parafuso M10 8.8 + parlock em duplo cisalhamento no furo ativo do pistão
-            parafuso_sextavado([pistao_x_centro + 12, p_pist_topo[1], p_pist_topo[2]],
-                               [pistao_x_centro - 12, p_pist_topo[1], p_pist_topo[2]], d = 10);
+            // Cabeça do parafuso pelo lado interno (cabeça baixa = 8,5 mm, folga ampla nos 23 mm livres) e porca por fora
+            parafuso_sextavado([x_cl_in0, p_pist_topo[1], p_pist_topo[2]],
+                               [x_cl_out0 + chapa_pistao_esp, p_pist_topo[1], p_pist_topo[2]], d = 10);
 
             // ====================================================================
             // PISTÃO A GÁS REALISTA (500 mm ABERTO / 300 mm FECHADO, 480-500 N)
@@ -249,25 +270,26 @@ module pantografo_e_quadro() {
         caixa_cx(y_sync - tubo_20 / 2, z_sync - tubo_20 / 2,
                  2 * x_braco_in, tubo_20, tubo_20);
 
-    // --- QUADRO FRONTAL MÓVEL ("H" RÍGIDO — COM TODAS AS FURAÇÕES REAIS SUBTRAÍDAS) ---
+    // --- QUADRO FRONTAL MÓVEL ("H" RÍGIDO — MONTANTES +50 mm ACIMA DO PIVÔ SUPERIOR) ---
     y_q0 = pino_front_y - quadro_tubo_y / 2;
+    z_quadro_topo = pino_sup_front_z + quadro_topo_extra; // +75 mm acima do pivô superior (L montante = 865 mm)
 
-    // Montantes verticais (20x20 mm, L = 815 mm) e travessas superior/inferior (20x20 mm)
+    // Montantes verticais (20x20 mm, L = 865 mm) e travessas superior/inferior (20x20 mm)
     color(cor_quadro) {
         espelhar_x() {
-            // Montante vertical com furos reais Ø13,0 mm nos pinos frontais (540 mm e 790 mm da base)
+            // Montante vertical com furos reais Ø13,0 mm nos pinos frontais (540 mm e 790 mm da base; 75 mm do topo)
             difference() {
                 caixa(hx_quadro - quadro_tubo_x, y_q0, quadro_base_z,
                       quadro_tubo_x, quadro_tubo_y,
-                      (pino_sup_front_z + 25) - quadro_base_z);
+                      z_quadro_topo - quadro_base_z);
                 for (zp = [pino_inf_front_z, pino_sup_front_z]) {
                     cilindro_entre([hx_quadro - quadro_tubo_x - 2, pino_front_y, zp],
                                    [hx_quadro + 2, pino_front_y, zp], furo_bucha_art_d, fn = 24);
                 }
             }
         }
-        // Travessa superior (20x20 mm) unindo os pinos superiores
-        caixa_cx(y_q0, pino_sup_front_z - 10, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 20);
+        // Travessa superior (20x20 mm) elevada rente ao topo dos montantes (55 mm livre acima do eixo do pivô M10!)
+        caixa_cx(y_q0, z_quadro_topo - 20, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 20);
         // Travessa inferior (20x20 mm) com 2 furos passantes Ø6,5 mm (X = ±350 mm) p/ suportes "L" Samsung
         difference() {
             caixa_cx(y_q0, quadro_base_z, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 20);

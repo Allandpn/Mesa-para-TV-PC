@@ -15,7 +15,7 @@
 | :--- | :--- | :--- | :--- | :---: |
 | 8 Pivôs do Pantógrafo (colunas, braços, quadro "H") | **`Ø13,0 mm`** | Tubo redondo `1/2" × 1,2 mm` (`Ø12,7 × Ø10,3 mm`) soldado internamente | `M10 × 70` classe 8.8 (corpo liso) + Parlock | 16 tubos (8 juntas) |
 | Fixação Torre ↔ Mesa (sapatas + MDF + longarinas) | **`Ø13,2 mm`** | Bucha espaçadora contínua `Ø13 × Ø8,4 × 75 mm` (aço-aço) | `M8 × 100` classe 8.8 + arruela larga + Parlock | 4 passantes (12 faces) |
-| Ancoragem dos Pistões (clevis inferior e superior 2 furos) | **`Ø10,5 mm`** | Duplo cisalhamento (2 abas chapa `4 mm`, vão interno `16 mm`) | `M10` classe 8.8 + Parlock | 12 abas (6 pontos) |
+| Ancoragem dos Pistões (clevis inf. e sup. 2 furos em barra chata `1 1/4" × 1/4"`) | **`Ø10,5 mm`** | Duplo cisalhamento (2 abas `31,75 × 6,35 mm`, vão interno `16 mm`) | `M10` classe 8.8 + Parlock | 12 abas (6 pontos) |
 | Guia do Pino Trava Rápida (orelha na coluna dianteira) | **`Ø16,2 mm`** | Bucha guia soldada `Ø16 × Ø10,4 × 20 mm` | Pino trava rápida `Ø10 mm` | 2 orelhas |
 | Suporte ELG e Suportes "L" Samsung (quadro "H") | **`Ø6,5 mm`** | Furo passante direto no metalon (face frontal → traseira) | `M6 × 45` + arruela + Parlock | 6 passantes |
 
@@ -53,11 +53,14 @@ Orientação: lado de **`30 mm` na profundidade (`Y = 125..155 mm`)**, lado de *
 | **Entre-eixos dos pivôs (`Hp`)** | — | **`250,0 mm` exatos** | — | — | Mesma linha vertical (`Y = 140`) |
 | **Orelha Trava Rápida (`Ø10`)** | **`Ø16,2 mm`** (eixo X) | **`967,6 mm`** | `997,6 mm` | `1712,6 mm` | `175 mm` (**`20 mm`** à frente da coluna) |
 | **Clevis Inferior do Pistão (`M10`)** | **`Ø10,5 mm`** (eixo X) | **`790 mm`** (`130 mm` abaixo pivô inf.) | `820 mm` | `1535 mm` | `250 mm` (**`95 mm`** à frente da face frontal) |
-| **Chapa Reforço Pistão (`4 mm`)** | `30 × 105 mm` (face ext.) | `710 mm` até `815 mm` | `740..845 mm` | `1455..1560 mm` | `125..155 mm` (alinhada à coluna) |
 | **Batente Inferior (`-45°`)** | Borracha `Ø20 × 12 mm` | Contato a **`870,5 mm`** | `900,5 mm` | `1615,5 mm` | `168,3 mm` (face interna da coluna) |
 | **Batente Superior (`+75°`)** | Borracha `Ø20 × 12 mm` | Contato a **`1210,6 mm`** | `1240,6 mm` | `1955,6 mm` | `135,3 mm` (face interna da coluna) |
 
-* **Afastamento lateral (`X`) da clevis inferior do pistão:** centro do olhal do pistão em **`X = ±597 mm`** (**`22 mm`** para fora da face externa da coluna; abas de `4 mm` em `±585..±589` e `±605..±609`, vão interno `16 mm`).
+* **Apoio inferior do pistão em barra chata laminada `1 1/4" × 1/4"` (`31,75 × 6,35 mm`, por lado):**
+  * **Peça 1 (braço/aba interna):** `L = 141 mm` (`Y = 125..266 mm`), soldada rente à face externa da coluna (`X = ±575,0..±581,35 mm`), furo `Ø10,5 mm` no centro da altura a **`16 mm`** da ponta frontal (`Y = 250 mm`, `Z_rel = 820 mm`).
+  * **Peça 2 (aba externa da clevis):** `L = 56 mm` (`Y = 210..266 mm`), em `X = ±597,35..±603,70 mm` (vão interno exato **`16,0 mm`** → centro do pistão em **`X = ±589,35 mm`**), furo `Ø10,5 mm` a **`16 mm`** da ponta frontal.
+  * **Peça 3 (fundo do "U"):** `L = 16 mm` (`Y = 210..216,35 mm`), fechando o vão interno atrás do olhal do pistão.
+  * **Peça 4 (mão francesa diagonal):** `L ≈ 105 mm` (pontas chanfradas em ângulo), apoiando da face frontal da coluna (`Z_rel = 740 mm`, `50 mm` acima do monitor 24") até sob o braço interno (`Y ≈ 228 mm`).
 
 ---
 
@@ -70,32 +73,33 @@ Orientação: lado de **`30 mm` na profundidade (`Y = 125..155 mm`)**, lado de *
   * **Entre-centros:** **`360,0 mm` exatos**.
 * **Buchas soldadas:** tubo redondo `1/2" × 1,2 mm` (`Ø12,7 × Ø10,3 mm`), cortado com `21,2 mm` de comprimento (fica `0,6 mm` saliente em cada face para acabamento da solda e encosto limpo na arruela de Tecnil).
 
-### 4.2. Ancoragem Superior do Pistão — Clevis 2 Furos Funcional (nos 2 Braços Superiores)
-* **Correção importante de fabricação:** Furos `Ø10,5 mm` espaçados `10 mm` (`95/105/115`) se sobrepunham (`0,5 mm` sem parede entre eles). O espaçamento foi ajustado para **`15,0 mm` entre centros (`90` e `105 mm`)**, garantindo **`4,5 mm` de parede de aço sólida** entre os furos e folga segura de fim de curso em ambos!
-* **Chapa saddle lateral (`4 mm`, `49 × 42 mm`):** soldada na face externa do braço superior de **`73 mm` até `122 mm`** a partir do centro do pivô traseiro (ou `95..144 mm` da ponta traseira do braço).
-* **2 Abas paralelas da clevis (`4 mm`, vão interno `16 mm`, centradas em `X = ±597 mm` = `45 mm` para fora da face externa do braço):**
-  * **2 furos reais `Ø10,5 mm`** ao longo da linha de centro do braço, medidos a partir do **centro do pivô traseiro**:
-    * Furo 1 (mais leve — caso o pistão venha acima de `500 N` ou para uso sem Soundbar): **`90 mm`** (`112 mm` da ponta traseira) — pistão `474,9 mm` (`+75°`) / `319,7 mm` (`-45°`).
-    * Furo 2 (**Padrão 480–500 N**): **`105 mm`** (`127 mm` da ponta traseira) — pistão `488,5 mm` (`+75°`) / `307,8 mm` (`-45°`).
-  * **Viga ponte superior:** posicionada **`+13 mm` acima** do centro dos furos (deixando a parte traseira da aba interna livre para encaixar porca parlock e chave `17 mm` em qualquer um dos 2 furos).
+### 4.2. Ancoragem Superior do Pistão em Barra Chata `1 1/4" × 1/4"` (`31,75 × 6,35 mm`, por lado)
+* **Alinhamento lateral:** mesmo plano **`X = ±589,35 mm`** da clevis inferior (vão livre de **`23,0 mm`** entre a face externa do braço `±552` e a aba interna `±575`, permitindo colocar a cabeça do parafuso `M10` pelo lado interno e a porca parlock por fora).
+* **Lista de cortes em barra chata `31,75 × 6,35 mm` (por braço superior):**
+  * **Peça 1 (ponte superior deitada):** `L = 71,7 mm` (`X = 532..603,7 mm`), soldada deitada em cima do topo do braço superior (`Z_local = +15..+21,35 mm`), centrada em `u = 97,5 mm` (cobre de `81,6` a `113,4 mm` do pivô traseiro).
+  * **Peças 2 e 3 (2 nervuras de travamento):** `L = 23 mm` cada, soldadas em pé entre a face externa do braço e a aba interna em `u = 71..77,35 mm` e `u = 117,65..124 mm` (deixando **`40,3 mm`** livres atrás dos 2 furos para chave `17 mm`).
+  * **Peças 4 e 5 (2 abas paralelas da clevis):** `L = 53 mm` cada (`u = 71..124 mm`, encostadas sob a ponte superior em `Z_local = +15 mm`), vão interno **`16,0 mm`**, com **2 furos reais `Ø10,5 mm`** centrados na linha do eixo do braço (`15,0 mm` abaixo da borda superior da chapa / `16,75 mm` acima da borda inferior):
+    * Furo 1 (mais leve — caso pistão venha acima de `500 N` ou uso sem Soundbar): **`90 mm`** do pivô traseiro (`19 mm` da ponta traseira da aba / `112 mm` da ponta do braço) — pistão `474,9 mm` (`+75°`) / `319,7 mm` (`-45°`).
+    * Furo 2 (**Padrão 480–500 N**): **`105 mm`** do pivô traseiro (`19 mm` da ponta dianteira da aba / `127 mm` da ponta do braço) — pistão `488,5 mm` (`+75°`) / `307,8 mm` (`-45°`).
+    * Parede sólida entre furos: **`4,5 mm`** em aço `6,35 mm`.
 
 ### 4.3. Barra Sincronizadora (`1× Metalon 20×20 mm`, `L = 1064 mm`)
 * Soldada entre as faces internas dos 2 braços superiores exatamente no ponto médio: **`180 mm`** do centro do pivô traseiro (**`202 mm`** das pontas).
 
 ---
 
-## 5. Quadro Frontal Móvel ("H" Rígido — `1058 × 815 mm`)
+## 5. Quadro Frontal Móvel ("H" Rígido — `1058 × 865 mm`, montantes `+5 cm`)
 
-### 5.1. 2 Montantes Verticais (`20 × 20 mm`, `L = 815 mm`)
-Todas as medidas tomadas a partir da **extremidade inferior do montante**:
-* **Furo pivô inferior frontal (`M10`):** **`Ø13,0 mm`** (eixo X, centrado em `10 mm` da face) a **`540 mm`** da base (`275 mm` do topo).
-* **Furo pivô superior frontal (`M10`):** **`Ø13,0 mm`** (eixo X, centrado em `10 mm` da face) a **`790 mm`** da base (`25 mm` do topo; entre-eixos **`Hp = 250,0 mm` exatos**).
+### 5.1. 2 Montantes Verticais (`20 × 20 mm`, `L = 865 mm`)
+Os montantes foram prolongados **`+50 mm`** acima do pivô superior para que a travessa superior fique acima da porca/arruela do parafuso `M10` do braço superior. Todas as medidas abaixo são tomadas a partir da **extremidade inferior do montante**:
+* **Furo pivô inferior frontal (`M10`):** **`Ø13,0 mm`** (eixo X, centrado em `10 mm` da face) a **`540 mm`** da base (`325 mm` do topo).
+* **Furo pivô superior frontal (`M10`):** **`Ø13,0 mm`** (eixo X, centrado em `10 mm` da face) a **`790 mm`** da base (**`75 mm`** do topo; entre-eixos **`Hp = 250,0 mm` exatos**).
 
 ### 5.2. Travessas Horizontais (vão livre interno `1018 mm` entre montantes)
 
 | Travessa | Perfil | Altura do centro (a partir da base do quadro) | Furação (`Ø6,5 mm` eixo Y) | Posição dos furos em X |
 | :--- | :--- | :---: | :---: | :--- |
-| **Superior** | `20 × 20 mm` | **`790 mm`** (`780..800 mm`) | Sem furos | — |
+| **Superior (elevada +5 cm)** | `20 × 20 mm` | **`855 mm`** (`845..865 mm`, rente ao topo — **`55 mm`** livre acima do eixo do pivô `M10`) | Sem furos | — |
 | **ELG Principal** | `30 × 20 mm` em pé | **`400 mm`** (`385..415 mm`) | **2 furos `Ø6,5 mm`** | **`X = ±180 mm`** (entre-eixos `360 mm`, `329 mm` da face interna do montante) |
 | **ELG Secundária** | `20 × 20 mm` | **`345 mm`** (`335..355 mm`, `55 mm` abaixo da principal) | **2 furos `Ø6,5 mm`** | **`X = ±180 mm`** (entre-eixos `360 mm`, `329 mm` da face interna do montante) |
 | **Inferior (Soundbar)** | `20 × 20 mm` | **`10 mm`** (`0..20 mm`, rente à base) | **2 furos `Ø6,5 mm`** | **`X = ±350 mm`** (entre-eixos `700 mm`, `159 mm` da face interna do montante) |
