@@ -101,12 +101,12 @@ pistao_furos = [90, 105];  // 2 furos (entre-centros 15 mm -> 4,5 mm parede sól
   * **Modo PC ($+75^\circ$):** 2 batentes cilíndricos de borracha tangentes ao braço superior em `+75°` + **2 pinos trava rápida `Ø10 mm`** em altura ergonômica no braço inferior (`Z = 1713 mm` do piso), passando por bucha soldada na face frontal da coluna `1,5 mm` abaixo do braço (impede queda mesmo se ambos os pistões falharem).
   * **Modo TV ($-45^\circ$):** 2 batentes cilíndricos de borracha tangentes à face inferior do braço inferior em `-45°`.
 
-### 3.4. Quadro Frontal Móvel ("H" Rígido) + Suporte ELG
+### 3.4. Quadro Frontal Móvel ("H" Rígido) + Suporte ELG E600
 * **Função:** Conectar os dois paralelogramos na frente, obrigando ambos os lados a subirem e descerem nivelados.
-* **Material:** Montantes e travessas em metalon `20 × 20 mm` (com buchas internas `Ø12,7 × Ø10,3 mm (tubo redondo 1/2" × 1,2 mm, furo Ø13)` nos pinos frontais) + travessa intermediária principal em `30 × 20 mm` em pé.
+* **Material:** 100% em metalon **`20 × 20 mm`** (montantes, travessas e 3 uniões verticais do ELG; buchas internas `Ø12,7 × Ø10,3 mm (tubo redondo 1/2" × 1,2 mm, furo Ø13)` nos pinos frontais).
 * **Largura externa:** `1058 mm` (entre os braços internos e arruelas de tecnil).
 * **Montantes verticais (`L = 865 mm`):** Unem os pinos frontais (`Hp = 250 mm`), descem **`540 mm`** abaixo do pino inferior (`quadro_drop`) e sobem **`75 mm`** acima do pino superior (`+50 mm` extras para que a travessa superior fique `55 mm` acima do eixo do parafuso `M10`, facilitando a fixação no braço superior).
-* **Travessa intermediária (`30 × 20` em pé + reforço `20 × 20`):** Recebe a chapa do **suporte fixo ultra-slim ELG** (`445 × 120 × 30 mm`, VESA `300 × 200 mm`) com 4 parafusos passantes `M6` + porcas parlock.
+* **Travessas intermediárias do ELG E600 (`2× 20 × 20 mm` + `3` uniões verticais `20 × 20 × 25 mm`):** Duas barras horizontais `20 × 20 mm` espaçadas **`45 mm` entre centros** (`elg_eixo_z ± 22,5 mm`), unidas por 3 pedaços verticais de `20 × 20 × 25 mm` (`X = 0` e `X = ±330 mm`, formando viga composta `~9,6×` mais rígida). Recebem a base do **suporte fixo ELG E600** (`700 × 113 × 29 mm`, hastes `430 mm`, VESA `100×100` a `600×400 mm`) com 4 parafusos passantes `M6` (`X = ±250 mm`, entre-eixos `500 mm`) + porcas parlock.
 * **Travessa inferior:** Recebe os 2 apoios em "L" originais Samsung (com parafusos `M6` passantes e pads de borracha antivibração) e **2 alças laterais** (`Ø12 mm`, projeção `110 mm`, pega vertical `130 mm`).
 
 ---

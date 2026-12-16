@@ -95,14 +95,17 @@ Os montantes foram prolongados **`+50 mm`** acima do pivô superior para que a t
 * **Furo pivô inferior frontal (`M10`):** **`Ø13,0 mm`** (eixo X, centrado em `10 mm` da face) a **`540 mm`** da base (`325 mm` do topo).
 * **Furo pivô superior frontal (`M10`):** **`Ø13,0 mm`** (eixo X, centrado em `10 mm` da face) a **`790 mm`** da base (**`75 mm`** do topo; entre-eixos **`Hp = 250,0 mm` exatos**).
 
-### 5.2. Travessas Horizontais (vão livre interno `1018 mm` entre montantes)
+### 5.2. Travessas Horizontais (vão livre interno `1018 mm` entre montantes — 100% em metalon `20 × 20 mm`)
 
 | Travessa | Perfil | Altura do centro (a partir da base do quadro) | Furação (`Ø6,5 mm` eixo Y) | Posição dos furos em X |
 | :--- | :--- | :---: | :---: | :--- |
 | **Superior (elevada +5 cm)** | `20 × 20 mm` | **`855 mm`** (`845..865 mm`, rente ao topo — **`55 mm`** livre acima do eixo do pivô `M10`) | Sem furos | — |
-| **ELG Principal** | `30 × 20 mm` em pé | **`400 mm`** (`385..415 mm`) | **2 furos `Ø6,5 mm`** | **`X = ±180 mm`** (entre-eixos `360 mm`, `329 mm` da face interna do montante) |
-| **ELG Secundária** | `20 × 20 mm` | **`345 mm`** (`335..355 mm`, `55 mm` abaixo da principal) | **2 furos `Ø6,5 mm`** | **`X = ±180 mm`** (entre-eixos `360 mm`, `329 mm` da face interna do montante) |
+| **ELG E600 Superior** | `20 × 20 mm` | **`422,5 mm`** (`412,5..432,5 mm` — `+22,5 mm` do eixo ELG) | **2 furos `Ø6,5 mm`** | **`X = ±250 mm`** (entre-eixos `500 mm`, `259 mm` da face interna do montante) |
+| **ELG E600 Inferior** | `20 × 20 mm` | **`377,5 mm`** (`367,5..387,5 mm` — `45 mm` abaixo da superior) | **2 furos `Ø6,5 mm`** | **`X = ±250 mm`** (entre-eixos `500 mm`, `259 mm` da face interna do montante) |
+| **3 Uniões Verticais ELG** | `20 × 20 mm` (`L = 25 mm`) | Preenchem o vão de `25 mm` entre as 2 barras ELG (`387,5..412,5 mm`) | Sem furos | Soldadas em **`X = 0`** (centro) e **`X = ±330 mm`** (`70 mm` para fora dos parafusos) |
 | **Inferior (Soundbar)** | `20 × 20 mm` | **`10 mm`** (`0..20 mm`, rente à base) | **2 furos `Ø6,5 mm`** | **`X = ±350 mm`** (entre-eixos `700 mm`, `159 mm` da face interna do montante) |
+
+> **Dica de bancada (ELG E600):** Antes de pontear a barra inferior do ELG, encoste a chapa real do **ELG E600 (`700 × 113 mm`)** sobre as duas barras `20×20` para confirmar se o entre-eixos real das duas fileiras de furos é exatamente `45 mm` (ajustando `1–2 mm` no vão das 3 travessinhas verticais se necessário) e use a própria chapa como gabarito de furação.
 
 ---
 

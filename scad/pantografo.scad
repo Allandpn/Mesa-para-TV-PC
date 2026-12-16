@@ -300,37 +300,53 @@ module pantografo_e_quadro() {
         }
     }
 
-    // Travessa intermediária PRINCIPAL em 30x20 mm em pé + reforço 20x20 (com 4 furos passantes Ø6,5 mm p/ ELG)
-    color(cor_metal_30x20) {
+    // Travessas intermediárias do suporte ELG E600: 2 tubos 20x20 mm (entre-eixos 45 mm: elg_eixo_z ± 22,5 mm)
+    // unidos por 3 pedaços verticais de 20x20 mm (L = 25 mm, em X = 0 e ±330 mm -> viga composta ~9,6x mais rígida!)
+    // com 4 furos passantes Ø6,5 mm em X = ±250 mm (entre-eixos 500 mm)
+    z_elg_sup = elg_eixo_z + elg_furo_dz / 2;
+    z_elg_inf = elg_eixo_z - elg_furo_dz / 2;
+    elg_vao_vert = elg_furo_dz - tubo_20; // 25 mm livres entre as duas barras 20x20
+
+    color(cor_quadro) {
         difference() {
             union() {
-                caixa_cx(y_q0, elg_eixo_z - 15, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 30);
-                // Reforço secundário 20x20 logo abaixo (evita giro do suporte ELG)
-                caixa_cx(y_q0, elg_eixo_z - 65, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, 20);
+                // Barra superior do ELG em metalon 20x20 mm
+                caixa_cx(y_q0, z_elg_sup - tubo_20 / 2, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, tubo_20);
+                // Barra inferior do ELG em metalon 20x20 mm
+                caixa_cx(y_q0, z_elg_inf - tubo_20 / 2, quadro_larg - 2 * quadro_tubo_x, quadro_tubo_y, tubo_20);
+                // 3 pedaços verticais 20x20 mm (L = 25 mm) soldando/unindo as duas barras (em X = 0 e ±330 mm)
+                for (xu = elg_uniao_x) {
+                    caixa(xu - tubo_20 / 2, y_q0, z_elg_inf + tubo_20 / 2,
+                          tubo_20, quadro_tubo_y, elg_vao_vert);
+                }
             }
             espelhar_x() {
-                for (z_elg_p = [elg_eixo_z, elg_eixo_z - 55]) {
-                    cilindro_entre([180, y_q0 - 2, z_elg_p], [180, quadro_front_y + 2, z_elg_p], furo_m6_d, fn = 20);
+                for (z_elg_p = [z_elg_sup, z_elg_inf]) {
+                    cilindro_entre([elg_furo_dx / 2, y_q0 - 2, z_elg_p],
+                                   [elg_furo_dx / 2, quadro_front_y + 2, z_elg_p], furo_m6_d, fn = 20);
                 }
             }
         }
     }
 
     if (mostrar_ferragens) {
-        // --- SUPORTE FIXO ULTRA-SLIM ELG (445 x 120 x 30 mm) + 4 PARAFUSOS M6 PASSANTES ---
+        // --- SUPORTE FIXO ELG E600 (700 x 113 x 29 mm, hastes 430 mm) + 4 PARAFUSOS M6 PASSANTES ---
         color(cor_elg) {
-            // Chapa horizontal principal aparafusada nas travessas do quadro "H"
-            caixa_cx(quadro_front_y, elg_eixo_z - elg_alt / 2, elg_larg, 16, elg_alt);
-            // 2 trilhos verticais de engate rápido (VESA 300x200 mm)
+            // Chapa metálica horizontal principal (630 x 113 mm) + 2 ponteiras laterais (35 x 121 mm) -> total 700 mm
+            caixa_cx(quadro_front_y, elg_eixo_z - elg_alt / 2, elg_larg - 70, 14, elg_alt);
             espelhar_x() {
-                caixa(150 - 15, quadro_front_y + 16, elg_eixo_z - 220, 30, elg_esp - 16, 300);
+                caixa(elg_larg / 2 - 35, quadro_front_y, elg_eixo_z - (elg_alt + 8) / 2, 35, 16, elg_alt + 8);
+            }
+            // 2 hastes verticais de engate rápido EasyLock (430 mm, VESA 300x200 mm para LG OLED C1 55")
+            espelhar_x() {
+                caixa(150 - 15, quadro_front_y + 14, elg_eixo_z - 310, 30, elg_esp - 14, elg_haste_alt);
             }
         }
-        // 4 Parafusos M6x45 passantes prendendo a chapa ELG nas duas travessas do quadro "H"
+        // 4 Parafusos M6x45 passantes prendendo a base ELG E600 nas duas barras 20x20 (X = ±250 mm, Z = ±22,5 mm)
         espelhar_x() {
-            for (z_elg_p = [elg_eixo_z, elg_eixo_z - 55]) {
-                parafuso_sextavado([180, quadro_front_y + 16, z_elg_p],
-                                   [180, y_q0, z_elg_p], d = 6);
+            for (z_elg_p = [z_elg_sup, z_elg_inf]) {
+                parafuso_sextavado([elg_furo_dx / 2, quadro_front_y + 14, z_elg_p],
+                                   [elg_furo_dx / 2, y_q0, z_elg_p], d = 6);
             }
         }
 

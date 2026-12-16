@@ -99,15 +99,20 @@ massa_quadro_elg = 7.5;                   // Quadro "H" + suporte ELG + suportes
 massa_suspensa = massa_tv + massa_sb + massa_quadro_elg; // 34.1 kg
 massa_bracos = 4.0;                       // 4 braços + barra sync + buchas/pinos + metade dos pistões
 
-/* [TV LG OLED C1 55", Suporte ELG e Soundbar Samsung] */
+/* [TV LG OLED C1 55", Suporte Fixo ELG E600 e Soundbar Samsung] */
 tv_larg = 1230;
 tv_prof = 47;
 tv_alt = 710;
 
-elg_larg = 445;
-elg_alt = 120;
-elg_esp = 30;
-elg_eixo_base_tv = 340;    // Medida real informada: 34 cm do fundo da TV até o eixo ELG
+// Suporte Fixo ELG E600 (Manual V07: base 700 x 113 mm, hastes 430 mm, perfil 29 mm sem espaçadores)
+elg_larg = 700;             // Largura total da base de parede com ponteiras (35 mm cada ponta)
+elg_alt = 113;              // Altura da chapa metálica de parede (ponteiras ~121 mm)
+elg_esp = 29;               // Distância mínima da parede (sem espaçadores)
+elg_haste_alt = 430;        // Altura real das 2 hastes verticais VESA (100x100 a 600x400 mm)
+elg_furo_dz = 45;           // Entre-eixos vertical entre fileira superior e inferior de furos da chapa E600
+elg_furo_dx = 500;          // Entre-eixos horizontal dos 4 parafusos M6 passantes (X = ±250 mm)
+elg_uniao_x = [0, 330, -330]; // 3 travessinhas verticais 20x20 (L=25 mm) unindo as 2 barras 20x20 (efeito viga composta)
+elg_eixo_base_tv = 340;     // Medida real informada: 34 cm do fundo da TV até o eixo ELG
 
 sb_larg = 1230;
 sb_prof = 138;
