@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920">
+  <style>
+    .bg { fill: #f8fafc; }
+    .title { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .sub { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .lbl { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .dim { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #dc2626; }
+    .dimline { stroke: #dc2626; stroke-width: 1.2; fill: none; }
+    .ext { stroke: #94a3b8; stroke-width: 0.8; stroke-dasharray: 3,3; fill: none; }
+    .metal { fill: #334155; stroke: #0f172a; stroke-width: 1; }
+    .metal20 { fill: #64748b; stroke: #0f172a; stroke-width: 0.9; }
+    .mdf { fill: #d6b48c; stroke: #78350f; stroke-width: 1; }
+    .braco { fill: #2563eb; stroke: #1e3a8a; stroke-width: 1.1; }
+    .quadro { fill: #16a34a; stroke: #14532d; stroke-width: 1; }
+    .pistao { stroke: #0f172a; stroke-width: 3.5; stroke-linecap: round; }
+    .tv { fill: #3b82f6; fill-opacity: 0.18; stroke: #2563eb; stroke-width: 1.4; stroke-dasharray: 6,3; }
+    .sb { fill: #9333ea; fill-opacity: 0.22; stroke: #7e22ce; stroke-width: 1.4; }
+    .mon { fill: #10b981; fill-opacity: 0.20; stroke: #059669; stroke-width: 1.3; }
+    .alca { stroke: #dc2626; stroke-width: 2.5; fill: none; }
+    .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+  </style>
+  <rect class="bg" x="0" y="0" width="1400" height="920"/>
+
+  <!-- Cabeçalho -->
+  <text class="title" x="30" y="38">PROJETO TÉCNICO — MESA PC + TORRE DESMONTÁVEL + PANTÓGRAFO TV 55" (COTAS EM mm)</text>
+  <text class="sub" x="30" y="58">Configuração Aprovada: Braço = 360 mm | Pino Inf. = 950 mm | Torre = 1250 mm | ELG Offset = -140 mm | Curso: +75° (Modo PC) a -45° (Modo TV) | Padrão M8 + M6 Porca Rebite</text>
+
+  <!-- ==================== VISTA FRONTAL (ESCALA 1 px = 3.5 mm) ==================== -->
+  <rect class="card" x="25" y="75" width="540" height="720"/>
+  <text class="lbl" x="45" y="102">1. VISTA FRONTAL (ESTRUTURA + MODO TV -45°)</text>
+  <!-- Piso Z=0 em y=740, Centro X=0 em x=295, escala s=0.26 px/mm -->
+  <line x1="60" y1="740" x2="530" y2="740" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Mesa Inferior: larg 1150 (299px), alt 700 (182px), tampo 15 (4px) -->
+  <rect class="metal" x="145.5" y="558" width="6" height="182"/>
+  <rect class="metal" x="438.5" y="558" width="6" height="182"/>
+  <rect class="metal" x="145.5" y="558" width="299" height="8"/>
+  <rect class="mdf" x="145.5" y="554" width="299" height="4"/>
+  <!-- Prateleira PC esquerda Z=300 (y=662) -->
+  <rect class="mdf" x="151.5" y="658" width="71.5" height="4"/>
+
+  <!-- Torre: larg 1150, alt 1250 acima do tampo (325px -> y=229..554) -->
+  <rect class="metal" x="145.5" y="229" width="5.2" height="325"/>
+  <rect class="metal" x="439.3" y="229" width="5.2" height="325"/>
+  <!-- Travessa traseira sup (Z_rel=1200 -> y=242) e inf (Z_rel=155 -> y=514) -->
+  <rect class="metal" x="150.7" y="242" width="288.6" height="8"/>
+  <rect class="metal" x="150.7" y="510" width="288.6" height="8"/>
+  <!-- Degrau central 20cm (Z_rel=200 -> y=502) -->
+  <rect class="metal20" x="268" y="518" width="5" height="36"/>
+  <rect class="metal20" x="317" y="518" width="5" height="36"/>
+  <rect class="mdf" x="264" y="502" width="62" height="4"/>
+
+  <!-- Quadro H em -45° (larg 1058 = 275px -> x=157.5..432.5) -->
+  <!-- Z_inf_front = 715+950-254.6 = 1410.4 -> y=373 | Z_sup_front = 1660.4 -> y=308 | quadro_base = 870.4 -> y=514 -->
+  <rect class="quadro" x="157.5" y="302" width="5.2" height="212"/>
+  <rect class="quadro" x="427.3" y="302" width="5.2" height="212"/>
+  <rect class="quadro" x="162.7" y="308" width="264.6" height="5.2"/>
+  <rect class="metal"  x="162.7" y="406" width="264.6" height="8"/>
+  <rect class="quadro" x="162.7" y="509" width="264.6" height="5.2"/>
+  <!-- Alças laterais proeminentes -->
+  <polyline class="alca" points="157.5,477 129,477 129,511 157.5,511"/>
+  <polyline class="alca" points="432.5,477 461,477 461,511 432.5,511"/>
+
+  <!-- TV 55" em -45° (larg 1230 = 320px, alt 710 = 185px, base Z=930 -> y=498, topo Z=1640 -> y=313) -->
+  <rect class="tv" x="135" y="313" width="320" height="185"/>
+  <text class="sub" x="242" y="395" fill="#1d4ed8">TV 55" OLED (-45°)</text>
+  <!-- Soundbar em -45° (Z=845..915 -> y=502..520) -->
+  <rect class="sb" x="135" y="502" width="320" height="18"/>
+
+  <!-- Cotas Vista Frontal -->
+  <!-- Largura mesa 1150 -->
+  <line class="dimline" x1="145.5" y1="762" x2="444.5" y2="762"/>
+  <text class="dim" x="265" y="776">1150 mm (Mesa / Torre)</text>
+  <!-- Largura Quadro H 1058 -->
+  <line class="dimline" x1="157.5" y1="210" x2="432.5" y2="210"/>
+  <text class="dim" x="245" y="204">1058 mm (Quadro "H")</text>
+  <!-- Altura mesa 715 -->
+  <line class="dimline" x1="95" y1="554" x2="95" y2="740"/>
+  <text class="dim" x="42" y="652">715 mm</text>
+  <!-- Altura torre 1250 -->
+  <line class="dimline" x1="95" y1="229" x2="95" y2="554"/>
+  <text class="dim" x="35" y="395">1250 mm</text>
+  <!-- Topo TV -45° = 1640 -->
+  <line class="dimline" x1="495" y1="313" x2="495" y2="740"/>
+  <text class="dim" x="455" y="305">Topo TV -45°</text>
+  <text class="dim" x="500" y="530">1640</text>
+  <text class="dim" x="500" y="544">mm</text>
+
+  <!-- ==================== VISTA LATERAL DIREITA (ESCALA 0.26 px/mm) ==================== -->
+  <rect class="card" x="585" y="75" width="790" height="510"/>
+  <text class="lbl" x="605" y="102">2. VISTA LATERAL DIREITA — CINEMÁTICA (+75° MODO PC vs -45° MODO TV)</text>
+  <!-- Parede Y=0 em x=660, Tampo Z=715 em y=535 (Piso seria y=721, mostramos do tampo pra cima + topo da mesa) -->
+  <line x1="660" y1="125" x2="660" y2="565" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text class="sub" x="612" y="140">Y=0</text>
+  <!-- Tampo mesa Y=0..610 (158.6px -> x=660..818.6) -->
+  <rect class="mdf" x="660" y="535" width="159" height="4"/>
+  <rect class="metal" x="660" y="539" width="159" height="8"/>
+  <!-- Sapata Y=0..400 (104px) -->
+  <rect class="metal" x="660" y="527" width="104" height="8"/>
+  <!-- Torre Y=0..155 (40.3px), alt 1250 (325px -> y=210..535) -->
+  <rect class="metal" x="660" y="210" width="8" height="317"/>
+  <rect class="metal" x="692.5" y="210" width="8" height="317"/>
+  <rect class="metal" x="668" y="210" width="24.5" height="8"/>
+  <!-- Mão francesa sapata -->
+  <line x1="760" y1="527" x2="700" y2="504" stroke="#64748b" stroke-width="4"/>
+
+  <!-- Monitores 24" verticais (topo Z_rel=690 -> y=355.6, Y=160..340 -> x=701.6..748.4) -->
+  <rect class="mon" x="702" y="356" width="46" height="140"/>
+  <text class="sub" x="703" y="432" fill="#047857" font-size="10">Mon. 24"</text>
+  <text class="sub" x="703" y="445" fill="#047857" font-size="10">h=690</text>
+
+  <!-- Pinos traseiros Y=140 (x=696.4), Z_inf=950 (y=288), Z_sup=1200 (y=223) -->
+  <circle cx="696.4" cy="288" r="3.5" fill="#eab308"/>
+  <circle cx="696.4" cy="223" r="3.5" fill="#eab308"/>
+  <!-- Orelha externa pistão Y=220 (x=717.2), Z_rel=820 (y=321.8) -->
+  <rect class="metal" x="696" y="318" width="24" height="8"/>
+  <circle cx="717.2" cy="321.8" r="3.5" fill="#eab308"/>
+
+  <!-- === POSIÇÃO MODO PC (+75°, fantasma azul claro) === -->
+  <!-- pino_front Y=233.2 (x=720.6), Z_inf=1297.7 (y=197.6), Z_sup=1547.7 (y=132.6) -->
+  <line x1="696.4" y1="288" x2="720.6" y2="197.6" stroke="#93c5fd" stroke-width="5"/>
+  <line x1="696.4" y1="223" x2="720.6" y2="132.6" stroke="#93c5fd" stroke-width="5"/>
+  <!-- TV +75° (base Z_rel=818 -> y=322, topo Z_rel=1528 -> y=138, Y=273..320 -> x=731..743) -->
+  <rect class="tv" x="731" y="138" width="12" height="184"/>
+  <!-- Soundbar +75° (Z_rel=733..803 -> y=326..344, Y=243..381 -> x=723..759) -->
+  <rect class="sb" x="723" y="326" width="36" height="18" fill-opacity="0.15"/>
+  <text class="dim" x="752" y="152">MODO PC (+75°): Topo TV = 2243 mm</text>
+
+  <!-- === POSIÇÃO MODO TV (-45°, destaque forte) === -->
+  <!-- pino_front Y=394.6 (x=762.6), Z_inf=695.4 (y=354.2), Z_sup=945.4 (y=289.2) -->
+  <line x1="696.4" y1="288" x2="762.6" y2="354.2" stroke="#2563eb" stroke-width="6"/>
+  <line x1="696.4" y1="223" x2="762.6" y2="289.2" stroke="#2563eb" stroke-width="6"/>
+  <!-- Pistão em -45°: de (717.2, 321.8) até d=120 em -45° (x=718.5, y=245) -->
+  <line class="pistao" x1="717.2" y1="321.8" x2="718.5" y2="245"/>
+  <!-- Quadro H em -45° -->
+  <rect class="quadro" x="760" y="285" width="5" height="212"/>
+  <!-- TV -45° (Y=435..482 -> x=773..785, Z_rel=215..925 -> y=294.5..479) -->
+  <rect class="tv" x="773" y="294.5" width="12" height="184.5" fill-opacity="0.35"/>
+  <!-- Soundbar -45° (Y=405..543 -> x=765..801, Z_rel=130..200 -> y=483..501) -->
+  <rect class="sb" x="765" y="483" width="36" height="18"/>
+  <text class="dim" x="815" y="350">MODO TV (-45°):</text>
+  <text class="dim" x="815" y="366">• Topo TV = 1640 mm do piso</text>
+  <text class="dim" x="815" y="382">• Centro TV = 1285 mm do piso</text>
+  <text class="dim" x="815" y="398">• Base Soundbar = 130 mm do tampo</text>
+  <text class="dim" x="815" y="414">• Folga braço sobre 24" = +94 mm</text>
+  <text class="dim" x="815" y="430">• Folga traseira em Y = +45 mm</text>
+
+  <!-- Cotas Laterais -->
+  <line class="dimline" x1="660" y1="560" x2="819" y2="560"/>
+  <text class="dim" x="710" y="574">610 mm (Mesa)</text>
+  <line class="dimline" x1="660" y1="516" x2="764" y2="516"/>
+  <text class="dim" x="768" y="520">Sapata 400 mm</text>
+
+  <!-- ==================== DETALHE FURAÇÃO BRAÇOS E COLUNAS ==================== -->
+  <rect class="card" x="585" y="605" width="790" height="190"/>
+  <text class="lbl" x="605" y="632">3. GABARITO DE FURAÇÃO — BRAÇO SUPERIOR 30×20 (404 mm) E ORELHA DO PISTÃO</text>
+
+  <!-- Braço superior 404mm em escala 1.4 px/mm (565px) -->
+  <rect class="braco" x="620" y="665" width="565" height="42" rx="3"/>
+  <!-- Furo traseiro M8 (22mm -> x=651) -->
+  <circle cx="651" cy="686" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text class="dim" x="635" y="725">22</text>
+  <!-- Toco externo pistão (120mm do traseiro -> x=819) -->
+  <rect x="805" y="672" width="28" height="28" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+  <text class="dim" x="782" y="658">Toco Pistão (120 mm)</text>
+  <!-- 2 Porcas rebite M6 barra sincronizadora (160 e 200mm -> x=875, 931) -->
+  <circle cx="875" cy="686" r="5" fill="#f97316" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="931" cy="686" r="5" fill="#f97316" stroke="#0f172a" stroke-width="1.5"/>
+  <text class="dim" x="850" y="725">160 / 200 mm (2× M6)</text>
+  <!-- Furo frontal M8 (360mm do traseiro -> x=1155) -->
+  <circle cx="1155" cy="686" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text class="dim" x="1142" y="725">382</text>
+  <!-- Cota entre-centros 360mm -->
+  <line class="dimline" x1="651" y1="748" x2="1155" y2="748"/>
+  <text class="dim" x="830" y="764">360 mm EXATOS ENTRE-CENTROS (M8 c/ bucha Ø1/2")</text>
+
+  <!-- Rodapé resumo SketchUp -->
+  <rect class="card" x="25" y="810" width="1350" height="85"/>
+  <text class="lbl" x="45" y="838">COMO IMPORTAR NO SKETCHUP EM ESCALA REAL (1:1 mm):</text>
+  <text class="sub" x="45" y="860">1. No SketchUp (Web ou Pro), vá em Arquivo → Importar e selecione export/mesa_pc_tv_modo_tv.dae (TV em -45°) ou export/mesa_pc_tv_modo_pc.dae (TV em +75°).</text>
+  <text class="sub" x="45" y="880">2. Todas as 79 peças vêm separadas em 5 grupos nomeados (01_Mesa_Inferior até 05_Envelopes_TV_Monitores) — basta usar a ferramenta Fita Métrica / Dimensão do SketchUp em qualquer aresta!</text>
+</svg>

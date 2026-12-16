@@ -1,0 +1,2545 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-12-09T23:00:00Z</created>
+    <modified>2026-12-09T23:00:00Z</modified>
+    <unit name="millimeter" meter="0.001"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="mat_mesa-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.18 0.19 0.22 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_30x20-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.22 0.24 0.28 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_20x20-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.36 0.40 0.46 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_mdf-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.76 0.62 0.46 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_braco-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.15 0.35 0.60 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_quadro-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.25 0.45 0.35 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_pistao-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.12 0.12 0.14 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_haste-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.80 0.82 0.85 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_elg-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.10 0.10 0.12 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_alca-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.85 0.25 0.20 1</color></diffuse>
+            <transparency><float>1.0</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_tv-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.10 0.35 0.85 1</color></diffuse>
+            <transparency><float>0.35</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_sb-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.65 0.20 0.80 1</color></diffuse>
+            <transparency><float>0.40</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="mat_mon-eff">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.12 0.75 0.38 1</color></diffuse>
+            <transparency><float>0.35</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="mat_mesa" name="mat_mesa"><instance_effect url="#mat_mesa-eff"/></material>
+    <material id="mat_30x20" name="mat_30x20"><instance_effect url="#mat_30x20-eff"/></material>
+    <material id="mat_20x20" name="mat_20x20"><instance_effect url="#mat_20x20-eff"/></material>
+    <material id="mat_mdf" name="mat_mdf"><instance_effect url="#mat_mdf-eff"/></material>
+    <material id="mat_braco" name="mat_braco"><instance_effect url="#mat_braco-eff"/></material>
+    <material id="mat_quadro" name="mat_quadro"><instance_effect url="#mat_quadro-eff"/></material>
+    <material id="mat_pistao" name="mat_pistao"><instance_effect url="#mat_pistao-eff"/></material>
+    <material id="mat_haste" name="mat_haste"><instance_effect url="#mat_haste-eff"/></material>
+    <material id="mat_elg" name="mat_elg"><instance_effect url="#mat_elg-eff"/></material>
+    <material id="mat_alca" name="mat_alca"><instance_effect url="#mat_alca-eff"/></material>
+    <material id="mat_tv" name="mat_tv"><instance_effect url="#mat_tv-eff"/></material>
+    <material id="mat_sb" name="mat_sb"><instance_effect url="#mat_sb-eff"/></material>
+    <material id="mat_mon" name="mat_mon"><instance_effect url="#mat_mon-eff"/></material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="geo_1" name="Pe_Traseiro_Dir">
+      <mesh>
+        <source id="geo_1-pos">
+          <float_array id="geo_1-pos-arr" count="24">555 0 0 575 0 0 575 30 0 555 30 0 555 0 670 575 0 670 575 30 670 555 30 670</float_array>
+          <technique_common>
+            <accessor source="#geo_1-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_1-verts">
+          <input semantic="POSITION" source="#geo_1-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_1-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_2" name="Pe_Dianteiro_Dir">
+      <mesh>
+        <source id="geo_2-pos">
+          <float_array id="geo_2-pos-arr" count="24">555 580 0 575 580 0 575 610 0 555 610 0 555 580 670 575 580 670 575 610 670 555 610 670</float_array>
+          <technique_common>
+            <accessor source="#geo_2-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_2-verts">
+          <input semantic="POSITION" source="#geo_2-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_2-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_3" name="Longarina_Sup_Dir">
+      <mesh>
+        <source id="geo_3-pos">
+          <float_array id="geo_3-pos-arr" count="24">555 20 670 575 20 670 575 590 670 555 590 670 555 20 700 575 20 700 575 590 700 555 590 700</float_array>
+          <technique_common>
+            <accessor source="#geo_3-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_3-verts">
+          <input semantic="POSITION" source="#geo_3-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_3-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_4" name="Travessa_Inf_Lat_Dir">
+      <mesh>
+        <source id="geo_4-pos">
+          <float_array id="geo_4-pos-arr" count="24">555 30 270 575 30 270 575 580 270 555 580 270 555 30 300 575 30 300 575 580 300 555 580 300</float_array>
+          <technique_common>
+            <accessor source="#geo_4-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_4-verts">
+          <input semantic="POSITION" source="#geo_4-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_4-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_5" name="Mao_Fr_Sup_Tras_Dir">
+      <mesh>
+        <source id="geo_5-pos">
+          <float_array id="geo_5-pos-arr" count="24">549.343 2 524.343 560.657 2 535.657 560.657 18 535.657 549.343 18 524.343 409.343 2 664.343 420.657 2 675.657 420.657 18 675.657 409.343 18 664.343</float_array>
+          <technique_common>
+            <accessor source="#geo_5-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_5-verts">
+          <input semantic="POSITION" source="#geo_5-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_5-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_6" name="Mao_Fr_Sup_Fren_Dir">
+      <mesh>
+        <source id="geo_6-pos">
+          <float_array id="geo_6-pos-arr" count="24">549.343 592 524.343 560.657 592 535.657 560.657 608 535.657 549.343 608 524.343 409.343 592 664.343 420.657 592 675.657 420.657 608 675.657 409.343 608 664.343</float_array>
+          <technique_common>
+            <accessor source="#geo_6-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_6-verts">
+          <input semantic="POSITION" source="#geo_6-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_6-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_7" name="Cantoneira_Parede_Dir">
+      <mesh>
+        <source id="geo_7-pos">
+          <float_array id="geo_7-pos-arr" count="24">520 0 95 555 0 95 555 3 95 520 3 95 520 0 145 555 0 145 555 3 145 520 3 145</float_array>
+          <technique_common>
+            <accessor source="#geo_7-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_7-verts">
+          <input semantic="POSITION" source="#geo_7-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_7-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_8" name="Pe_Traseiro_Esq">
+      <mesh>
+        <source id="geo_8-pos">
+          <float_array id="geo_8-pos-arr" count="24">-575 0 0 -555 0 0 -555 30 0 -575 30 0 -575 0 670 -555 0 670 -555 30 670 -575 30 670</float_array>
+          <technique_common>
+            <accessor source="#geo_8-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_8-verts">
+          <input semantic="POSITION" source="#geo_8-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_8-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_9" name="Pe_Dianteiro_Esq">
+      <mesh>
+        <source id="geo_9-pos">
+          <float_array id="geo_9-pos-arr" count="24">-575 580 0 -555 580 0 -555 610 0 -575 610 0 -575 580 670 -555 580 670 -555 610 670 -575 610 670</float_array>
+          <technique_common>
+            <accessor source="#geo_9-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_9-verts">
+          <input semantic="POSITION" source="#geo_9-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_9-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_10" name="Longarina_Sup_Esq">
+      <mesh>
+        <source id="geo_10-pos">
+          <float_array id="geo_10-pos-arr" count="24">-575 20 670 -555 20 670 -555 590 670 -575 590 670 -575 20 700 -555 20 700 -555 590 700 -575 590 700</float_array>
+          <technique_common>
+            <accessor source="#geo_10-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_10-verts">
+          <input semantic="POSITION" source="#geo_10-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_10-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_11" name="Travessa_Inf_Lat_Esq">
+      <mesh>
+        <source id="geo_11-pos">
+          <float_array id="geo_11-pos-arr" count="24">-575 30 270 -555 30 270 -555 580 270 -575 580 270 -575 30 300 -555 30 300 -555 580 300 -575 580 300</float_array>
+          <technique_common>
+            <accessor source="#geo_11-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_11-verts">
+          <input semantic="POSITION" source="#geo_11-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_11-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_12" name="Mao_Fr_Sup_Tras_Esq">
+      <mesh>
+        <source id="geo_12-pos">
+          <float_array id="geo_12-pos-arr" count="24">-560.657 2 535.657 -549.343 2 524.343 -549.343 18 524.343 -560.657 18 535.657 -420.657 2 675.657 -409.343 2 664.343 -409.343 18 664.343 -420.657 18 675.657</float_array>
+          <technique_common>
+            <accessor source="#geo_12-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_12-verts">
+          <input semantic="POSITION" source="#geo_12-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_12-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_13" name="Mao_Fr_Sup_Fren_Esq">
+      <mesh>
+        <source id="geo_13-pos">
+          <float_array id="geo_13-pos-arr" count="24">-560.657 592 535.657 -549.343 592 524.343 -549.343 608 524.343 -560.657 608 535.657 -420.657 592 675.657 -409.343 592 664.343 -409.343 608 664.343 -420.657 608 675.657</float_array>
+          <technique_common>
+            <accessor source="#geo_13-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_13-verts">
+          <input semantic="POSITION" source="#geo_13-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_13-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_14" name="Cantoneira_Parede_Esq">
+      <mesh>
+        <source id="geo_14-pos">
+          <float_array id="geo_14-pos-arr" count="24">-555 0 95 -520 0 95 -520 3 95 -555 3 95 -555 0 145 -520 0 145 -520 3 145 -555 3 145</float_array>
+          <technique_common>
+            <accessor source="#geo_14-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_14-verts">
+          <input semantic="POSITION" source="#geo_14-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_14-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_15" name="Travessa_Sup_Traseira">
+      <mesh>
+        <source id="geo_15-pos">
+          <float_array id="geo_15-pos-arr" count="24">-575 0 670 575 0 670 575 20 670 -575 20 670 -575 0 700 575 0 700 575 20 700 -575 20 700</float_array>
+          <technique_common>
+            <accessor source="#geo_15-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_15-verts">
+          <input semantic="POSITION" source="#geo_15-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_15-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_16" name="Travessa_Sup_Dianteira">
+      <mesh>
+        <source id="geo_16-pos">
+          <float_array id="geo_16-pos-arr" count="24">-575 590 670 575 590 670 575 610 670 -575 610 670 -575 590 700 575 590 700 575 610 700 -575 610 700</float_array>
+          <technique_common>
+            <accessor source="#geo_16-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_16-verts">
+          <input semantic="POSITION" source="#geo_16-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_16-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_17" name="Travessa_Sup_Central">
+      <mesh>
+        <source id="geo_17-pos">
+          <float_array id="geo_17-pos-arr" count="24">-10 20 670 10 20 670 10 590 670 -10 590 670 -10 20 700 10 20 700 10 590 700 -10 590 700</float_array>
+          <technique_common>
+            <accessor source="#geo_17-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_17-verts">
+          <input semantic="POSITION" source="#geo_17-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mesa">
+          <input semantic="VERTEX" source="#geo_17-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_18" name="Tampo_MDF_15mm">
+      <mesh>
+        <source id="geo_18-pos">
+          <float_array id="geo_18-pos-arr" count="24">-575 0 700 575 0 700 575 610 700 -575 610 700 -575 0 715 575 0 715 575 610 715 -575 610 715</float_array>
+          <technique_common>
+            <accessor source="#geo_18-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_18-verts">
+          <input semantic="POSITION" source="#geo_18-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mdf">
+          <input semantic="VERTEX" source="#geo_18-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_19" name="Prateleira_PC_MDF">
+      <mesh>
+        <source id="geo_19-pos">
+          <float_array id="geo_19-pos-arr" count="24">-555 -20 300 -280 -20 300 -280 630 300 -555 630 300 -555 -20 315 -280 -20 315 -280 630 315 -555 630 315</float_array>
+          <technique_common>
+            <accessor source="#geo_19-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_19-verts">
+          <input semantic="POSITION" source="#geo_19-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mdf">
+          <input semantic="VERTEX" source="#geo_19-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_20" name="Sapata_30x20_Dir">
+      <mesh>
+        <source id="geo_20-pos">
+          <float_array id="geo_20-pos-arr" count="24">555 0 715 575 0 715 575 400 715 555 400 715 555 0 745 575 0 745 575 400 745 555 400 745</float_array>
+          <technique_common>
+            <accessor source="#geo_20-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_20-verts">
+          <input semantic="POSITION" source="#geo_20-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_20-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_21" name="Coluna_Tras_30x20_Dir">
+      <mesh>
+        <source id="geo_21-pos">
+          <float_array id="geo_21-pos-arr" count="24">555 0 745 575 0 745 575 30 745 555 30 745 555 0 1965 575 0 1965 575 30 1965 555 30 1965</float_array>
+          <technique_common>
+            <accessor source="#geo_21-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_21-verts">
+          <input semantic="POSITION" source="#geo_21-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_21-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_22" name="Coluna_Diant_30x20_Dir">
+      <mesh>
+        <source id="geo_22-pos">
+          <float_array id="geo_22-pos-arr" count="24">555 125 745 575 125 745 575 155 745 555 155 745 555 125 1965 575 125 1965 575 155 1965 555 155 1965</float_array>
+          <technique_common>
+            <accessor source="#geo_22-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_22-verts">
+          <input semantic="POSITION" source="#geo_22-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_22-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_23" name="Fechamento_Topo_30x20_Dir">
+      <mesh>
+        <source id="geo_23-pos">
+          <float_array id="geo_23-pos-arr" count="24">555 30 1935 575 30 1935 575 125 1935 555 125 1935 555 30 1965 575 30 1965 575 125 1965 555 125 1965</float_array>
+          <technique_common>
+            <accessor source="#geo_23-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_23-verts">
+          <input semantic="POSITION" source="#geo_23-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_23-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_24" name="Mao_Fr_Sapata_20x20_Dir">
+      <mesh>
+        <source id="geo_24-pos">
+          <float_array id="geo_24-pos-arr" count="24">555 381.356 735.688 575 381.356 735.688 575 388.644 754.312 555 388.644 754.312 555 151.356 825.688 575 151.356 825.688 575 158.644 844.312 555 158.644 844.312</float_array>
+          <technique_common>
+            <accessor source="#geo_24-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_24-verts">
+          <input semantic="POSITION" source="#geo_24-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_24-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_25" name="Diag_Lat_Inf_20x20_Dir">
+      <mesh>
+        <source id="geo_25-pos">
+          <float_array id="geo_25-pos-arr" count="24">555 5.267 837.296 575 5.267 837.296 575 24.733 832.704 555 24.733 832.704 555 130.267 1367.296 575 130.267 1367.296 575 149.733 1362.704 555 149.733 1362.704</float_array>
+          <technique_common>
+            <accessor source="#geo_25-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_25-verts">
+          <input semantic="POSITION" source="#geo_25-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_25-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_26" name="Diag_Lat_Sup_20x20_Dir">
+      <mesh>
+        <source id="geo_26-pos">
+          <float_array id="geo_26-pos-arr" count="24">555 130.249 1362.784 575 130.249 1362.784 575 149.751 1367.216 555 149.751 1367.216 555 5.249 1912.784 575 5.249 1912.784 575 24.751 1917.216 555 24.751 1917.216</float_array>
+          <technique_common>
+            <accessor source="#geo_26-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_26-verts">
+          <input semantic="POSITION" source="#geo_26-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_26-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_27" name="Mao_Fr_Sup_Tras_20x20_Dir">
+      <mesh>
+        <source id="geo_27-pos">
+          <float_array id="geo_27-pos-arr" count="24">547.929 0 1692.929 562.071 0 1707.071 562.071 20 1707.071 547.929 20 1692.929 347.929 0 1892.929 362.071 0 1907.071 362.071 20 1907.071 347.929 20 1892.929</float_array>
+          <technique_common>
+            <accessor source="#geo_27-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_27-verts">
+          <input semantic="POSITION" source="#geo_27-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_27-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_28" name="Sapata_30x20_Esq">
+      <mesh>
+        <source id="geo_28-pos">
+          <float_array id="geo_28-pos-arr" count="24">-575 0 715 -555 0 715 -555 400 715 -575 400 715 -575 0 745 -555 0 745 -555 400 745 -575 400 745</float_array>
+          <technique_common>
+            <accessor source="#geo_28-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_28-verts">
+          <input semantic="POSITION" source="#geo_28-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_28-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_29" name="Coluna_Tras_30x20_Esq">
+      <mesh>
+        <source id="geo_29-pos">
+          <float_array id="geo_29-pos-arr" count="24">-575 0 745 -555 0 745 -555 30 745 -575 30 745 -575 0 1965 -555 0 1965 -555 30 1965 -575 30 1965</float_array>
+          <technique_common>
+            <accessor source="#geo_29-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_29-verts">
+          <input semantic="POSITION" source="#geo_29-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_29-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_30" name="Coluna_Diant_30x20_Esq">
+      <mesh>
+        <source id="geo_30-pos">
+          <float_array id="geo_30-pos-arr" count="24">-575 125 745 -555 125 745 -555 155 745 -575 155 745 -575 125 1965 -555 125 1965 -555 155 1965 -575 155 1965</float_array>
+          <technique_common>
+            <accessor source="#geo_30-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_30-verts">
+          <input semantic="POSITION" source="#geo_30-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_30-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_31" name="Fechamento_Topo_30x20_Esq">
+      <mesh>
+        <source id="geo_31-pos">
+          <float_array id="geo_31-pos-arr" count="24">-575 30 1935 -555 30 1935 -555 125 1935 -575 125 1935 -575 30 1965 -555 30 1965 -555 125 1965 -575 125 1965</float_array>
+          <technique_common>
+            <accessor source="#geo_31-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_31-verts">
+          <input semantic="POSITION" source="#geo_31-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_31-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_32" name="Mao_Fr_Sapata_20x20_Esq">
+      <mesh>
+        <source id="geo_32-pos">
+          <float_array id="geo_32-pos-arr" count="24">-575 381.356 735.688 -555 381.356 735.688 -555 388.644 754.312 -575 388.644 754.312 -575 151.356 825.688 -555 151.356 825.688 -555 158.644 844.312 -575 158.644 844.312</float_array>
+          <technique_common>
+            <accessor source="#geo_32-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_32-verts">
+          <input semantic="POSITION" source="#geo_32-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_32-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_33" name="Diag_Lat_Inf_20x20_Esq">
+      <mesh>
+        <source id="geo_33-pos">
+          <float_array id="geo_33-pos-arr" count="24">-575 5.267 837.296 -555 5.267 837.296 -555 24.733 832.704 -575 24.733 832.704 -575 130.267 1367.296 -555 130.267 1367.296 -555 149.733 1362.704 -575 149.733 1362.704</float_array>
+          <technique_common>
+            <accessor source="#geo_33-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_33-verts">
+          <input semantic="POSITION" source="#geo_33-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_33-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_34" name="Diag_Lat_Sup_20x20_Esq">
+      <mesh>
+        <source id="geo_34-pos">
+          <float_array id="geo_34-pos-arr" count="24">-575 130.249 1362.784 -555 130.249 1362.784 -555 149.751 1367.216 -575 149.751 1367.216 -575 5.249 1912.784 -555 5.249 1912.784 -555 24.751 1917.216 -575 24.751 1917.216</float_array>
+          <technique_common>
+            <accessor source="#geo_34-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_34-verts">
+          <input semantic="POSITION" source="#geo_34-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_34-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_35" name="Mao_Fr_Sup_Tras_20x20_Esq">
+      <mesh>
+        <source id="geo_35-pos">
+          <float_array id="geo_35-pos-arr" count="24">-562.071 0 1707.071 -547.929 0 1692.929 -547.929 20 1692.929 -562.071 20 1707.071 -362.071 0 1907.071 -347.929 0 1892.929 -347.929 20 1892.929 -362.071 20 1907.071</float_array>
+          <technique_common>
+            <accessor source="#geo_35-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_35-verts">
+          <input semantic="POSITION" source="#geo_35-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_35-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_36" name="Travessa_Tras_Inf_30x20">
+      <mesh>
+        <source id="geo_36-pos">
+          <float_array id="geo_36-pos-arr" count="24">-555 0 870 555 0 870 555 20 870 -555 20 870 -555 0 900 555 0 900 555 20 900 -555 20 900</float_array>
+          <technique_common>
+            <accessor source="#geo_36-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_36-verts">
+          <input semantic="POSITION" source="#geo_36-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_36-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_37" name="Travessa_Tras_Sup_30x20">
+      <mesh>
+        <source id="geo_37-pos">
+          <float_array id="geo_37-pos-arr" count="24">-555 0 1900 555 0 1900 555 20 1900 -555 20 1900 -555 0 1930 555 0 1930 555 20 1930 -555 20 1930</float_array>
+          <technique_common>
+            <accessor source="#geo_37-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_37-verts">
+          <input semantic="POSITION" source="#geo_37-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_37-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_38" name="Degrau_Pe_20x20_Dir">
+      <mesh>
+        <source id="geo_38-pos">
+          <float_array id="geo_38-pos-arr" count="24">80 0 715 100 0 715 100 20 715 80 20 715 80 0 870 100 0 870 100 20 870 80 20 870</float_array>
+          <technique_common>
+            <accessor source="#geo_38-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_38-verts">
+          <input semantic="POSITION" source="#geo_38-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_38-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_39" name="Degrau_Apoio_20x20_Dir">
+      <mesh>
+        <source id="geo_39-pos">
+          <float_array id="geo_39-pos-arr" count="24">80 20 880 100 20 880 100 160 880 80 160 880 80 20 900 100 20 900 100 160 900 80 160 900</float_array>
+          <technique_common>
+            <accessor source="#geo_39-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_39-verts">
+          <input semantic="POSITION" source="#geo_39-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_39-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_40" name="Degrau_MaoFr_20x20_Dir">
+      <mesh>
+        <source id="geo_40-pos">
+          <float_array id="geo_40-pos-arr" count="24">80 2.929 757.071 100 2.929 757.071 100 17.071 742.929 80 17.071 742.929 80 132.929 887.071 100 132.929 887.071 100 147.071 872.929 80 147.071 872.929</float_array>
+          <technique_common>
+            <accessor source="#geo_40-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_40-verts">
+          <input semantic="POSITION" source="#geo_40-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_40-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_41" name="Degrau_Pe_20x20_Esq">
+      <mesh>
+        <source id="geo_41-pos">
+          <float_array id="geo_41-pos-arr" count="24">-100 0 715 -80 0 715 -80 20 715 -100 20 715 -100 0 870 -80 0 870 -80 20 870 -100 20 870</float_array>
+          <technique_common>
+            <accessor source="#geo_41-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_41-verts">
+          <input semantic="POSITION" source="#geo_41-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_41-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_42" name="Degrau_Apoio_20x20_Esq">
+      <mesh>
+        <source id="geo_42-pos">
+          <float_array id="geo_42-pos-arr" count="24">-100 20 880 -80 20 880 -80 160 880 -100 160 880 -100 20 900 -80 20 900 -80 160 900 -100 160 900</float_array>
+          <technique_common>
+            <accessor source="#geo_42-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_42-verts">
+          <input semantic="POSITION" source="#geo_42-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_42-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_43" name="Degrau_MaoFr_20x20_Esq">
+      <mesh>
+        <source id="geo_43-pos">
+          <float_array id="geo_43-pos-arr" count="24">-100 2.929 757.071 -80 2.929 757.071 -80 17.071 742.929 -100 17.071 742.929 -100 132.929 887.071 -80 132.929 887.071 -80 147.071 872.929 -100 147.071 872.929</float_array>
+          <technique_common>
+            <accessor source="#geo_43-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_43-verts">
+          <input semantic="POSITION" source="#geo_43-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_43-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_44" name="Degrau_Monitor29_MDF">
+      <mesh>
+        <source id="geo_44-pos">
+          <float_array id="geo_44-pos-arr" count="24">-120 0 900 120 0 900 120 160 900 -120 160 900 -120 0 915 120 0 915 120 160 915 -120 160 915</float_array>
+          <technique_common>
+            <accessor source="#geo_44-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_44-verts">
+          <input semantic="POSITION" source="#geo_44-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mdf">
+          <input semantic="VERTEX" source="#geo_44-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_45" name="Braco_Inf_30x20_Dir">
+      <mesh>
+        <source id="geo_45-pos">
+          <float_array id="geo_45-pos-arr" count="24">532 119.817 1647.632 552 119.817 1647.632 552 148.795 1639.867 532 148.795 1639.867 532 224.38 2037.866 552 224.38 2037.866 552 253.358 2030.101 532 253.358 2030.101</float_array>
+          <technique_common>
+            <accessor source="#geo_45-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_45-verts">
+          <input semantic="POSITION" source="#geo_45-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_45-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_46" name="Braco_Sup_30x20_Dir">
+      <mesh>
+        <source id="geo_46-pos">
+          <float_array id="geo_46-pos-arr" count="24">532 119.817 1897.632 552 119.817 1897.632 552 148.795 1889.867 532 148.795 1889.867 532 224.38 2287.866 552 224.38 2287.866 552 253.358 2280.101 532 253.358 2280.101</float_array>
+          <technique_common>
+            <accessor source="#geo_46-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_46-verts">
+          <input semantic="POSITION" source="#geo_46-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_46-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_47" name="Orelha_Pistao_Ext_Dir">
+      <mesh>
+        <source id="geo_47-pos">
+          <float_array id="geo_47-pos-arr" count="24">575 130 1520 587 130 1520 587 234 1520 575 234 1520 575 130 1550 587 130 1550 587 234 1550 575 234 1550</float_array>
+          <technique_common>
+            <accessor source="#geo_47-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_47-verts">
+          <input semantic="POSITION" source="#geo_47-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_47-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_48" name="Toco_Pistao_Sup_Dir">
+      <mesh>
+        <source id="geo_48-pos">
+          <float_array id="geo_48-pos-arr" count="24">552 161.058 2020.911 552 181.058 2020.911 552 181.058 2040.911 552 161.058 2040.911 589 161.058 2020.911 589 181.058 2020.911 589 181.058 2040.911 589 161.058 2040.911</float_array>
+          <technique_common>
+            <accessor source="#geo_48-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_48-verts">
+          <input semantic="POSITION" source="#geo_48-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_48-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_49" name="Pistao_Cilindro_Dir">
+      <mesh>
+        <source id="geo_49-pos">
+          <float_array id="geo_49-pos-arr" count="24">586 183.683 1790.991 608 183.683 1790.991 608 205.576 1793.152 586 205.576 1793.152 586 160.111 2029.831 608 160.111 2029.831 608 182.005 2031.991 586 182.005 2031.991</float_array>
+          <technique_common>
+            <accessor source="#geo_49-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_49-verts">
+          <input semantic="POSITION" source="#geo_49-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_pistao">
+          <input semantic="VERTEX" source="#geo_49-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_50" name="Pistao_Haste_Dir">
+      <mesh>
+        <source id="geo_50-pos">
+          <float_array id="geo_50-pos-arr" count="24">592 215.024 1534.509 602 215.024 1534.509 602 224.976 1535.491 592 224.976 1535.491 592 189.654 1791.58 602 189.654 1791.58 602 199.605 1792.562 592 199.605 1792.562</float_array>
+          <technique_common>
+            <accessor source="#geo_50-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_50-verts">
+          <input semantic="POSITION" source="#geo_50-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_haste">
+          <input semantic="VERTEX" source="#geo_50-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_51" name="Braco_Inf_30x20_Esq">
+      <mesh>
+        <source id="geo_51-pos">
+          <float_array id="geo_51-pos-arr" count="24">-552 119.817 1647.632 -532 119.817 1647.632 -532 148.795 1639.867 -552 148.795 1639.867 -552 224.38 2037.866 -532 224.38 2037.866 -532 253.358 2030.101 -552 253.358 2030.101</float_array>
+          <technique_common>
+            <accessor source="#geo_51-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_51-verts">
+          <input semantic="POSITION" source="#geo_51-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_51-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_52" name="Braco_Sup_30x20_Esq">
+      <mesh>
+        <source id="geo_52-pos">
+          <float_array id="geo_52-pos-arr" count="24">-552 119.817 1897.632 -532 119.817 1897.632 -532 148.795 1889.867 -552 148.795 1889.867 -552 224.38 2287.866 -532 224.38 2287.866 -532 253.358 2280.101 -552 253.358 2280.101</float_array>
+          <technique_common>
+            <accessor source="#geo_52-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_52-verts">
+          <input semantic="POSITION" source="#geo_52-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_52-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_53" name="Orelha_Pistao_Ext_Esq">
+      <mesh>
+        <source id="geo_53-pos">
+          <float_array id="geo_53-pos-arr" count="24">-587 130 1520 -575 130 1520 -575 234 1520 -587 234 1520 -587 130 1550 -575 130 1550 -575 234 1550 -587 234 1550</float_array>
+          <technique_common>
+            <accessor source="#geo_53-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_53-verts">
+          <input semantic="POSITION" source="#geo_53-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_53-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_54" name="Toco_Pistao_Sup_Esq">
+      <mesh>
+        <source id="geo_54-pos">
+          <float_array id="geo_54-pos-arr" count="24">-552 161.058 2040.911 -552 181.058 2040.911 -552 181.058 2020.911 -552 161.058 2020.911 -589 161.058 2040.911 -589 181.058 2040.911 -589 181.058 2020.911 -589 161.058 2020.911</float_array>
+          <technique_common>
+            <accessor source="#geo_54-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_54-verts">
+          <input semantic="POSITION" source="#geo_54-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_54-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_55" name="Pistao_Cilindro_Esq">
+      <mesh>
+        <source id="geo_55-pos">
+          <float_array id="geo_55-pos-arr" count="24">-608 183.683 1790.991 -586 183.683 1790.991 -586 205.576 1793.152 -608 205.576 1793.152 -608 160.111 2029.831 -586 160.111 2029.831 -586 182.005 2031.991 -608 182.005 2031.991</float_array>
+          <technique_common>
+            <accessor source="#geo_55-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_55-verts">
+          <input semantic="POSITION" source="#geo_55-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_pistao">
+          <input semantic="VERTEX" source="#geo_55-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_56" name="Pistao_Haste_Esq">
+      <mesh>
+        <source id="geo_56-pos">
+          <float_array id="geo_56-pos-arr" count="24">-602 215.024 1534.509 -592 215.024 1534.509 -592 224.976 1535.491 -602 224.976 1535.491 -602 189.654 1791.58 -592 189.654 1791.58 -592 199.605 1792.562 -602 199.605 1792.562</float_array>
+          <technique_common>
+            <accessor source="#geo_56-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_56-verts">
+          <input semantic="POSITION" source="#geo_56-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_haste">
+          <input semantic="VERTEX" source="#geo_56-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_57" name="Barra_Sincronizadora_20x20">
+      <mesh>
+        <source id="geo_57-pos">
+          <float_array id="geo_57-pos-arr" count="24">-532 176.587 2078.867 532 176.587 2078.867 532 196.587 2078.867 -532 196.587 2078.867 -532 176.587 2098.867 532 176.587 2098.867 532 196.587 2098.867 -532 196.587 2098.867</float_array>
+          <technique_common>
+            <accessor source="#geo_57-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_57-verts">
+          <input semantic="POSITION" source="#geo_57-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_braco">
+          <input semantic="VERTEX" source="#geo_57-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_58" name="Montante_QuadroH_20x20_Dir">
+      <mesh>
+        <source id="geo_58-pos">
+          <float_array id="geo_58-pos-arr" count="24">509 223.175 1472.733 529 223.175 1472.733 529 243.175 1472.733 509 243.175 1472.733 509 223.175 2287.733 529 223.175 2287.733 529 243.175 2287.733 509 243.175 2287.733</float_array>
+          <technique_common>
+            <accessor source="#geo_58-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_58-verts">
+          <input semantic="POSITION" source="#geo_58-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_quadro">
+          <input semantic="VERTEX" source="#geo_58-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_59" name="Suporte_L_Soundbar_Vert_Dir">
+      <mesh>
+        <source id="geo_59-pos">
+          <float_array id="geo_59-pos-arr" count="24">332 243.175 1443.733 368 243.175 1443.733 368 247.175 1443.733 332 247.175 1443.733 332 243.175 1503.733 368 243.175 1503.733 368 247.175 1503.733 332 247.175 1503.733</float_array>
+          <technique_common>
+            <accessor source="#geo_59-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_59-verts">
+          <input semantic="POSITION" source="#geo_59-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_elg">
+          <input semantic="VERTEX" source="#geo_59-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_60" name="Suporte_L_Soundbar_Horiz_Dir">
+      <mesh>
+        <source id="geo_60-pos">
+          <float_array id="geo_60-pos-arr" count="24">332 243.175 1443.733 368 243.175 1443.733 368 353.175 1443.733 332 353.175 1443.733 332 243.175 1447.733 368 243.175 1447.733 368 353.175 1447.733 332 353.175 1447.733</float_array>
+          <technique_common>
+            <accessor source="#geo_60-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_60-verts">
+          <input semantic="POSITION" source="#geo_60-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_elg">
+          <input semantic="VERTEX" source="#geo_60-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_61" name="Alca_Lat_Inf_Dir">
+      <mesh>
+        <source id="geo_61-pos">
+          <float_array id="geo_61-pos-arr" count="24">529 227.175 1476.733 529 239.175 1476.733 529 239.175 1488.733 529 227.175 1488.733 639 227.175 1476.733 639 239.175 1476.733 639 239.175 1488.733 639 227.175 1488.733</float_array>
+          <technique_common>
+            <accessor source="#geo_61-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_61-verts">
+          <input semantic="POSITION" source="#geo_61-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_alca">
+          <input semantic="VERTEX" source="#geo_61-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_62" name="Alca_Lat_Sup_Dir">
+      <mesh>
+        <source id="geo_62-pos">
+          <float_array id="geo_62-pos-arr" count="24">529 227.175 1606.733 529 239.175 1606.733 529 239.175 1618.733 529 227.175 1618.733 639 227.175 1606.733 639 239.175 1606.733 639 239.175 1618.733 639 227.175 1618.733</float_array>
+          <technique_common>
+            <accessor source="#geo_62-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_62-verts">
+          <input semantic="POSITION" source="#geo_62-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_alca">
+          <input semantic="VERTEX" source="#geo_62-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_63" name="Alca_Lat_Pega_Dir">
+      <mesh>
+        <source id="geo_63-pos">
+          <float_array id="geo_63-pos-arr" count="24">633 227.175 1482.733 645 227.175 1482.733 645 239.175 1482.733 633 239.175 1482.733 633 227.175 1612.733 645 227.175 1612.733 645 239.175 1612.733 633 239.175 1612.733</float_array>
+          <technique_common>
+            <accessor source="#geo_63-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_63-verts">
+          <input semantic="POSITION" source="#geo_63-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_alca">
+          <input semantic="VERTEX" source="#geo_63-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_64" name="Montante_QuadroH_20x20_Esq">
+      <mesh>
+        <source id="geo_64-pos">
+          <float_array id="geo_64-pos-arr" count="24">-529 223.175 1472.733 -509 223.175 1472.733 -509 243.175 1472.733 -529 243.175 1472.733 -529 223.175 2287.733 -509 223.175 2287.733 -509 243.175 2287.733 -529 243.175 2287.733</float_array>
+          <technique_common>
+            <accessor source="#geo_64-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_64-verts">
+          <input semantic="POSITION" source="#geo_64-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_quadro">
+          <input semantic="VERTEX" source="#geo_64-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_65" name="Suporte_L_Soundbar_Vert_Esq">
+      <mesh>
+        <source id="geo_65-pos">
+          <float_array id="geo_65-pos-arr" count="24">-368 243.175 1443.733 -332 243.175 1443.733 -332 247.175 1443.733 -368 247.175 1443.733 -368 243.175 1503.733 -332 243.175 1503.733 -332 247.175 1503.733 -368 247.175 1503.733</float_array>
+          <technique_common>
+            <accessor source="#geo_65-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_65-verts">
+          <input semantic="POSITION" source="#geo_65-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_elg">
+          <input semantic="VERTEX" source="#geo_65-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_66" name="Suporte_L_Soundbar_Horiz_Esq">
+      <mesh>
+        <source id="geo_66-pos">
+          <float_array id="geo_66-pos-arr" count="24">-368 243.175 1443.733 -332 243.175 1443.733 -332 353.175 1443.733 -368 353.175 1443.733 -368 243.175 1447.733 -332 243.175 1447.733 -332 353.175 1447.733 -368 353.175 1447.733</float_array>
+          <technique_common>
+            <accessor source="#geo_66-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_66-verts">
+          <input semantic="POSITION" source="#geo_66-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_elg">
+          <input semantic="VERTEX" source="#geo_66-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_67" name="Alca_Lat_Inf_Esq">
+      <mesh>
+        <source id="geo_67-pos">
+          <float_array id="geo_67-pos-arr" count="24">-529 227.175 1488.733 -529 239.175 1488.733 -529 239.175 1476.733 -529 227.175 1476.733 -639 227.175 1488.733 -639 239.175 1488.733 -639 239.175 1476.733 -639 227.175 1476.733</float_array>
+          <technique_common>
+            <accessor source="#geo_67-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_67-verts">
+          <input semantic="POSITION" source="#geo_67-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_alca">
+          <input semantic="VERTEX" source="#geo_67-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_68" name="Alca_Lat_Sup_Esq">
+      <mesh>
+        <source id="geo_68-pos">
+          <float_array id="geo_68-pos-arr" count="24">-529 227.175 1618.733 -529 239.175 1618.733 -529 239.175 1606.733 -529 227.175 1606.733 -639 227.175 1618.733 -639 239.175 1618.733 -639 239.175 1606.733 -639 227.175 1606.733</float_array>
+          <technique_common>
+            <accessor source="#geo_68-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_68-verts">
+          <input semantic="POSITION" source="#geo_68-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_alca">
+          <input semantic="VERTEX" source="#geo_68-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_69" name="Alca_Lat_Pega_Esq">
+      <mesh>
+        <source id="geo_69-pos">
+          <float_array id="geo_69-pos-arr" count="24">-645 227.175 1482.733 -633 227.175 1482.733 -633 239.175 1482.733 -645 239.175 1482.733 -645 227.175 1612.733 -633 227.175 1612.733 -633 239.175 1612.733 -645 239.175 1612.733</float_array>
+          <technique_common>
+            <accessor source="#geo_69-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_69-verts">
+          <input semantic="POSITION" source="#geo_69-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_alca">
+          <input semantic="VERTEX" source="#geo_69-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_70" name="Travessa_QuadroH_Sup_20x20">
+      <mesh>
+        <source id="geo_70-pos">
+          <float_array id="geo_70-pos-arr" count="24">-509 223.175 2252.733 509 223.175 2252.733 509 243.175 2252.733 -509 243.175 2252.733 -509 223.175 2272.733 509 223.175 2272.733 509 243.175 2272.733 -509 243.175 2272.733</float_array>
+          <technique_common>
+            <accessor source="#geo_70-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_70-verts">
+          <input semantic="POSITION" source="#geo_70-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_quadro">
+          <input semantic="VERTEX" source="#geo_70-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_71" name="Travessa_QuadroH_ELG_30x20">
+      <mesh>
+        <source id="geo_71-pos">
+          <float_array id="geo_71-pos-arr" count="24">-509 223.175 1857.733 509 223.175 1857.733 509 243.175 1857.733 -509 243.175 1857.733 -509 223.175 1887.733 509 223.175 1887.733 509 243.175 1887.733 -509 243.175 1887.733</float_array>
+          <technique_common>
+            <accessor source="#geo_71-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_71-verts">
+          <input semantic="POSITION" source="#geo_71-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_30x20">
+          <input semantic="VERTEX" source="#geo_71-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_72" name="Travessa_QuadroH_ReforcoELG_20x20">
+      <mesh>
+        <source id="geo_72-pos">
+          <float_array id="geo_72-pos-arr" count="24">-509 223.175 1807.733 509 223.175 1807.733 509 243.175 1807.733 -509 243.175 1807.733 -509 223.175 1827.733 509 223.175 1827.733 509 243.175 1827.733 -509 243.175 1827.733</float_array>
+          <technique_common>
+            <accessor source="#geo_72-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_72-verts">
+          <input semantic="POSITION" source="#geo_72-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_20x20">
+          <input semantic="VERTEX" source="#geo_72-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_73" name="Travessa_QuadroH_Inf_Soundbar_20x20">
+      <mesh>
+        <source id="geo_73-pos">
+          <float_array id="geo_73-pos-arr" count="24">-509 223.175 1472.733 509 223.175 1472.733 509 243.175 1472.733 -509 243.175 1472.733 -509 223.175 1492.733 509 223.175 1492.733 509 243.175 1492.733 -509 243.175 1492.733</float_array>
+          <technique_common>
+            <accessor source="#geo_73-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_73-verts">
+          <input semantic="POSITION" source="#geo_73-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_quadro">
+          <input semantic="VERTEX" source="#geo_73-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_74" name="Suporte_ELG_Chapa">
+      <mesh>
+        <source id="geo_74-pos">
+          <float_array id="geo_74-pos-arr" count="24">-222.5 243.175 1812.733 222.5 243.175 1812.733 222.5 259.175 1812.733 -222.5 259.175 1812.733 -222.5 243.175 1932.733 222.5 243.175 1932.733 222.5 259.175 1932.733 -222.5 259.175 1932.733</float_array>
+          <technique_common>
+            <accessor source="#geo_74-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_74-verts">
+          <input semantic="POSITION" source="#geo_74-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_elg">
+          <input semantic="VERTEX" source="#geo_74-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_75" name="TV_LG_OLED_C1_55">
+      <mesh>
+        <source id="geo_75-pos">
+          <float_array id="geo_75-pos-arr" count="24">-615 273.175 1532.733 615 273.175 1532.733 615 320.175 1532.733 -615 320.175 1532.733 -615 273.175 2242.733 615 273.175 2242.733 615 320.175 2242.733 -615 320.175 2242.733</float_array>
+          <technique_common>
+            <accessor source="#geo_75-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_75-verts">
+          <input semantic="POSITION" source="#geo_75-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_tv">
+          <input semantic="VERTEX" source="#geo_75-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_76" name="Soundbar_Samsung">
+      <mesh>
+        <source id="geo_76-pos">
+          <float_array id="geo_76-pos-arr" count="24">-615 243.175 1447.733 615 243.175 1447.733 615 381.175 1447.733 -615 381.175 1447.733 -615 243.175 1517.733 615 243.175 1517.733 615 381.175 1517.733 -615 381.175 1517.733</float_array>
+          <technique_common>
+            <accessor source="#geo_76-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_76-verts">
+          <input semantic="POSITION" source="#geo_76-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_sb">
+          <input semantic="VERTEX" source="#geo_76-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_77" name="Monitor_Central_29_UW">
+      <mesh>
+        <source id="geo_77-pos">
+          <float_array id="geo_77-pos-arr" count="24">-344.5 160 1052 344.5 160 1052 344.5 205 1052 -344.5 205 1052 -344.5 160 1365 344.5 160 1365 344.5 205 1365 -344.5 205 1365</float_array>
+          <technique_common>
+            <accessor source="#geo_77-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_77-verts">
+          <input semantic="POSITION" source="#geo_77-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mon">
+          <input semantic="VERTEX" source="#geo_77-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_78" name="Monitor_Lateral_24_Dir">
+      <mesh>
+        <source id="geo_78-pos">
+          <float_array id="geo_78-pos-arr" count="24">362.009 162.108 865 656.559 299.459 865 637.541 340.243 865 342.991 202.892 865 362.009 162.108 1405 656.559 299.459 1405 637.541 340.243 1405 342.991 202.892 1405</float_array>
+          <technique_common>
+            <accessor source="#geo_78-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_78-verts">
+          <input semantic="POSITION" source="#geo_78-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mon">
+          <input semantic="VERTEX" source="#geo_78-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="geo_79" name="Monitor_Lateral_24_Esq">
+      <mesh>
+        <source id="geo_79-pos">
+          <float_array id="geo_79-pos-arr" count="24">-656.559 299.459 865 -362.009 162.108 865 -342.991 202.892 865 -637.541 340.243 865 -656.559 299.459 1405 -362.009 162.108 1405 -342.991 202.892 1405 -637.541 340.243 1405</float_array>
+          <technique_common>
+            <accessor source="#geo_79-pos-arr" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geo_79-verts">
+          <input semantic="POSITION" source="#geo_79-pos"/>
+        </vertices>
+        <triangles count="12" material="mat_mon">
+          <input semantic="VERTEX" source="#geo_79-verts" offset="0"/>
+          <p>0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 2 3 7 2 7 6 0 4 7 0 7 3 1 2 6 1 6 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Mesa_PC_TV_55">
+      <node id="01_Mesa_Inferior" name="01_Mesa_Inferior" type="NODE">
+        <node id="node_1" name="Pe_Traseiro_Dir" type="NODE">
+          <instance_geometry url="#geo_1">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_2" name="Pe_Dianteiro_Dir" type="NODE">
+          <instance_geometry url="#geo_2">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_3" name="Longarina_Sup_Dir" type="NODE">
+          <instance_geometry url="#geo_3">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_4" name="Travessa_Inf_Lat_Dir" type="NODE">
+          <instance_geometry url="#geo_4">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_5" name="Mao_Fr_Sup_Tras_Dir" type="NODE">
+          <instance_geometry url="#geo_5">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_6" name="Mao_Fr_Sup_Fren_Dir" type="NODE">
+          <instance_geometry url="#geo_6">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_7" name="Cantoneira_Parede_Dir" type="NODE">
+          <instance_geometry url="#geo_7">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_8" name="Pe_Traseiro_Esq" type="NODE">
+          <instance_geometry url="#geo_8">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_9" name="Pe_Dianteiro_Esq" type="NODE">
+          <instance_geometry url="#geo_9">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_10" name="Longarina_Sup_Esq" type="NODE">
+          <instance_geometry url="#geo_10">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_11" name="Travessa_Inf_Lat_Esq" type="NODE">
+          <instance_geometry url="#geo_11">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_12" name="Mao_Fr_Sup_Tras_Esq" type="NODE">
+          <instance_geometry url="#geo_12">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_13" name="Mao_Fr_Sup_Fren_Esq" type="NODE">
+          <instance_geometry url="#geo_13">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_14" name="Cantoneira_Parede_Esq" type="NODE">
+          <instance_geometry url="#geo_14">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_15" name="Travessa_Sup_Traseira" type="NODE">
+          <instance_geometry url="#geo_15">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_16" name="Travessa_Sup_Dianteira" type="NODE">
+          <instance_geometry url="#geo_16">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_17" name="Travessa_Sup_Central" type="NODE">
+          <instance_geometry url="#geo_17">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mesa" target="#mat_mesa"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_18" name="Tampo_MDF_15mm" type="NODE">
+          <instance_geometry url="#geo_18">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mdf" target="#mat_mdf"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_19" name="Prateleira_PC_MDF" type="NODE">
+          <instance_geometry url="#geo_19">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mdf" target="#mat_mdf"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="02_Torre_Desmontavel" name="02_Torre_Desmontavel" type="NODE">
+        <node id="node_20" name="Sapata_30x20_Dir" type="NODE">
+          <instance_geometry url="#geo_20">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_21" name="Coluna_Tras_30x20_Dir" type="NODE">
+          <instance_geometry url="#geo_21">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_22" name="Coluna_Diant_30x20_Dir" type="NODE">
+          <instance_geometry url="#geo_22">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_23" name="Fechamento_Topo_30x20_Dir" type="NODE">
+          <instance_geometry url="#geo_23">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_24" name="Mao_Fr_Sapata_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_24">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_25" name="Diag_Lat_Inf_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_25">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_26" name="Diag_Lat_Sup_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_26">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_27" name="Mao_Fr_Sup_Tras_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_27">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_28" name="Sapata_30x20_Esq" type="NODE">
+          <instance_geometry url="#geo_28">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_29" name="Coluna_Tras_30x20_Esq" type="NODE">
+          <instance_geometry url="#geo_29">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_30" name="Coluna_Diant_30x20_Esq" type="NODE">
+          <instance_geometry url="#geo_30">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_31" name="Fechamento_Topo_30x20_Esq" type="NODE">
+          <instance_geometry url="#geo_31">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_32" name="Mao_Fr_Sapata_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_32">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_33" name="Diag_Lat_Inf_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_33">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_34" name="Diag_Lat_Sup_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_34">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_35" name="Mao_Fr_Sup_Tras_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_35">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_36" name="Travessa_Tras_Inf_30x20" type="NODE">
+          <instance_geometry url="#geo_36">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_37" name="Travessa_Tras_Sup_30x20" type="NODE">
+          <instance_geometry url="#geo_37">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_38" name="Degrau_Pe_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_38">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_39" name="Degrau_Apoio_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_39">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_40" name="Degrau_MaoFr_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_40">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_41" name="Degrau_Pe_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_41">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_42" name="Degrau_Apoio_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_42">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_43" name="Degrau_MaoFr_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_43">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_44" name="Degrau_Monitor29_MDF" type="NODE">
+          <instance_geometry url="#geo_44">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mdf" target="#mat_mdf"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="03_Pantografo_e_Pistoes" name="03_Pantografo_e_Pistoes" type="NODE">
+        <node id="node_45" name="Braco_Inf_30x20_Dir" type="NODE">
+          <instance_geometry url="#geo_45">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_46" name="Braco_Sup_30x20_Dir" type="NODE">
+          <instance_geometry url="#geo_46">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_47" name="Orelha_Pistao_Ext_Dir" type="NODE">
+          <instance_geometry url="#geo_47">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_48" name="Toco_Pistao_Sup_Dir" type="NODE">
+          <instance_geometry url="#geo_48">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_49" name="Pistao_Cilindro_Dir" type="NODE">
+          <instance_geometry url="#geo_49">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_pistao" target="#mat_pistao"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_50" name="Pistao_Haste_Dir" type="NODE">
+          <instance_geometry url="#geo_50">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_haste" target="#mat_haste"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_51" name="Braco_Inf_30x20_Esq" type="NODE">
+          <instance_geometry url="#geo_51">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_52" name="Braco_Sup_30x20_Esq" type="NODE">
+          <instance_geometry url="#geo_52">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_53" name="Orelha_Pistao_Ext_Esq" type="NODE">
+          <instance_geometry url="#geo_53">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_54" name="Toco_Pistao_Sup_Esq" type="NODE">
+          <instance_geometry url="#geo_54">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_55" name="Pistao_Cilindro_Esq" type="NODE">
+          <instance_geometry url="#geo_55">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_pistao" target="#mat_pistao"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_56" name="Pistao_Haste_Esq" type="NODE">
+          <instance_geometry url="#geo_56">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_haste" target="#mat_haste"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_57" name="Barra_Sincronizadora_20x20" type="NODE">
+          <instance_geometry url="#geo_57">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_braco" target="#mat_braco"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="04_Quadro_H_ELG_Soundbar" name="04_Quadro_H_ELG_Soundbar" type="NODE">
+        <node id="node_58" name="Montante_QuadroH_20x20_Dir" type="NODE">
+          <instance_geometry url="#geo_58">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_quadro" target="#mat_quadro"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_59" name="Suporte_L_Soundbar_Vert_Dir" type="NODE">
+          <instance_geometry url="#geo_59">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_elg" target="#mat_elg"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_60" name="Suporte_L_Soundbar_Horiz_Dir" type="NODE">
+          <instance_geometry url="#geo_60">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_elg" target="#mat_elg"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_61" name="Alca_Lat_Inf_Dir" type="NODE">
+          <instance_geometry url="#geo_61">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_alca" target="#mat_alca"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_62" name="Alca_Lat_Sup_Dir" type="NODE">
+          <instance_geometry url="#geo_62">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_alca" target="#mat_alca"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_63" name="Alca_Lat_Pega_Dir" type="NODE">
+          <instance_geometry url="#geo_63">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_alca" target="#mat_alca"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_64" name="Montante_QuadroH_20x20_Esq" type="NODE">
+          <instance_geometry url="#geo_64">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_quadro" target="#mat_quadro"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_65" name="Suporte_L_Soundbar_Vert_Esq" type="NODE">
+          <instance_geometry url="#geo_65">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_elg" target="#mat_elg"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_66" name="Suporte_L_Soundbar_Horiz_Esq" type="NODE">
+          <instance_geometry url="#geo_66">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_elg" target="#mat_elg"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_67" name="Alca_Lat_Inf_Esq" type="NODE">
+          <instance_geometry url="#geo_67">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_alca" target="#mat_alca"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_68" name="Alca_Lat_Sup_Esq" type="NODE">
+          <instance_geometry url="#geo_68">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_alca" target="#mat_alca"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_69" name="Alca_Lat_Pega_Esq" type="NODE">
+          <instance_geometry url="#geo_69">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_alca" target="#mat_alca"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_70" name="Travessa_QuadroH_Sup_20x20" type="NODE">
+          <instance_geometry url="#geo_70">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_quadro" target="#mat_quadro"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_71" name="Travessa_QuadroH_ELG_30x20" type="NODE">
+          <instance_geometry url="#geo_71">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_30x20" target="#mat_30x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_72" name="Travessa_QuadroH_ReforcoELG_20x20" type="NODE">
+          <instance_geometry url="#geo_72">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_20x20" target="#mat_20x20"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_73" name="Travessa_QuadroH_Inf_Soundbar_20x20" type="NODE">
+          <instance_geometry url="#geo_73">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_quadro" target="#mat_quadro"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_74" name="Suporte_ELG_Chapa" type="NODE">
+          <instance_geometry url="#geo_74">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_elg" target="#mat_elg"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+      <node id="05_Envelopes_TV_Monitores" name="05_Envelopes_TV_Monitores" type="NODE">
+        <node id="node_75" name="TV_LG_OLED_C1_55" type="NODE">
+          <instance_geometry url="#geo_75">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_tv" target="#mat_tv"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_76" name="Soundbar_Samsung" type="NODE">
+          <instance_geometry url="#geo_76">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_sb" target="#mat_sb"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_77" name="Monitor_Central_29_UW" type="NODE">
+          <instance_geometry url="#geo_77">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mon" target="#mat_mon"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_78" name="Monitor_Lateral_24_Dir" type="NODE">
+          <instance_geometry url="#geo_78">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mon" target="#mat_mon"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+        <node id="node_79" name="Monitor_Lateral_24_Esq" type="NODE">
+          <instance_geometry url="#geo_79">
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="mat_mon" target="#mat_mon"/>
+              </technique_common>
+            </bind_material>
+          </instance_geometry>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>
