@@ -384,6 +384,119 @@ module pantografo_e_quadro() {
             cilindro_entre([x_out, y_a, z_a1], [x_out, y_a, z_a2], alca_d);
         }
     }
+
+    // ========================================================================
+    // AUTOMAÇÃO HÍBRIDA: ATUADOR LINEAR AUXILIAR 500 N (SEM SOLDA / PARAFUSADO)
+    // Trabalha em paralelo com os 2 pistões a gás de 570 N (no furo 90 mm)
+    // ========================================================================
+    if (mostrar_atuador) {
+        p_act_base = [atuador_x_ativo, atuador_y0_ativo, z_tampo + atuador_z0_rel_ativo];
+        p_act_topo = [
+            atuador_x_ativo,
+            pino_y + atuador_u_ativo * cos(angulo_braco),
+            pino_sup_traseiro_z + atuador_u_ativo * sin(angulo_braco)
+        ];
+
+        if (atuador_modo == "lateral_paralelo") {
+            // Face externa da clevis esquerda existente (X = -603,70 mm)
+            x_clev_in_esq  = -(pistao_x_centro - clevis_vao_x / 2 - chapa_pistao_esp); // -575,00 mm
+            x_clev_ext_esq = -(pistao_x_centro + clevis_vao_x / 2 + chapa_pistao_esp); // -603,70 mm
+            esp_olhal_act  = 14;
+            x_olhal_in     = atuador_lat_x + esp_olhal_act / 2; // -618,00 mm
+            x_olhal_out    = atuador_lat_x - esp_olhal_act / 2; // -632,00 mm
+
+            // 1. Chapa extensora reta superior (barra chata 31,75 x 6,35 mm, L = 72 mm)
+            //    Parafusada POR FORA da aba externa da clevis superior esquerda nos 2 furos já existentes (90 e 105 mm),
+            //    avançando o pino superior do atuador para u = 130 mm (ZERO furos e ZERO solda na estrutura pintada!)
+            x_ext_out = x_clev_ext_esq - chapa_pistao_esp; // -610,05 mm
+            u_ext_ini = 74;
+            u_ext_fim = atuador_lat_u + 16; // 146 mm (L = 72 mm)
+            translate([0, pino_y, pino_sup_traseiro_z])
+                rotate([angulo_braco, 0, 0]) {
+                    color(cor_adaptador_atuador) {
+                        difference() {
+                            caixa(x_ext_out, u_ext_ini, braco_h / 2 - chapa_pistao_larg,
+                                  chapa_pistao_esp, u_ext_fim - u_ext_ini, chapa_pistao_larg);
+                            for (uf = [pistao_furos[0], pistao_furos[1], atuador_lat_u]) {
+                                translate([x_ext_out - 1, uf, 0])
+                                    rotate([0, 90, 0])
+                                        cylinder(h = chapa_pistao_esp + 2, d = furo_pistao_d, $fn = 24);
+                            }
+                        }
+                    }
+                }
+
+            if (mostrar_ferragens) {
+                // Base inferior: bucha espaçadora externa + parafuso M10x100 classe 8.8 atravessando clevis + atuador
+                bucha_tubular([x_clev_ext_esq, atuador_lat_y0, p_act_base[2]],
+                              [x_olhal_in,     atuador_lat_y0, p_act_base[2]],
+                              d_ext = 18, d_int = 10.4, saliencia = 0);
+                parafuso_sextavado([x_clev_in_esq, atuador_lat_y0, p_act_base[2]],
+                                   [x_olhal_out,   atuador_lat_y0, p_act_base[2]], d = 10);
+
+                // Topo superior: 2 parafusos M10 nos furos existentes (90 e 105 mm) travando a chapa extensora
+                for (uf = pistao_furos) {
+                    y_uf = pino_y + uf * cos(angulo_braco);
+                    z_uf = pino_sup_traseiro_z + uf * sin(angulo_braco);
+                    parafuso_sextavado([x_clev_in_esq, y_uf, z_uf],
+                                       [x_ext_out,     y_uf, z_uf], d = 10);
+                }
+                // Espaçador + pino rápido no olhal superior do atuador (u = 130 mm, X = -625 mm)
+                bucha_tubular([x_ext_out,  p_act_topo[1], p_act_topo[2]],
+                              [x_olhal_in, p_act_topo[1], p_act_topo[2]],
+                              d_ext = 16, d_int = 8.4, saliencia = 0);
+                parafuso_sextavado([x_ext_out + chapa_pistao_esp, p_act_topo[1], p_act_topo[2]],
+                                   [x_olhal_out,                  p_act_topo[1], p_act_topo[2]], d = 8);
+
+                // Atuador linear 500 N, curso 200 mm (Lmin = 305 mm), INVERTIDO (motor no topo acima da torre,
+                // apontado p/ trás -Y em ar livre; apenas a haste fina Ø16 mm na base, dando ampla folga à alça lateral!)
+                atuador_linear_yz(p_act_base, p_act_topo,
+                                  curso = atuador_lat_curso, l_min = atuador_lat_lmin,
+                                  d_tubo = 28, d_haste = 16,
+                                  dir_motor_y = -1, invertido = true, esp_olhal = esp_olhal_act, d_furo = 8);
+            }
+        } else {
+            // Modo alternativo "central_sync": travessa parafusada 30x20 nas colunas dianteiras + atuador 250 mm em X = 0
+            z_trav_act_top = z_tampo + atuador_cent_z0_rel;
+            z_trav_act_bot = z_trav_act_top - 30;
+            y_trav_act_0   = torre_prof; // 155 mm (encostada na face frontal das colunas dianteiras)
+
+            // Travessa horizontal 30x20 mm (L = 1150 mm) presa com abraçadeiras U (sem solda)
+            color(cor_adaptador_atuador) {
+                caixa_cx(y_trav_act_0, z_trav_act_bot, mesa_larg, 20, 30);
+                // 2 abraçadeiras em U envolvendo as colunas dianteiras (X = ±555..±575)
+                espelhar_x() {
+                    // Chapas de aperto atrás da coluna dianteira (Y = 119..125)
+                    caixa(hx - col_x - 6, torre_prof - col_y - 6, z_trav_act_bot - 4, col_x + 12, 6, 38);
+                    // Hastes/prisioneiros M8 laterais da abraçadeira
+                    for (sx_u = [-1, 1]) {
+                        x_h = (hx - col_x / 2) + sx_u * (col_x / 2 + 4);
+                        cilindro_entre([x_h, torre_prof - col_y - 8, z_trav_act_top - 15],
+                                       [x_h, y_trav_act_0 + 24,      z_trav_act_top - 15], 8, fn = 16);
+                    }
+                }
+                // Suporte em "U" inferior no centro da travessa (X = 0, Y = 175, Z = z_trav_act_top)
+                clevis_pistao_x(0, atuador_cent_y0, z_trav_act_top,
+                                vao_x = 16, esp_chapa = 4, r_orelha = 11, d_furo = 8, comp_base = 14, dir_base_y = -1);
+                // Abraçadeira + suporte em "U" no centro da barra sincronizadora (X = 0, u = 180 mm)
+                caixa_cx(y_sync - tubo_20 / 2 - 4, z_sync - tubo_20 / 2 - 4, 34, tubo_20 + 8, tubo_20 + 8);
+            }
+
+            if (mostrar_ferragens) {
+                // Tiras de EVA protegendo a pintura das colunas
+                color([0.10, 0.10, 0.11])
+                    espelhar_x() {
+                        caixa(hx - col_x - 1, torre_prof - 2, z_trav_act_bot - 2, col_x + 2, 2, 34);
+                    }
+                // Atuador linear 500 N, curso 250 mm (Lmin = 355 mm), INVERTIDO (motor em cima -> nada abaixo de Z_rel = 732 mm!)
+                atuador_linear_yz(p_act_base, p_act_topo,
+                                  curso = atuador_cent_curso, l_min = atuador_cent_lmin,
+                                  d_tubo = 28, d_haste = 16,
+                                  dir_motor_y = -1, invertido = true, esp_olhal = 14, d_furo = 8);
+            }
+        }
+    }
 }
+
 
 

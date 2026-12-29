@@ -88,9 +88,35 @@ pistao_cil_d = 22;
 pistao_haste_d = 10;
 pistao_fechado_ref = 300;
 pistao_aberto_ref = 500;
-pistao_forca_nom = 500;                   // Força nominal por pistão na extensão (N) — recomendado 480-500 N
+// pistao_forca_nom é definido no Customizer de main.scad (padrão = 570 N com furo 90 mm)
 pistao_k_prog = 1.30;                     // Fator de progressão real de pistão automotivo (F_fechado / F_aberto)
 pistao_atrito = 30;                       // Atrito interno típico dos retentores por pistão (N)
+
+/* [Atuador Linear Auxiliar 500 N (Sistema Híbrido com 2x Pistões 570 N)] */
+// Modo 1 ("lateral_paralelo"): paralelo por fora da clevis esquerda (X = -630 mm, +130 mm acima dos monitores 24")
+atuador_lat_x      = -630;                // Fora da clevis (-603,7) e da TV/Soundbar (-615); folga >= 7,5 mm até o motor Ø44/pistão Ø22
+atuador_lat_y0     = pistao_base_y;       // 250 mm (mesmo eixo da clevis inferior esquerda com parafuso M10x100)
+atuador_lat_z0_rel = pistao_base_z_rel;   // 820 mm (+130 mm acima dos monitores 24", +170 mm acima do 29")
+atuador_lat_u      = 130;                 // Chapa extensora parafusada nos furos 90/105 mm já existentes
+atuador_lat_curso  = 200;                 // Curso comercial padrão (mm)
+atuador_lat_lmin   = 305;                 // Comprimento fechado padrão (mm) -> paradas automáticas -35,2° a +68,7°
+
+// Modo 2 ("central_sync"): central (X = 0) na barra sincronizadora (u = 180 mm) com travessa parafusada
+atuador_cent_x      = 0;
+atuador_cent_y0     = 175;                // Face frontal da travessa 30x20 parafusada nas colunas dianteiras
+atuador_cent_z0_rel = 762;                // Regulável via abraçadeiras U (+72 mm acima 24", +112 mm acima 29")
+atuador_cent_u      = braco_len / 2;      // 180 mm (centro da barra sincronizadora 20x20 mm)
+atuador_cent_curso  = 250;                // Curso comercial padrão (mm)
+atuador_cent_lmin   = 355;                // Comprimento fechado padrão (mm) -> paradas automáticas -34,4° a +67,3°
+
+// Parâmetros ativos conforme atuador_modo selecionado no Customizer de main.scad
+atuador_x_ativo      = (atuador_modo == "central_sync") ? atuador_cent_x      : atuador_lat_x;
+atuador_y0_ativo     = (atuador_modo == "central_sync") ? atuador_cent_y0     : atuador_lat_y0;
+atuador_z0_rel_ativo = (atuador_modo == "central_sync") ? atuador_cent_z0_rel : atuador_lat_z0_rel;
+atuador_u_ativo      = (atuador_modo == "central_sync") ? atuador_cent_u      : atuador_lat_u;
+atuador_curso_ativo  = (atuador_modo == "central_sync") ? atuador_cent_curso  : atuador_lat_curso;
+atuador_lmin_ativo   = (atuador_modo == "central_sync") ? atuador_cent_lmin   : atuador_lat_lmin;
+atuador_lmax_ativo   = atuador_lmin_ativo + atuador_curso_ativo;
 
 // Massas realistas para cálculo de telemetria física no console
 massa_tv = 18.9;                          // LG OLED C1 55"
@@ -145,9 +171,11 @@ mon_c_costas_y = (cenario_monitores == 1) ? 100 : 160;
 // ============================================================================
 // CÁLCULOS CINEMÁTICOS E FÍSICOS DERIVADOS
 // ============================================================================
-// Se usar_animacao=true, faz ida e volta suave (+75 -> angulo_min_tv -> +75)
+// Se usar_animacao=true, faz ida e volta suave (limites do atuador quando ativo, ou +75 <-> angulo_min_tv)
+ang_anim_max = mostrar_atuador ? ((atuador_modo == "central_sync") ? 67.3 : 68.7) : 75;
+ang_anim_min = mostrar_atuador ? ((atuador_modo == "central_sync") ? -34.4 : -35.2) : angulo_min_tv;
 angulo_braco = usar_animacao
-    ? (75 - (75 - angulo_min_tv) * (0.5 - 0.5 * cos($t * 360)))
+    ? (ang_anim_max - (ang_anim_max - ang_anim_min) * (0.5 - 0.5 * cos($t * 360)))
     : angulo_braco_manual;
 
 // Posições absolutas dos pinos traseiros na torre
@@ -210,26 +238,64 @@ function tau_pistao_para(ang, dist_furo) =
 function forca_mao_para(ang, dist_furo) =
     (tau_pistao_para(ang, dist_furo) - tau_grav_para(ang)) / (braco_len / 1000) / 9.81;
 
-pistao_len_atual = pistao_len_para(angulo_braco, pistao_furo_dist);
-pistao_len_pc    = pistao_len_para(75, pistao_furo_dist);
-pistao_len_tv    = pistao_len_para(angulo_min_tv, pistao_furo_dist);
+// Comprimento e braço efetivo do atuador linear ativo no ângulo dado
+function atuador_len_para(ang) =
+    let(
+        p0 = [atuador_y0_ativo, z_tampo + atuador_z0_rel_ativo],
+        p1 = [pino_y + atuador_u_ativo * cos(ang), pino_sup_traseiro_z + atuador_u_ativo * sin(ang)]
+    )
+    norm(p1 - p0);
+
+function atuador_deff_para(ang) =
+    let(
+        vy = (pino_y + atuador_u_ativo * cos(ang)) - atuador_y0_ativo,
+        vz = (pino_sup_traseiro_z + atuador_u_ativo * sin(ang)) - (z_tampo + atuador_z0_rel_ativo),
+        L = sqrt(vy * vy + vz * vz),
+        uy = vy / L,
+        uz = vz / L
+    )
+    atuador_u_ativo * (cos(ang) * uz - sin(ang) * uy);
+
+// Força axial residual exigida do atuador (N): + empurra p/ subir | - puxa p/ descer
+function atuador_forca_stat_para(ang) =
+    (tau_grav_para(ang) - tau_pistao_para(ang, pistao_furo_dist)) / (atuador_deff_para(ang) / 1000);
+
+function atuador_forca_up_para(ang) =
+    let(tau_p_up = 2 * (pistao_forca_para(ang, pistao_furo_dist) - pistao_atrito) * (pistao_deff_para(ang, pistao_furo_dist) / 1000))
+    (tau_grav_para(ang) + 5.0 - tau_p_up) / (atuador_deff_para(ang) / 1000);
+
+function atuador_forca_dn_para(ang) =
+    let(tau_p_dn = 2 * (pistao_forca_para(ang, pistao_furo_dist) + pistao_atrito) * (pistao_deff_para(ang, pistao_furo_dist) / 1000))
+    (tau_grav_para(ang) - 5.0 - tau_p_dn) / (atuador_deff_para(ang) / 1000);
+
+pistao_len_atual  = pistao_len_para(angulo_braco, pistao_furo_dist);
+pistao_len_pc     = pistao_len_para(75, pistao_furo_dist);
+pistao_len_tv     = pistao_len_para(angulo_min_tv, pistao_furo_dist);
+
+atuador_len_atual = atuador_len_para(angulo_braco);
+atuador_len_pc    = atuador_len_para(75);
+atuador_len_tv    = atuador_len_para(angulo_min_tv);
 
 // ============================================================================
 // CORES PADRÃO
 // ============================================================================
-cor_metal_30x20 = [0.22, 0.24, 0.28];
-cor_metal_20x20 = [0.36, 0.40, 0.46];
-cor_mesa_metal  = [0.18, 0.19, 0.22];
-cor_mdf         = [0.76, 0.62, 0.46];
-cor_braco       = [0.15, 0.35, 0.60];
-cor_quadro      = [0.25, 0.45, 0.35];
-cor_pistao_cil  = [0.12, 0.12, 0.14];
-cor_pistao_haste= [0.80, 0.82, 0.85];
-cor_pino        = [0.85, 0.65, 0.15];
-cor_parafuso    = [0.28, 0.30, 0.34]; // Aço carbono escurecido classe 8.8
-cor_aco_zincado = [0.76, 0.78, 0.82]; // Arruelas e porcas zincadas
-cor_bucha       = [0.72, 0.56, 0.24]; // Bucha de aço/latão usinada (destaque visual)
-cor_tecnil      = [0.93, 0.92, 0.86]; // Arruelas de nylon/tecnil
-cor_elg         = [0.10, 0.10, 0.12];
-cor_alca        = [0.85, 0.25, 0.20];
+cor_metal_30x20       = [0.22, 0.24, 0.28];
+cor_metal_20x20       = [0.36, 0.40, 0.46];
+cor_mesa_metal        = [0.18, 0.19, 0.22];
+cor_mdf               = [0.76, 0.62, 0.46];
+cor_braco             = [0.15, 0.35, 0.60];
+cor_quadro            = [0.25, 0.45, 0.35];
+cor_pistao_cil        = [0.12, 0.12, 0.14];
+cor_pistao_haste      = [0.80, 0.82, 0.85];
+cor_pino              = [0.85, 0.65, 0.15];
+cor_parafuso          = [0.28, 0.30, 0.34]; // Aço carbono escurecido classe 8.8
+cor_aco_zincado       = [0.76, 0.78, 0.82]; // Arruelas e porcas zincadas
+cor_bucha             = [0.72, 0.56, 0.24]; // Bucha de aço/latão usinada (destaque visual)
+cor_tecnil            = [0.93, 0.92, 0.86]; // Arruelas de nylon/tecnil
+cor_elg               = [0.10, 0.10, 0.12];
+cor_alca              = [0.85, 0.25, 0.20];
+cor_atuador_tubo      = [0.68, 0.72, 0.76]; // Alumínio anodizado do corpo do atuador
+cor_atuador_motor     = [0.15, 0.17, 0.20]; // Carcaça preta do motor DC / caixa de redução
+cor_adaptador_atuador = [0.90, 0.52, 0.12]; // Destaque visual laranja/âmbar nas peças parafusadas (sem solda)
+
 

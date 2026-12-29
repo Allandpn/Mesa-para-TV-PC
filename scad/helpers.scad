@@ -278,3 +278,82 @@ module pino_trava_rapida_realista(x_ext, x_int, y_c, z_c, d = 10) {
     }
 }
 
+// Atuador linear elétrico DC realista no plano Y-Z (p_base[0] == p_topo[0])
+// Usa rotação única em torno de X para evitar inversão da caixa do motor quando a inclinação cruza 0°.
+// dir_motor_y = -1 -> caixa do motor apontada para trás (-Y, parede) | +1 -> para frente (+Y)
+// invertido = false -> motor na base (p_base) | true -> motor no topo (p_topo, haste descendo)
+module atuador_linear_yz(p_base, p_topo, curso = 200, l_min = 305, d_tubo = 28, d_haste = 16,
+                         dir_motor_y = -1, invertido = false, esp_olhal = 14, d_furo = 8) {
+    dy = p_topo[1] - p_base[1];
+    dz = p_topo[2] - p_base[2];
+    L  = sqrt(dy * dy + dz * dz);
+    rot_x = -atan2(dy, dz); // alinha +Z local de p_base -> p_topo sem flip
+    fora_curso = (L < l_min - 0.5) || (L > l_min + curso + 0.5);
+
+    // Olhais de extremidade (furo eixo X)
+    olhal_pistao(p_base, d_ext = 20, d_furo = d_furo, esp = esp_olhal);
+    olhal_pistao(p_topo, d_ext = 20, d_furo = d_furo, esp = esp_olhal);
+
+    // Dimensões típicas de atuador linear DC 500 N (ex.: tipo JS-TGZ-U1)
+    olhal_off  = 14;
+    caixa_h    = 46;
+    caixa_w_x  = 34;
+    caixa_d_y  = 40;
+    motor_d    = 44;
+    motor_comp = 72; // projeção lateral do motor a partir da face da caixa (~82 mm do eixo do tubo)
+    tubo_len   = max(60, l_min - 2 * olhal_off - caixa_h + 12);
+
+    translate(p_base)
+        rotate([rot_x, 0, 0]) {
+            if (!invertido) {
+                // Caixa de engrenagens + motor DC na base (embaixo)
+                color(fora_curso ? [0.85, 0.15, 0.15] : cor_atuador_motor) {
+                    translate([-caixa_w_x / 2, -caixa_d_y / 2, olhal_off])
+                        cube([caixa_w_x, caixa_d_y, caixa_h]);
+                    // Cilindro do motor DC perpendicular ao tubo (apontando para dir_motor_y)
+                    translate([0, dir_motor_y * (caixa_d_y / 2 - 4), olhal_off + caixa_h / 2])
+                        rotate([-dir_motor_y * 90, 0, 0])
+                            cylinder(h = motor_comp, d = motor_d, $fn = 24);
+                }
+                // Tubo externo de alumínio (corpo do fuso)
+                color(fora_curso ? [0.90, 0.25, 0.20] : cor_atuador_tubo) {
+                    translate([0, 0, olhal_off + caixa_h])
+                        cylinder(h = tubo_len, d = d_tubo, $fn = 24);
+                    // Colar / retentor da ponta do tubo
+                    translate([0, 0, olhal_off + caixa_h + tubo_len])
+                        cylinder(h = 8, d = d_tubo + 3, $fn = 24);
+                }
+                // Haste telescópica cromada indo até o olhal superior
+                z_haste_ini = olhal_off + caixa_h + tubo_len + 8;
+                if (L - olhal_off > z_haste_ini) {
+                    color(cor_pistao_haste)
+                        translate([0, 0, z_haste_ini])
+                            cylinder(h = (L - olhal_off) - z_haste_ini, d = d_haste, $fn = 20);
+                }
+            } else {
+                // Montagem invertida: caixa/motor no topo (próximo a p_topo) e haste descendo até p_base
+                z_caixa_ini = L - olhal_off - caixa_h;
+                z_tubo_ini  = z_caixa_ini - tubo_len;
+                color(fora_curso ? [0.85, 0.15, 0.15] : cor_atuador_motor) {
+                    translate([-caixa_w_x / 2, -caixa_d_y / 2, z_caixa_ini])
+                        cube([caixa_w_x, caixa_d_y, caixa_h]);
+                    translate([0, dir_motor_y * (caixa_d_y / 2 - 4), z_caixa_ini + caixa_h / 2])
+                        rotate([-dir_motor_y * 90, 0, 0])
+                            cylinder(h = motor_comp, d = motor_d, $fn = 24);
+                }
+                color(fora_curso ? [0.90, 0.25, 0.20] : cor_atuador_tubo) {
+                    translate([0, 0, z_tubo_ini])
+                        cylinder(h = tubo_len, d = d_tubo, $fn = 24);
+                    translate([0, 0, z_tubo_ini - 8])
+                        cylinder(h = 8, d = d_tubo + 3, $fn = 24);
+                }
+                if (z_tubo_ini - 8 > olhal_off) {
+                    color(cor_pistao_haste)
+                        translate([0, 0, olhal_off])
+                            cylinder(h = (z_tubo_ini - 8) - olhal_off, d = d_haste, $fn = 20);
+                }
+            }
+        }
+}
+
+

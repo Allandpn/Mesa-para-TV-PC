@@ -9,14 +9,22 @@
 /* [Cinemática e Visualização] */
 // Ativa varredura automática via Ver -> Animar ($t de 0 a 1)
 usar_animacao = false;
-// Ângulo dos braços do pantógrafo (+75 = Modo PC | -20 a -45 = Modo TV)
-angulo_braco_manual = -45; // [-45:1:75]
-// Ângulo mínimo da animação e cálculo do pistão no Modo TV
+// Ângulo dos braços do pantógrafo (+68.7/+75 = Modo PC | -35.2/-45 = Modo TV)
+angulo_braco_manual = -35; // [-45:1:75]
+// Ângulo mínimo mecânico (batente de borracha inferior no Modo TV)
 angulo_min_tv = -45; // [-45:5:-20]
-// Furo de regulagem do pistão no braço superior (0=90mm, 1=105mm; entre-centros 15mm -> 4,5mm parede sólida)
-pistao_furo_idx = 1; // [0:90 mm (Pistao mais forte / sem Soundbar), 1:105 mm (Padrao 500N -45 deg)]
+// Força nominal de cada pistão a gás (N) — padrão atualizado para 2x 570 N
+pistao_forca_nom = 570; // [390:10:650]
+// Furo de regulagem do pistão no braço superior (0=90mm ideal p/ 2x 570N | 1=105mm p/ 2x 500N)
+pistao_furo_idx = 0; // [0:90 mm (Padrao 2x 570N / backup leve), 1:105 mm (Padrao 2x 500N)]
 // Posicionamento dos 3 monitores
 cenario_monitores = 2; // [1:Cenário 1 (Recuado), 2:Cenário 2 (À frente da torre)]
+
+/* [Automação: Atuador Linear Auxiliar 500 N (Sem Solda)] */
+// Exibir atuador linear elétrico 500 N trabalhando em paralelo com os 2 pistões a gás
+mostrar_atuador = true;
+// Posição do atuador: lateral_paralelo (X=-630, +130mm acima dos monitores) | central_sync (X=0, travessa parafusada)
+atuador_modo = "lateral_paralelo"; // [lateral_paralelo:Lateral paralelo ao pistão esq. (X=-630, S=200mm), central_sync:Central na barra sincronizadora (X=0, S=250mm)]
 
 mostrar_mesa = true;
 mostrar_torre = true;
@@ -86,13 +94,22 @@ f_mao_pc    = forca_mao_para(75, pistao_furo_dist);
 f_mao_0     = forca_mao_para(0, pistao_furo_dist);
 f_mao_tv    = forca_mao_para(angulo_min_tv, pistao_furo_dist);
 
+// Telemetria do atuador linear (em paralelo com os 2 pistões a gás)
+f_act_stat_atual = atuador_forca_stat_para(angulo_braco);
+f_act_up_atual   = atuador_forca_up_para(angulo_braco);
+f_act_dn_atual   = atuador_forca_dn_para(angulo_braco);
+
 echo("============================================================");
 echo(str("CONFIG: Braco=", braco_len, " mm | PinoInf=", pino_inf_z_rel, " mm | ELG_off=", elg_z_offset, " mm | Torre=", torre_alt, " mm | Pinos=M", pino_art_d, " 8.8"));
 echo(str("ANGULO BRACO: ", round(angulo_braco * 10) / 10, " deg | Pino frontal Y = ", round(pino_front_y), " mm"));
 echo(str("ALTURAS (Z_rel tampo): Base Soundbar = ", round(sb_base_z_rel), " mm | Base Alca = ", round(alca_base_z_rel), " mm | Braco Inf sobre 24\" = ", round(z_braco_inf_em_mon), " mm"));
 echo(str("TV (do piso): Base = ", round(tv_base_z), " mm | Centro = ", round(tv_centro_z), " mm | Topo = ", round(tv_topo_z), " mm (Pe-direito = ", pe_direito, " mm)"));
 echo(str("PISTAO 2x", pistao_forca_nom, "N (furo ", pistao_furo_dist, " mm, base +", pistao_base_y_off, " mm): Atual = ", round(pistao_len_atual * 10) / 10, " mm | +75 deg = ", round(pistao_len_pc * 10) / 10, " mm | ", angulo_min_tv, " deg = ", round(pistao_len_tv * 10) / 10, " mm | Curso = ", round((pistao_len_pc - pistao_len_tv) * 10) / 10, " mm"));
-echo(str("EQUILIBRIO NA ALCA (K=", pistao_k_prog, ", ", massa_suspensa, " kg): Atual = ", round(f_mao_atual * 10) / 10, " kgf | +75 deg = ", round(f_mao_pc * 10) / 10, " kgf | 0 deg = ", round(f_mao_0 * 10) / 10, " kgf | ", angulo_min_tv, " deg = ", round(f_mao_tv * 10) / 10, " kgf (+ sobe / - apoia no batente)"));
+echo(str("EQUILIBRIO MANUAL NA ALCA (K=", pistao_k_prog, ", ", massa_suspensa, " kg): Atual = ", round(f_mao_atual * 10) / 10, " kgf | +75 deg = ", round(f_mao_pc * 10) / 10, " kgf | 0 deg = ", round(f_mao_0 * 10) / 10, " kgf | ", angulo_min_tv, " deg = ", round(f_mao_tv * 10) / 10, " kgf (+ sobe / - apoia no batente)"));
+if (mostrar_atuador) {
+    echo(str("ATUADOR 500N [", atuador_modo, "] (X=", atuador_x_ativo, ", Y0=", atuador_y0_ativo, ", Z0_rel=", atuador_z0_rel_ativo, ", u=", atuador_u_ativo, " mm): Atual = ", round(atuador_len_atual * 10) / 10, " mm (Curso ", atuador_lmin_ativo, "..", atuador_lmax_ativo, " mm | Paradas ", ang_anim_min, " a +", ang_anim_max, " deg)"));
+    echo(str("FORCA ATUADOR NO ANGULO ATUAL (c/ 2x", pistao_forca_nom, "N): Estatica = ", round(f_act_stat_atual), " N | Subindo c/ atrito = ", round(f_act_up_atual), " N | Descendo c/ atrito = ", round(f_act_dn_atual), " N (+ empurra / - puxa)"));
+}
 echo(str("FOLGA Y REAL: vs Central (Y=", round(y_front_mon_central), ") = ", round(folga_y_central), " mm | vs Pontas 24\" (Y=", round(y_ponta_mon_lat), ") = ", round(folga_y_lateral), " mm"));
 
 if (z_braco_inf_em_mon < mon_lat_topo_z_rel) {
@@ -110,8 +127,12 @@ if (sb_base_z_rel < 40) {
 if (pistao_len_tv < pistao_fechado_ref + 3 || pistao_len_pc > pistao_aberto_ref - 3) {
     echo(str("ALERTA PISTAO: Folga de fim de curso insuficiente (ref ", pistao_fechado_ref, "..", pistao_aberto_ref, " mm) — ajustar pistao_furo_idx!"));
 }
+if (mostrar_atuador && (atuador_len_atual < atuador_lmin_ativo - 0.5 || atuador_len_atual > atuador_lmax_ativo + 0.5)) {
+    echo(str("INFO ATUADOR: Angulo manual (", angulo_braco, " deg) fora do curso do atuador (", atuador_lmin_ativo, "..", atuador_lmax_ativo, " mm; faixa ativa ", ang_anim_min, " a +", ang_anim_max, " deg)."));
+}
 if (tv_topo_z > pe_direito - 30) {
     echo("ALERTA TETO: Topo da TV muito proximo ou colidindo com o pe-direito!");
 }
 echo("============================================================");
+
 
